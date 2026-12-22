@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#101d31">
 <title>KB MERIDIAN GROUP | Global Wholesale</title>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=3">
+<link rel="stylesheet" href="styles.css?v=4">
 </head>
 <body>
 <header class="topbar">
@@ -113,6 +113,48 @@ if (host) {
    const p=lat*Math.PI/180, l=lon*Math.PI/180;
    return new THREE.Vector3(-r*Math.cos(p)*Math.sin(l),r*Math.sin(p),r*Math.cos(p)*Math.cos(l));
   };
+
+  // Natural Earth country borders and selected country labels
+  const borderMaterial = new THREE.LineBasicMaterial({color:0xe7e0ce, transparent:true, opacity:.34});
+  const geo = await fetch('https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_110m_admin_0_countries.geojson').then(r=>{if(!r.ok)throw new Error('Country boundary data unavailable');return r.json();});
+  const borderPositions=[];
+  const addRing=(ring)=>{
+   for(let i=0;i<ring.length-1;i++){
+    const a=vector(ring[i][0],ring[i][1],1.004), b=vector(ring[i+1][0],ring[i+1][1],1.004);
+    borderPositions.push(a.x,a.y,a.z,b.x,b.y,b.z);
+   }
+  };
+  geo.features.forEach(feature=>{
+   const g=feature.geometry;if(!g)return;
+   if(g.type==='Polygon')g.coordinates.forEach(addRing);
+   else if(g.type==='MultiPolygon')g.coordinates.forEach(poly=>poly.forEach(addRing));
+  });
+  const borderGeo=new THREE.BufferGeometry();
+  borderGeo.setAttribute('position',new THREE.Float32BufferAttribute(borderPositions,3));
+  world.add(new THREE.LineSegments(borderGeo,borderMaterial));
+  const countryLabels=[
+   ['PAKISTAN',69.3,30.4],['CHINA',103,35],['INDIA',79,22],
+   ['UAE',54.4,24.3],['SAUDI ARABIA',45,24],['UNITED KINGDOM',-2,54],
+   ['GERMANY',10.4,51],['USA',-98,39],['BRAZIL',-52,-10],
+   ['JAPAN',138,37],['AUSTRALIA',134,-25],['SOUTH AFRICA',24,-29]
+  ];
+  const makeLabel=(name)=>{
+   const canvas=document.createElement('canvas');canvas.width=512;canvas.height=112;
+   const ctx=canvas.getContext('2d');
+   ctx.font='600 38px Arial, sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
+   const w=ctx.measureText(name).width;
+   ctx.fillStyle='rgba(8,22,37,.72)';ctx.strokeStyle='rgba(224,198,145,.72)';ctx.lineWidth=3;
+   const bw=Math.min(492,w+42);ctx.beginPath();ctx.roundRect((512-bw)/2,13,bw,86,12);ctx.fill();ctx.stroke();
+   ctx.fillStyle='#f3e6c8';ctx.fillText(name,256,56,470);
+   const texture=new THREE.CanvasTexture(canvas);texture.colorSpace=THREE.SRGBColorSpace;
+   const material=new THREE.SpriteMaterial({map:texture,transparent:true,depthTest:true,depthWrite:false});
+   const sprite=new THREE.Sprite(material);sprite.scale.set(Math.max(.15,Math.min(.34,name.length*.012)),.075,1);
+   return sprite;
+  };
+  countryLabels.forEach(([name,lon,lat])=>{
+   const label=makeLabel(name);label.position.copy(vector(lon,lat,1.025));world.add(label);
+  });
+
   const routes=[[-74,40,4,52],[4,52,55,25],[55,25,103,1],[67,25,103,1],[-74,40,151,-33]];
   const routeMat=new THREE.MeshBasicMaterial({color:0xe5c88e,transparent:true,opacity:.9});
   routes.forEach(([lon1,lat1,lon2,lat2])=>{
