@@ -76,7 +76,7 @@ if (host) {
   const loader = new THREE.TextureLoader();
   loader.setCrossOrigin('anonymous');
   // Use the known working Three.js Earth day-map texture.
-  const earthMap = await loader.loadAsync('https://digitalterraforming.com/static/js/external/three/examples/textures/planets/earth_atmos_2048.jpg');
+  const earthMap = await loader.loadAsync('https://cdn.jsdelivr.net/npm/three@0.160.0/examples/textures/planets/earth_atmos_2048.jpg');
   earthMap.colorSpace = THREE.SRGBColorSpace;
   earthMap.anisotropy = renderer.capabilities.getMaxAnisotropy();
   const earth = new THREE.Mesh(
@@ -87,7 +87,7 @@ if (host) {
   // Clouds are optional: a cloud download failure must never replace the real map with a blue ball.
   let clouds = null;
   try {
-   const cloudMap = await loader.loadAsync('https://threejs.org/examples/textures/planets/earth_clouds_1024.png');
+   const cloudMap = await loader.loadAsync('https://cdn.jsdelivr.net/npm/three@0.160.0/examples/textures/planets/earth_clouds_1024.png');
    cloudMap.colorSpace = THREE.SRGBColorSpace;
    clouds = new THREE.Mesh(
     new THREE.SphereGeometry(1.004, 128, 128),
