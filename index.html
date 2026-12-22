@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#101d31">
 <title>KB MERIDIAN GROUP | Global Wholesale</title>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=13">
+<link rel="stylesheet" href="styles.css?v=14">
 </head>
 <body>
 <header class="topbar">
@@ -58,94 +58,107 @@
 <div class="modal-backdrop" id="modal" aria-hidden="true"><div class="modal"><button class="modal-close" aria-label="Close">×</button><div id="modalContent"></div></div></div>
 <script src="script.js"></script>
 <script type="module">
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
-
 const host = document.getElementById('earthCanvas');
 if (host) {
-  const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 100);
-  camera.position.set(0, 0, 3.15);
-  const renderer = new THREE.WebGLRenderer({antialias:true, alpha:true});
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.8));
-  renderer.outputColorSpace = THREE.SRGBColorSpace;
-  renderer.setClearColor(0x000000, 0);
-  host.replaceChildren(renderer.domElement);
-
-  const earthGroup = new THREE.Group();
-  scene.add(earthGroup);
-  const loader = new THREE.TextureLoader();
-  loader.setCrossOrigin('anonymous');
-
-  const earthUrl = 'https://www.solarsystemscope.com/textures/download/2k_earth_daymap.jpg';
-  const cloudUrl = 'https://eoimages.gsfc.nasa.gov/images/imagerecords/57000/57747/cloud_combined_2048.jpg';
-
-  const earthMap = await loader.loadAsync(earthUrl);
-  earthMap.colorSpace = THREE.SRGBColorSpace;
-  earthMap.anisotropy = renderer.capabilities.getMaxAnisotropy();
-
-  const earth = new THREE.Mesh(
-    new THREE.SphereGeometry(1, 144, 144),
-    new THREE.MeshPhongMaterial({
-      map: earthMap,
-      color: 0xffffff,
-      shininess: 12,
-      specular: new THREE.Color(0x253b4c)
-    })
-  );
-  earthGroup.add(earth);
-
   try {
-    const cloudMap = await loader.loadAsync(cloudUrl);
-    cloudMap.colorSpace = THREE.SRGBColorSpace;
-    const clouds = new THREE.Mesh(
-      new THREE.SphereGeometry(1.006, 128, 128),
+    const THREE = await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js');
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 100);
+    camera.position.set(0, 0, 3.15);
+    const renderer = new THREE.WebGLRenderer({antialias:true, alpha:true});
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.6));
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.setClearColor(0x000000, 0);
+    host.replaceChildren(renderer.domElement);
+
+    const earthGroup = new THREE.Group();
+    scene.add(earthGroup);
+    const loader = new THREE.TextureLoader();
+    loader.setCrossOrigin('anonymous');
+
+    const loadFirstWorking = async (urls) => {
+      let lastError;
+      for (const url of urls) {
+        try { return await loader.loadAsync(url); }
+        catch (err) { lastError = err; }
+      }
+      throw lastError || new Error('No Earth texture source available');
+    };
+
+    const earthMap = await loadFirstWorking([
+      'https://cdn.jsdelivr.net/gh/bobbyroe/threejs-earth@update-2024/textures/earth-daymap-4k.jpg',
+      'https://raw.githubusercontent.com/renchies/three-sandbox/main/earth/assets/2k_earth_daymap.jpg',
+      'https://www.solarsystemscope.com/textures/download/2k_earth_daymap.jpg'
+    ]);
+    earthMap.colorSpace = THREE.SRGBColorSpace;
+    earthMap.anisotropy = renderer.capabilities.getMaxAnisotropy();
+
+    const earth = new THREE.Mesh(
+      new THREE.SphereGeometry(1, 144, 144),
       new THREE.MeshPhongMaterial({
+        map: earthMap,
         color: 0xffffff,
-        map: cloudMap,
-        alphaMap: cloudMap,
-        transparent: true,
-        opacity: 0.34,
-        depthWrite: false,
-        blending: THREE.NormalBlending
+        shininess: 9,
+        specular: new THREE.Color(0x30485a)
       })
     );
-    earthGroup.add(clouds);
-  } catch (cloudError) {
-    // Keep the true-colour Earth visible if the optional cloud layer is unavailable.
+    earthGroup.add(earth);
+
+    try {
+      const cloudMap = await loadFirstWorking([
+        'https://cdn.jsdelivr.net/gh/bobbyroe/threejs-earth@update-2024/textures/earth-clouds-map-4k.jpg',
+        'https://cdn.jsdelivr.net/gh/bobbyroe/threejs-earth@update-2024/textures/earth-clouds-4k.jpg'
+      ]);
+      const clouds = new THREE.Mesh(
+        new THREE.SphereGeometry(1.006, 128, 128),
+        new THREE.MeshPhongMaterial({
+          map: cloudMap,
+          alphaMap: cloudMap,
+          color: 0xffffff,
+          transparent: true,
+          opacity: 0.23,
+          depthWrite: false
+        })
+      );
+      earthGroup.add(clouds);
+    } catch (cloudError) {
+      // Earth surface remains visible without optional cloud texture.
+    }
+
+    scene.add(new THREE.AmbientLight(0xffffff, 0.95));
+    const sun = new THREE.DirectionalLight(0xfff1dc, 1.8);
+    sun.position.set(-3, 1.7, 4);
+    scene.add(sun);
+    earthGroup.rotation.y = -1.0;
+
+    const resize = () => {
+      const w = Math.max(host.clientWidth, 240);
+      const h = Math.max(host.clientHeight, 240);
+      renderer.setSize(w, h, false);
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+    };
+    const observer = new ResizeObserver(resize);
+    observer.observe(host);
+    resize();
+
+    let frame = 0;
+    const animate = () => {
+      frame = requestAnimationFrame(animate);
+      earthGroup.rotation.y += 0.00028;
+      renderer.render(scene, camera);
+    };
+    animate();
+    window.addEventListener('pagehide', () => {
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+      renderer.dispose();
+      earthMap.dispose();
+    }, {once:true});
+  } catch (error) {
+    console.error('Earth globe failed to initialise:', error);
+    host.innerHTML = '<div class="earth-load-error">The 3D Earth could not load. Please reload when internet is available.</div>';
   }
-
-  scene.add(new THREE.AmbientLight(0xffffff, 0.82));
-  const sun = new THREE.DirectionalLight(0xfff1dc, 2.0);
-  sun.position.set(-3, 1.7, 4);
-  scene.add(sun);
-
-  // Bring Africa, Europe, the Middle East and South Asia into view.
-  earthGroup.rotation.y = -1.0;
-
-  const resize = () => {
-    const w = Math.max(host.clientWidth, 240);
-    const h = Math.max(host.clientHeight, 240);
-    renderer.setSize(w, h, false);
-    camera.aspect = w / h;
-    camera.updateProjectionMatrix();
-  };
-  const observer = new ResizeObserver(resize);
-  observer.observe(host);
-  resize();
-
-  let frame = 0;
-  const animate = () => {
-    frame = requestAnimationFrame(animate);
-    earthGroup.rotation.y += 0.00032;
-    renderer.render(scene, camera);
-  };
-  animate();
-  window.addEventListener('pagehide', () => {
-    cancelAnimationFrame(frame);
-    observer.disconnect();
-    renderer.dispose();
-    earthMap.dispose();
-  }, {once:true});
 }
 </script>
 
