@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#101d31">
 <title>KB MERIDIAN GROUP | Global Wholesale</title>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=12">
+<link rel="stylesheet" href="styles.css?v=13">
 </head>
 <body>
 <header class="topbar">
@@ -57,21 +57,96 @@
 <footer><a class="brand" href="#"><span class="brand-mark">KM</span><span><b>KB MERIDIAN</b><small>G R O U P</small></span></a><span>© 2026 KB MERIDIAN GROUP · Website preview</span><a href="#quote">Start an enquiry ↗</a></footer>
 <div class="modal-backdrop" id="modal" aria-hidden="true"><div class="modal"><button class="modal-close" aria-label="Close">×</button><div id="modalContent"></div></div></div>
 <script src="script.js"></script>
-<script>
-(() => {
- const host = document.getElementById('earthCanvas');
- if (!host) return;
- const earth = new Image();
- earth.className = 'earth-photo';
- earth.alt = 'Photorealistic Earth from space, showing Africa, Europe and the Indian Ocean';
- earth.decoding = 'async';
- earth.loading = 'eager';
- earth.src = 'https://images-assets.nasa.gov/image/as17-148-22727/as17-148-22727~orig.jpg';
- earth.onerror = () => {
-   host.innerHTML = '<div class="earth-load-error">Earth image unavailable. Please reload the page.</div>';
- };
- host.replaceChildren(earth);
-})();
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+
+const host = document.getElementById('earthCanvas');
+if (host) {
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 100);
+  camera.position.set(0, 0, 3.15);
+  const renderer = new THREE.WebGLRenderer({antialias:true, alpha:true});
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.8));
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.setClearColor(0x000000, 0);
+  host.replaceChildren(renderer.domElement);
+
+  const earthGroup = new THREE.Group();
+  scene.add(earthGroup);
+  const loader = new THREE.TextureLoader();
+  loader.setCrossOrigin('anonymous');
+
+  const earthUrl = 'https://assets.science.nasa.gov/content/dam/science/esd/eo/images/bmng/bmng-base/july/world.200407.3x5400x2700.jpg';
+  const cloudUrl = 'https://eoimages.gsfc.nasa.gov/images/imagerecords/57000/57747/cloud_combined_2048.jpg';
+
+  const earthMap = await loader.loadAsync(earthUrl);
+  earthMap.colorSpace = THREE.SRGBColorSpace;
+  earthMap.anisotropy = renderer.capabilities.getMaxAnisotropy();
+
+  const earth = new THREE.Mesh(
+    new THREE.SphereGeometry(1, 144, 144),
+    new THREE.MeshPhongMaterial({
+      map: earthMap,
+      color: 0xffffff,
+      shininess: 12,
+      specular: new THREE.Color(0x253b4c)
+    })
+  );
+  earthGroup.add(earth);
+
+  try {
+    const cloudMap = await loader.loadAsync(cloudUrl);
+    cloudMap.colorSpace = THREE.SRGBColorSpace;
+    const clouds = new THREE.Mesh(
+      new THREE.SphereGeometry(1.006, 128, 128),
+      new THREE.MeshPhongMaterial({
+        color: 0xffffff,
+        map: cloudMap,
+        alphaMap: cloudMap,
+        transparent: true,
+        opacity: 0.34,
+        depthWrite: false,
+        blending: THREE.NormalBlending
+      })
+    );
+    earthGroup.add(clouds);
+  } catch (cloudError) {
+    // Keep the true-colour Earth visible if the optional cloud layer is unavailable.
+  }
+
+  scene.add(new THREE.AmbientLight(0xffffff, 0.82));
+  const sun = new THREE.DirectionalLight(0xfff1dc, 2.0);
+  sun.position.set(-3, 1.7, 4);
+  scene.add(sun);
+
+  // Bring Africa, Europe, the Middle East and South Asia into view.
+  earthGroup.rotation.y = -1.0;
+
+  const resize = () => {
+    const w = Math.max(host.clientWidth, 240);
+    const h = Math.max(host.clientHeight, 240);
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+  };
+  const observer = new ResizeObserver(resize);
+  observer.observe(host);
+  resize();
+
+  let frame = 0;
+  const animate = () => {
+    frame = requestAnimationFrame(animate);
+    earthGroup.rotation.y += 0.00032;
+    renderer.render(scene, camera);
+  };
+  animate();
+  window.addEventListener('pagehide', () => {
+    cancelAnimationFrame(frame);
+    observer.disconnect();
+    renderer.dispose();
+    earthMap.dispose();
+  }, {once:true});
+}
 </script>
 
 </body></html>
