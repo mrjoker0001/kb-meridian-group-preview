@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#101d31">
 <title>KB MERIDIAN GROUP | Global Wholesale</title>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=7">
+<link rel="stylesheet" href="styles.css?v=8">
 </head>
 <body>
 <header class="topbar">
@@ -76,7 +76,7 @@ if (host) {
   const loader = new THREE.TextureLoader();
   loader.setCrossOrigin('anonymous');
   // Use the known working Three.js Earth day-map texture.
-  const earthMap = await loader.loadAsync('https://threejs.org/examples/textures/planets/earth_atmos_2048.jpg');
+  const earthMap = await loader.loadAsync('https://digitalterraforming.com/static/js/external/three/examples/textures/planets/earth_atmos_2048.jpg');
   earthMap.colorSpace = THREE.SRGBColorSpace;
   earthMap.anisotropy = renderer.capabilities.getMaxAnisotropy();
   const earth = new THREE.Mesh(
