@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#101d31">
 <title>KB MERIDIAN GROUP | Global Wholesale</title>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=11">
+<link rel="stylesheet" href="styles.css?v=12">
 </head>
 <body>
 <header class="topbar">
@@ -57,84 +57,21 @@
 <footer><a class="brand" href="#"><span class="brand-mark">KM</span><span><b>KB MERIDIAN</b><small>G R O U P</small></span></a><span>© 2026 KB MERIDIAN GROUP · Website preview</span><a href="#quote">Start an enquiry ↗</a></footer>
 <div class="modal-backdrop" id="modal" aria-hidden="true"><div class="modal"><button class="modal-close" aria-label="Close">×</button><div id="modalContent"></div></div></div>
 <script src="script.js"></script>
-<script type="module">
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
-const host = document.getElementById('earthCanvas');
-if (host) {
-  try {
-    const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 100);
-    camera.position.set(0, 0, 3.45);
-    const renderer = new THREE.WebGLRenderer({antialias:true, alpha:true});
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.7));
-    renderer.outputColorSpace = THREE.SRGBColorSpace;
-    renderer.setClearColor(0x000000, 0);
-    host.replaceChildren(renderer.domElement);
-    const world = new THREE.Group();
-    scene.add(world);
-    const texture = await new THREE.TextureLoader().loadAsync(
-      'https://assets.science.nasa.gov/content/dam/science/cds/svs/a000000/a002900/a002915/bluemarble-2048.png'
-    );
-    texture.colorSpace = THREE.SRGBColorSpace;
-    texture.anisotropy = renderer.capabilities.getMaxAnisotropy();
-    const earth = new THREE.Mesh(
-      new THREE.SphereGeometry(1, 128, 128),
-      new THREE.MeshPhongMaterial({
-        map:texture,
-        color:0xffffff,
-        shininess:10,
-        specular:new THREE.Color(0x35566b),
-        onBeforeCompile: (shader) => {
-          shader.fragmentShader = shader.fragmentShader.replace(
-            '#include <map_fragment>',
-            `#include <map_fragment>
-             // Gently brighten ocean pixels while leaving land colours natural.
-             float isOcean = step(0.025, diffuseColor.b) *
-                             step(diffuseColor.r * 1.12, diffuseColor.b) *
-                             step(diffuseColor.g * 1.02, diffuseColor.b) *
-                             (1.0 - step(0.42, diffuseColor.r));
-             diffuseColor.rgb = mix(
-               diffuseColor.rgb,
-               vec3(0.045, 0.19, 0.31),
-               isOcean * 0.24
-             );`
-          );
-        }
-      })
-    );
-    world.add(earth);
-    scene.add(new THREE.AmbientLight(0xffffff, 1.05));
-    const sunlight = new THREE.DirectionalLight(0xfff0d6, 2.1);
-    sunlight.position.set(-3, 2, 4);
-    scene.add(sunlight);
-    world.rotation.y = -1.15;
-    const resize = () => {
-      const width = Math.max(host.clientWidth, 260);
-      const height = Math.max(host.clientHeight, 260);
-      renderer.setSize(width, height, false);
-      camera.aspect = width / height;
-      camera.updateProjectionMatrix();
-    };
-    const observer = new ResizeObserver(resize);
-    observer.observe(host);
-    resize();
-    let frameId = 0;
-    const animate = () => {
-      frameId = requestAnimationFrame(animate);
-      world.rotation.y += 0.00042;
-      renderer.render(scene, camera);
-    };
-    animate();
-    window.addEventListener('pagehide', () => {
-      cancelAnimationFrame(frameId);
-      observer.disconnect();
-      renderer.dispose();
-    }, {once:true});
-  } catch (error) {
-    host.innerHTML = '<div class="earth-load-error">Earth image could not load. Please check your connection and reload.</div>';
-    host.setAttribute('aria-label', 'Earth map failed to load');
-  }
-}
+<script>
+(() => {
+ const host = document.getElementById('earthCanvas');
+ if (!host) return;
+ const earth = new Image();
+ earth.className = 'earth-photo';
+ earth.alt = 'Photorealistic Earth from space, showing Africa, Europe and the Indian Ocean';
+ earth.decoding = 'async';
+ earth.loading = 'eager';
+ earth.src = 'https://images-assets.nasa.gov/image/as17-148-22727/as17-148-22727~orig.jpg';
+ earth.onerror = () => {
+   host.innerHTML = '<div class="earth-load-error">Earth image unavailable. Please reload the page.</div>';
+ };
+ host.replaceChildren(earth);
+})();
 </script>
 
 </body></html>
