@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#101d31">
 <title>KB MERIDIAN GROUP | Global Wholesale</title>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=9">
+<link rel="stylesheet" href="styles.css?v=10">
 </head>
 <body>
 <header class="topbar">
@@ -79,7 +79,28 @@ if (host) {
     texture.anisotropy = renderer.capabilities.getMaxAnisotropy();
     const earth = new THREE.Mesh(
       new THREE.SphereGeometry(1, 128, 128),
-      new THREE.MeshPhongMaterial({map:texture, color:0xffffff, shininess:8, specular:new THREE.Color(0x26384a)})
+      new THREE.MeshPhongMaterial({
+        map:texture,
+        color:0xffffff,
+        shininess:10,
+        specular:new THREE.Color(0x35566b),
+        onBeforeCompile: (shader) => {
+          shader.fragmentShader = shader.fragmentShader.replace(
+            '#include <map_fragment>',
+            `#include <map_fragment>
+             // Gently brighten ocean pixels while leaving land colours natural.
+             float isOcean = step(0.025, diffuseColor.b) *
+                             step(diffuseColor.r * 1.12, diffuseColor.b) *
+                             step(diffuseColor.g * 1.02, diffuseColor.b) *
+                             (1.0 - step(0.42, diffuseColor.r));
+             diffuseColor.rgb = mix(
+               diffuseColor.rgb,
+               vec3(0.075, 0.29, 0.46),
+               isOcean * 0.42
+             );`
+          );
+        }
+      })
     );
     world.add(earth);
     scene.add(new THREE.AmbientLight(0xffffff, 1.05));
