@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101d31">
+<title>KB MERIDIAN GROUP | Global Wholesale</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#"><span class="brand-mark">KM</span><span><b>KB MERIDIAN</b><small>G R O U P</small></span></a>
+  <button class="menu-toggle" aria-label="Open menu">☰</button>
+  <nav id="nav"><a href="#catalogue">Catalogue</a><a href="#process">How it works</a><a href="#about">About</a><a class="nav-cta" href="#quote">Request a quote</a></nav>
+</header>
+<main>
+<section class="hero">
+ <div class="hero-copy reveal">
+  <p class="eyebrow">GLOBAL SOURCING · WHOLESALE TRADE</p>
+  <h1>Trade beyond<br><em>boundaries.</em></h1>
+  <p class="hero-lead">A smarter starting point for wholesale sourcing. Explore product categories and send your requirements to our team.</p>
+  <div class="hero-actions"><a class="btn gold" href="#catalogue">Explore catalogue <span>↗</span></a><a class="text-link" href="#process">Discover our process</a></div>
+  <div class="hero-meta"><span>01 — DISCOVER</span><span>02 — ENQUIRE</span><span>03 — COORDINATE</span></div>
+ </div>
+ <div class="globe-stage" aria-label="Decorative animated globe">
+   <div class="globe-halo"></div><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+   <div class="globe"><div class="continent c1"></div><div class="continent c2"></div><div class="continent c3"></div><div class="globe-grid"></div></div>
+   <div class="globe-tag tag-a"><span></span> GLOBAL NETWORK</div><div class="globe-tag tag-b">WHOLESALE · SOURCING</div>
+ </div>
+</section>
+<div class="ticker"><div>GLOBAL SOURCING <i>✦</i> WHOLESALE ENQUIRIES <i>✦</i> TRADE COORDINATION <i>✦</i> BUILT FOR BUSINESS <i>✦</i> GLOBAL SOURCING <i>✦</i></div></div>
+<section class="section catalogue" id="catalogue">
+ <div class="section-head reveal"><div><p class="eyebrow">EXPLORE OPPORTUNITIES</p><h2>Wholesale <em>catalogue.</em></h2></div><p class="muted">Browse sample categories and tell us what your business needs. Product listings shown here are illustrative placeholders.</p></div>
+ <div class="catalog-tools">
+  <label class="searchbox"><span>⌕</span><input id="search" type="search" placeholder="Search products or categories…"></label>
+  <div class="filters" id="filters"><button class="filter active" data-filter="all">All categories</button><button class="filter" data-filter="electronics">Electronics</button><button class="filter" data-filter="home">Home & living</button><button class="filter" data-filter="textile">Textile supplies</button></div>
+ </div>
+ <div class="product-grid" id="productGrid"></div>
+ <p class="catalog-note">Catalogue preview only. Availability, specifications, MOQ, pricing and shipping are confirmed individually after enquiry.</p>
+</section>
+<section class="quote-band" id="quote">
+ <div><p class="eyebrow">LET'S DISCUSS YOUR REQUIREMENTS</p><h2>Have a product<br><em>in mind?</em></h2><p class="muted">Send a wholesale enquiry. Share your target quantity and destination so the requirements can be reviewed.</p></div>
+ <form id="quoteForm" class="quote-form">
+  <div class="form-row"><label>Your name<input name="name" required placeholder="Full name"></label><label>Business email<input name="email" type="email" required placeholder="you@company.com"></label></div>
+  <div class="form-row"><label>Product / item<input name="product" id="quoteProduct" placeholder="Select from catalogue or enter item"></label><label>Estimated quantity<input name="quantity" placeholder="e.g. 500 pieces"></label></div>
+  <div class="form-row"><label>Destination country<input name="country" placeholder="Country"></label><label>WhatsApp / phone<input name="phone" placeholder="+ country code"></label></div>
+  <label>Tell us more<textarea name="message" rows="3" placeholder="Specifications, target price, packaging or other requirements…"></textarea></label>
+  <button class="btn gold submit" type="submit">Prepare enquiry <span>↗</span></button><p class="form-hint" id="formHint">This demo prepares an email on your device; it does not save or submit data online.</p>
+ </form>
+</section>
+<section class="section process" id="process">
+ <div class="section-head reveal"><div><p class="eyebrow">A CLEARER WAY TO START</p><h2>From enquiry to <em>trade.</em></h2></div><p class="muted">A transparent workflow designed around your requirements.</p></div>
+ <div class="steps"><article><b>01</b><h3>Share requirements</h3><p>Tell us the product, specifications, target quantity and destination.</p></article><article><b>02</b><h3>Review & sourcing</h3><p>Supplier options, availability, pricing and terms must be checked and confirmed.</p></article><article><b>03</b><h3>Agree the terms</h3><p>Confirm responsibilities, payment, shipping, customs and timelines in writing.</p></article><article><b>04</b><h3>Coordinate order</h3><p>Proceed only after the buyer and supplier approve the final written terms.</p></article></div>
+</section>
+<section class="about" id="about"><div class="about-symbol">KM</div><div><p class="eyebrow">KB MERIDIAN GROUP</p><h2>Connecting needs<br>with <em>possibility.</em></h2><p>We are building a wholesale sourcing and trade coordination platform focused on clear communication, practical requirements and dependable process. Every product, supplier and transaction is subject to verification and agreed terms.</p></div></section>
+</main>
+<footer><a class="brand" href="#"><span class="brand-mark">KM</span><span><b>KB MERIDIAN</b><small>G R O U P</small></span></a><span>© 2026 KB MERIDIAN GROUP · Website preview</span><a href="#quote">Start an enquiry ↗</a></footer>
+<div class="modal-backdrop" id="modal" aria-hidden="true"><div class="modal"><button class="modal-close" aria-label="Close">×</button><div id="modalContent"></div></div></div>
+<script src="script.js"></script>
+</body></html>
