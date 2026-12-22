@@ -24,24 +24,7 @@
  </div>
  <div class="globe-stage globe-stage-v2" aria-label="Animated global trade network illustration">
  <div class="globe-aura"></div><div class="globe-orbit orbit-a"></div><div class="globe-orbit orbit-b"></div><div class="globe-orbit orbit-c"></div>
- <div class="globe-core"><svg class="trade-globe" viewBox="0 0 520 520" role="img" aria-label="Globe with continents and connected trade routes">
- <defs>
- <radialGradient id="ocean" cx="34%" cy="27%" r="78%"><stop stop-color="#557a91"/><stop offset=".42" stop-color="#234764"/><stop offset=".82" stop-color="#102940"/><stop offset="1" stop-color="#091827"/></radialGradient>
- <linearGradient id="land" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e4d4ad"/><stop offset=".55" stop-color="#a8b7a7"/><stop offset="1" stop-color="#6e938f"/></linearGradient>
- <linearGradient id="rim"><stop stop-color="#f1d9a5" stop-opacity=".8"/><stop offset=".5" stop-color="#8fb2c2" stop-opacity=".2"/><stop offset="1" stop-color="#d6b777" stop-opacity=".65"/></linearGradient>
- <clipPath id="sphereClip"><circle cx="260" cy="260" r="205"/></clipPath></defs>
- <circle cx="260" cy="260" r="213" fill="none" stroke="#d6bd8c" stroke-opacity=".28"/>
- <circle cx="260" cy="260" r="205" fill="url(#ocean)" stroke="url(#rim)" stroke-width="2"/>
- <g clip-path="url(#sphereClip)">
- <g fill="none" stroke="#b7cbd0" stroke-opacity=".22" stroke-width="1.2">
- <ellipse cx="260" cy="260" rx="62" ry="205"/><ellipse cx="260" cy="260" rx="125" ry="205"/><ellipse cx="260" cy="260" rx="178" ry="205"/>
- <ellipse cx="260" cy="260" rx="205" ry="64"/><ellipse cx="260" cy="260" rx="205" ry="126"/><ellipse cx="260" cy="260" rx="205" ry="174"/></g>
- <path class="continent-shape" d="M104 147l24-28 42-11 26 14 9 27-16 17-5 26-23 18-8 37-22 13-16-26-25-12-9-32 11-20-8-23z M205 246l22 9 15 28-4 32-18 29-5 44-18 34-17-20 3-40-18-26 7-38 19-26z M280 117l28-20 43 8 17 21 37 7 24 28-12 25-31 3-20 25-34-6-15 18-24-17-24-2-15-28-29-7 2-31z M320 265l33-17 39 8 21 27-9 34-31 14-17 35-28-10-18-34z M409 370l27-8 21 18-9 26-28 7-17-17z" fill="url(#land)" opacity=".86"/>
- <g class="trade-lines" fill="none" stroke="#e5c98f" stroke-width="2"><path d="M142 218Q244 78 366 174"/><path d="M142 218Q256 344 371 300"/><path d="M220 337Q285 180 366 174"/></g>
- <g class="trade-points"><circle cx="142" cy="218" r="5"/><circle cx="366" cy="174" r="5"/><circle cx="371" cy="300" r="5"/><circle cx="220" cy="337" r="4"/></g>
- <path d="M55 260H465M260 55V465" stroke="#d5e0df" stroke-opacity=".12" stroke-dasharray="3 8"/></g>
- <circle cx="260" cy="260" r="205" fill="none" stroke="#dbe5df" stroke-opacity=".26"/></svg></div>
- <div class="network-label label-one"><i></i><span>GLOBAL NETWORK</span><b>24 / 7</b></div>
+ <div class="globe-core"><div id="earthCanvas" role="img" aria-label="Realistic rotating Earth with global trade routes"></div></div> <div class="network-label label-one"><i></i><span>GLOBAL NETWORK</span><b>24 / 7</b></div>
  <div class="network-label label-two"><span class="label-dot"></span><span>TRADE ROUTES</span></div>
  <div class="network-caption">CONNECTING MARKETS <span>·</span> COORDINATING TRADE</div></div>
 </section>
@@ -74,4 +57,72 @@
 <footer><a class="brand" href="#"><span class="brand-mark">KM</span><span><b>KB MERIDIAN</b><small>G R O U P</small></span></a><span>© 2026 KB MERIDIAN GROUP · Website preview</span><a href="#quote">Start an enquiry ↗</a></footer>
 <div class="modal-backdrop" id="modal" aria-hidden="true"><div class="modal"><button class="modal-close" aria-label="Close">×</button><div id="modalContent"></div></div></div>
 <script src="script.js"></script>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+const host = document.getElementById('earthCanvas');
+if (host) {
+ try {
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 100);
+  camera.position.set(0, 0, 4.25);
+  const renderer = new THREE.WebGLRenderer({antialias:true, alpha:true});
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.12;
+  host.appendChild(renderer.domElement);
+  const world = new THREE.Group();
+  scene.add(world);
+  const loader = new THREE.TextureLoader();
+  loader.setCrossOrigin('anonymous');
+  const earthMap = await loader.loadAsync('https://assets.science.nasa.gov/content/dam/science/cds/svs/a000000/a002900/a002915/bluemarble-2048.png');
+  earthMap.colorSpace = THREE.SRGBColorSpace;
+  earthMap.anisotropy = renderer.capabilities.getMaxAnisotropy();
+  const earth = new THREE.Mesh(
+   new THREE.SphereGeometry(1, 96, 96),
+   new THREE.MeshPhongMaterial({map:earthMap, shininess:18, specular:new THREE.Color(0x263d54), specularMap:earthMap})
+  );
+  world.add(earth);
+  const atmosphere = new THREE.Mesh(
+   new THREE.SphereGeometry(1.055, 96, 96),
+   new THREE.ShaderMaterial({
+    transparent:true, side:THREE.BackSide, blending:THREE.AdditiveBlending, depthWrite:false,
+    vertexShader:'varying vec3 vNormal; varying vec3 vView; void main(){vNormal=normalize(normalMatrix*normal); vec4 mvPosition=modelViewMatrix*vec4(position,1.0); vView=normalize(-mvPosition.xyz); gl_Position=projectionMatrix*mvPosition;}',
+    fragmentShader:'varying vec3 vNormal; varying vec3 vView; void main(){float rim=pow(1.0-max(dot(normalize(vNormal),normalize(vView)),0.0),2.25); gl_FragColor=vec4(0.24,0.56,0.82,rim*0.72);}'
+   })
+  );
+  world.add(atmosphere);
+  const ambient = new THREE.AmbientLight(0x9bb9d4, 1.0); scene.add(ambient);
+  const sun = new THREE.DirectionalLight(0xffe6c1, 2.5); sun.position.set(-3,2,4); scene.add(sun);
+  const rimLight = new THREE.PointLight(0x4a8fc0, 1.2, 8); rimLight.position.set(2,-1,-2); scene.add(rimLight);
+  const radius=1.012;
+  const vector=(lon,lat,r=radius)=>{
+   const phi=(90-lat)*Math.PI/180, theta=(lon+180)*Math.PI/180;
+   return new THREE.Vector3(-r*Math.sin(phi)*Math.cos(theta),r*Math.cos(phi),r*Math.sin(phi)*Math.sin(theta));
+  };
+  const routes=[[-74,40,4,52],[4,52,55,25],[55,25,103,1],[67,25,103,1],[-74,40,151,-33]];
+  const routeMat=new THREE.MeshBasicMaterial({color:0xe5c88e,transparent:true,opacity:.9});
+  routes.forEach(([lon1,lat1,lon2,lat2])=>{
+   const a=vector(lon1,lat1), b=vector(lon2,lat2), mid=a.clone().add(b).normalize().multiplyScalar(1.19);
+   const curve=new THREE.QuadraticBezierCurve3(a,mid,b);
+   world.add(new THREE.Mesh(new THREE.TubeGeometry(curve,48,.0032,6,false),routeMat));
+   [a,b].forEach((p)=>{const dot=new THREE.Mesh(new THREE.SphereGeometry(.012,12,12),new THREE.MeshBasicMaterial({color:0xffdf9e}));dot.position.copy(p);world.add(dot);});
+  });
+  const starGeo=new THREE.BufferGeometry(), starPos=[];
+  for(let i=0;i<650;i++){const v=new THREE.Vector3((Math.random()-.5)*9,(Math.random()-.5)*6,(Math.random()-.5)*5-1.4);if(v.length()>1.8)starPos.push(v.x,v.y,v.z);}
+  starGeo.setAttribute('position',new THREE.Float32BufferAttribute(starPos,3));
+  scene.add(new THREE.Points(starGeo,new THREE.PointsMaterial({color:0xd6dfeb,size:.009,transparent:true,opacity:.62})));
+  const resize=()=>{const w=host.clientWidth||420,h=host.clientHeight||420;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();};
+  new ResizeObserver(resize).observe(host); resize();
+  let frame=0;
+  const animate=()=>{frame=requestAnimationFrame(animate);world.rotation.y+=0.00145;renderer.render(scene,camera);};
+  animate();
+  window.addEventListener('pagehide',()=>cancelAnimationFrame(frame),{once:true});
+ } catch(err) {
+  host.classList.add('earth-fallback');
+  host.setAttribute('aria-label','Earth globe preview unavailable; check your internet connection');
+ }
+}
+</script>
+
 </body></html>
