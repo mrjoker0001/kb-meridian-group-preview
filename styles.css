@@ -46,14 +46,10 @@
 #earthCanvas{width:100%;height:100%;min-height:260px;position:relative;z-index:1;display:block;overflow:visible}
 #earthCanvas canvas{width:100%!important;height:100%!important;display:block}
 
-/* NASA Apollo 17 real Earth photograph — screen blend removes its black photo background */
-#earthCanvas{display:grid;place-items:center;overflow:visible}
-#earthCanvas .earth-photo{
- width:146%;height:146%;max-width:none;object-fit:contain;
- display:block;mix-blend-mode:screen;
- filter:drop-shadow(0 12px 26px #07162966);
- animation:earthPhotoFloat 9s ease-in-out infinite;
-}
-@keyframes earthPhotoFloat{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-7px) scale(1.012)}}
-@media(max-width:540px){#earthCanvas .earth-photo{width:146%;height:146%}}
-@media(prefers-reduced-motion:reduce){#earthCanvas .earth-photo{animation:none!important}}
+
+/* True 3D NASA Earth globe */
+#earthCanvas{width:100%;height:100%;min-height:320px;position:relative;z-index:2;display:block;overflow:visible}
+#earthCanvas canvas{width:100%!important;height:100%!important;display:block;outline:none}
+.globe-core{width:min(440px,92%);height:auto;aspect-ratio:1;border:0!important;outline:0!important;box-shadow:none!important;border-radius:50%;overflow:visible!important;filter:drop-shadow(0 18px 28px #020b18aa)}
+.globe-aura,.globe-orbit,.network-label,.network-caption{display:none!important}
+@media(max-width:540px){#earthCanvas{min-height:280px}.globe-core{width:min(360px,100%)}}
