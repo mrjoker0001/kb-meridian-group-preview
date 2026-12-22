@@ -20,3 +20,7 @@ The site can be deployed using GitHub Pages or Cloudflare Pages. A free project 
 
 ## Next development stage
 Connect a secure backend and database for saved enquiries, admin catalogue management and buyer accounts. Do not collect sensitive buyer or payment data through this static demo.
+
+## Earth globe imagery attribution
+
+The homepage uses a real-time Three.js rotating Earth sphere with the Earth day-map texture from [Solar System Scope](https://www.solarsystemscope.com/textures/), licensed under [Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/). NASA Blue Marble cloud imagery is used as a separate cloud layer. This is a visual brand illustration, not a live satellite feed.
