@@ -99,15 +99,6 @@ if (host) {
    })
   );
   world.add(clouds);
-  const atmosphere = new THREE.Mesh(
-   new THREE.SphereGeometry(1.055, 96, 96),
-   new THREE.ShaderMaterial({
-    transparent:true, side:THREE.BackSide, blending:THREE.AdditiveBlending, depthWrite:false,
-    vertexShader:'varying vec3 vNormal; varying vec3 vView; void main(){vNormal=normalize(normalMatrix*normal); vec4 mvPosition=modelViewMatrix*vec4(position,1.0); vView=normalize(-mvPosition.xyz); gl_Position=projectionMatrix*mvPosition;}',
-    fragmentShader:'varying vec3 vNormal; varying vec3 vView; void main(){float rim=pow(1.0-max(dot(normalize(vNormal),normalize(vView)),0.0),2.25); gl_FragColor=vec4(0.24,0.56,0.82,rim*0.72);}'
-   })
-  );
-  world.add(atmosphere);
   const ambient = new THREE.AmbientLight(0xffffff, 1.75); scene.add(ambient);
   const hemi = new THREE.HemisphereLight(0xdcecff, 0x5b674e, .72); scene.add(hemi);
   const sun = new THREE.DirectionalLight(0xfff1d9, 2.15); sun.position.set(-3,2,4); scene.add(sun);
