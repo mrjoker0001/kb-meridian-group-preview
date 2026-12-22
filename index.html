@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#101d31">
 <title>KB MERIDIAN GROUP | Global Wholesale</title>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=6">
+<link rel="stylesheet" href="styles.css?v=7">
 </head>
 <body>
 <header class="topbar">
@@ -75,33 +75,27 @@ if (host) {
   scene.add(world);
   const loader = new THREE.TextureLoader();
   loader.setCrossOrigin('anonymous');
-  // NASA Blue Marble true-colour surface map
-  const earthMap = await loader.loadAsync('https://assets.science.nasa.gov/content/dam/science/cds/svs/a000000/a002900/a002915/bluemarble-2048.png');
+  // Use the known working Three.js Earth day-map texture.
+  const earthMap = await loader.loadAsync('https://threejs.org/examples/textures/planets/earth_atmos_2048.jpg');
   earthMap.colorSpace = THREE.SRGBColorSpace;
   earthMap.anisotropy = renderer.capabilities.getMaxAnisotropy();
   const earth = new THREE.Mesh(
    new THREE.SphereGeometry(1, 160, 160),
-   new THREE.MeshPhongMaterial({
-    map:earthMap, color:0xffffff, shininess:7,
-    specular:new THREE.Color(0x152d42),
-    emissive:new THREE.Color(0x152334), emissiveIntensity:.22
-   })
+   new THREE.MeshBasicMaterial({map:earthMap, color:0xffffff})
   );
   world.add(earth);
-  const cloudMap = await loader.loadAsync('https://threejs.org/examples/textures/planets/earth_clouds_1024.png');
-  cloudMap.colorSpace = THREE.SRGBColorSpace;
-  const clouds = new THREE.Mesh(
-   new THREE.SphereGeometry(1.006, 128, 128),
-   new THREE.MeshPhongMaterial({
-    map:cloudMap, transparent:true, opacity:.17,
-    depthWrite:false, blending:THREE.NormalBlending,
-    color:0xffffff, shininess:0
-   })
-  );
-  world.add(clouds);
-  const ambient = new THREE.AmbientLight(0xffffff, 1.75); scene.add(ambient);
-  const hemi = new THREE.HemisphereLight(0xdcecff, 0x5b674e, .72); scene.add(hemi);
-  const sun = new THREE.DirectionalLight(0xfff1d9, 2.15); sun.position.set(-3,2,4); scene.add(sun);
+  // Clouds are optional: a cloud download failure must never replace the real map with a blue ball.
+  let clouds = null;
+  try {
+   const cloudMap = await loader.loadAsync('https://threejs.org/examples/textures/planets/earth_clouds_1024.png');
+   cloudMap.colorSpace = THREE.SRGBColorSpace;
+   clouds = new THREE.Mesh(
+    new THREE.SphereGeometry(1.004, 128, 128),
+    new THREE.MeshBasicMaterial({map:cloudMap, transparent:true, opacity:.22, depthWrite:false})
+   );
+   world.add(clouds);
+  } catch(cloudError) { /* keep the real Earth surface even if cloud imagery is unavailable */ }
+
   const starGeo=new THREE.BufferGeometry(), starPos=[];
   for(let i=0;i<650;i++){const v=new THREE.Vector3((Math.random()-.5)*9,(Math.random()-.5)*6,(Math.random()-.5)*5-1.4);if(v.length()>1.8)starPos.push(v.x,v.y,v.z);}
   starGeo.setAttribute('position',new THREE.Float32BufferAttribute(starPos,3));
@@ -109,12 +103,13 @@ if (host) {
   const resize=()=>{const w=host.clientWidth||420,h=host.clientHeight||420;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();};
   new ResizeObserver(resize).observe(host); resize();
   let frame=0;
-  world.rotation.y=1.05; // Natural Earth orientation\n  const animate=()=>{frame=requestAnimationFrame(animate);world.rotation.y+=0.00028;clouds.rotation.y+=0.00036;renderer.render(scene,camera);};
+  world.rotation.y=1.05; // Natural Earth orientation\n  const animate=()=>{frame=requestAnimationFrame(animate);world.rotation.y+=0.00024;if(clouds)clouds.rotation.y+=0.00032;renderer.render(scene,camera);};
   animate();
   window.addEventListener('pagehide',()=>cancelAnimationFrame(frame),{once:true});
  } catch(err) {
-  host.classList.add('earth-fallback');
-  host.setAttribute('aria-label','Earth globe preview unavailable; check your internet connection');
+  host.classList.remove('earth-fallback');
+  host.setAttribute('aria-label','Real Earth map could not load. Please check your internet connection and refresh.');
+  host.innerHTML='<div class="earth-load-error">Earth map could not load. Please refresh with internet connected.</div>';
  }
 }
 </script>
