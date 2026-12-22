@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#101d31">
 <title>KB MERIDIAN GROUP | Global Wholesale</title>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=4">
+<link rel="stylesheet" href="styles.css?v=5">
 </head>
 <body>
 <header class="topbar">
@@ -148,7 +148,7 @@ if (host) {
    ctx.fillStyle='#f3e6c8';ctx.fillText(name,256,56,470);
    const texture=new THREE.CanvasTexture(canvas);texture.colorSpace=THREE.SRGBColorSpace;
    const material=new THREE.SpriteMaterial({map:texture,transparent:true,depthTest:true,depthWrite:false});
-   const sprite=new THREE.Sprite(material);sprite.scale.set(Math.max(.15,Math.min(.34,name.length*.012)),.075,1);
+   const sprite=new THREE.Sprite(material);sprite.scale.set(Math.max(.48,Math.min(.78,name.length*.021)),.145,1);
    return sprite;
   };
   countryLabels.forEach(([name,lon,lat])=>{
@@ -170,7 +170,7 @@ if (host) {
   const resize=()=>{const w=host.clientWidth||420,h=host.clientHeight||420;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();};
   new ResizeObserver(resize).observe(host); resize();
   let frame=0;
-  const animate=()=>{frame=requestAnimationFrame(animate);world.rotation.y+=0.00105;clouds.rotation.y+=0.0007;renderer.render(scene,camera);};
+  world.rotation.y=1.05; // Start with South Asia and the Middle East facing the viewer\n  const animate=()=>{frame=requestAnimationFrame(animate);world.rotation.y+=0.00028;clouds.rotation.y+=0.00036;renderer.render(scene,camera);};
   animate();
   window.addEventListener('pagehide',()=>cancelAnimationFrame(frame),{once:true});
  } catch(err) {
