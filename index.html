@@ -97,8 +97,8 @@ if (host) {
   const rimLight = new THREE.PointLight(0x4a8fc0, 1.2, 8); rimLight.position.set(2,-1,-2); scene.add(rimLight);
   const radius=1.012;
   const vector=(lon,lat,r=radius)=>{
-   const phi=(90-lat)*Math.PI/180, theta=(lon+180)*Math.PI/180;
-   return new THREE.Vector3(-r*Math.sin(phi)*Math.cos(theta),r*Math.cos(phi),r*Math.sin(phi)*Math.sin(theta));
+   const p=lat*Math.PI/180, l=lon*Math.PI/180;
+   return new THREE.Vector3(-r*Math.cos(p)*Math.sin(l),r*Math.sin(p),r*Math.cos(p)*Math.cos(l));
   };
   const routes=[[-74,40,4,52],[4,52,55,25],[55,25,103,1],[67,25,103,1],[-74,40,151,-33]];
   const routeMat=new THREE.MeshBasicMaterial({color:0xe5c88e,transparent:true,opacity:.9});
