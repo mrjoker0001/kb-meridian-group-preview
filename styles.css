@@ -47,18 +47,18 @@
 #earthCanvas canvas{width:100%!important;height:100%!important;display:block}
 
 
-/* True 3D Earth — enforce a square viewport so the sphere can never stretch */
+/* Compact, perfectly circular Earth globe */
 .globe-core{
-  width:min(440px,92vw)!important;
+  width:clamp(220px,30vw,300px)!important;
   height:auto!important;
   aspect-ratio:1 / 1!important;
   flex:0 0 auto;
   border:0!important;
   outline:0!important;
   box-shadow:none!important;
-  border-radius:50%;
+  border-radius:50%!important;
   overflow:hidden!important;
-  filter:drop-shadow(0 18px 28px #020b18aa);
+  filter:drop-shadow(0 12px 20px #020b1866);
 }
 #earthCanvas{
   position:relative;
@@ -67,7 +67,8 @@
   height:100%!important;
   min-height:0!important;
   aspect-ratio:1 / 1!important;
-  overflow:hidden;
+  overflow:hidden!important;
+  border-radius:50%!important;
 }
 #earthCanvas canvas{
   display:block;
@@ -75,8 +76,9 @@
   height:100%!important;
   aspect-ratio:1 / 1!important;
   outline:none;
+  border-radius:50%!important;
 }
 .globe-aura,.globe-orbit,.network-label,.network-caption{display:none!important}
 @media(max-width:540px){
-  .globe-core{width:min(340px,88vw)!important}
+  .globe-core{width:min(250px,64vw)!important}
 }
