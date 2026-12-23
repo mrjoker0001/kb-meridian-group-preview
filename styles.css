@@ -655,3 +655,25 @@
  }
 }
 @media(prefers-reduced-motion:reduce){#galaxyCanvas{opacity:.62!important}}
+
+
+/* V45 — natural astronomical sky: restrained colour, softer haze, deeper blacks */
+#galaxyCanvas{
+ opacity:.88!important;
+ mix-blend-mode:screen!important;
+ filter:saturate(.88) contrast(1.04)!important;
+}
+.hero.hero-clean{
+ background:
+  radial-gradient(ellipse 54% 70% at 78% 48%,rgba(45,67,96,.16),transparent 76%),
+  radial-gradient(ellipse 42% 46% at 63% 18%,rgba(66,55,83,.075),transparent 78%),
+  linear-gradient(118deg,#020611 0%,#050e1c 48%,#081629 100%)!important;
+}
+.hero.hero-clean:after{
+ background:
+  linear-gradient(90deg,rgba(2,6,15,.42) 0%,rgba(2,7,16,.12) 48%,transparent 78%),
+  linear-gradient(0deg,rgba(2,6,14,.22),transparent 32%,rgba(2,6,14,.12))!important;
+ opacity:1!important;
+}
+.hero.hero-clean:before{opacity:.24!important}
+@media(max-width:700px){#galaxyCanvas{opacity:.78!important}}
