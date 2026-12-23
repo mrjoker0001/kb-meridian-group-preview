@@ -284,3 +284,69 @@
 }
 .product-art small{z-index:3}
 .product-card:hover .product-art span{transform:translateY(-3px) scale(1.04);transition:transform .35s ease}
+
+/* V24 — premium integrated hero composition and Earth finish */
+.hero{
+ min-height:690px!important;
+ padding:92px 8.5% 76px!important;
+ grid-template-columns:minmax(0,.96fr) minmax(390px,1.04fr)!important;
+ gap:2.5%!important;
+ background:
+  radial-gradient(ellipse 48% 74% at 77% 48%,rgba(58,105,139,.28),transparent 72%),
+  radial-gradient(ellipse 65% 65% at 95% 100%,rgba(31,76,106,.25),transparent 74%),
+  linear-gradient(118deg,#071426 0%,#0b1d32 48%,#102941 100%)!important;
+}
+.hero-copy{max-width:600px!important}
+.hero h1{font-size:clamp(56px,6.1vw,82px)!important;line-height:.98!important;text-shadow:0 5px 28px rgba(0,0,0,.14)}
+.hero-lead{color:#c8d2dc!important;max-width:435px!important}
+.hero-meta{color:#91a2b2!important}
+.globe-stage-v2{
+ height:500px!important;
+ min-width:0;
+ perspective:1200px;
+}
+.globe-core{
+ width:min(430px,84%)!important;
+ aspect-ratio:1!important;
+ border-radius:50%!important;
+ background:radial-gradient(circle at 50% 50%,rgba(71,122,156,.11),rgba(6,20,36,.03) 65%,transparent 72%)!important;
+ overflow:visible!important;
+ filter:drop-shadow(0 22px 38px rgba(0,0,0,.34)) drop-shadow(0 0 24px rgba(75,142,183,.12))!important;
+}
+#earthCanvas{width:100%!important;height:100%!important;min-height:0!important;overflow:visible!important}
+#earthCanvas canvas{width:100%!important;height:100%!important;display:block!important}
+.globe-stage-v2:before{
+ content:"";position:absolute;z-index:0;width:76%;aspect-ratio:1;left:12%;top:12%;
+ border-radius:50%;
+ background:radial-gradient(circle,rgba(70,127,164,.18),rgba(42,87,119,.09) 42%,transparent 72%);
+ filter:blur(22px);pointer-events:none;
+}
+.globe-stage-v2:after{
+ content:"";position:absolute;z-index:0;left:8%;right:8%;bottom:8%;height:20%;
+ background:radial-gradient(ellipse,rgba(2,9,19,.42),transparent 68%);
+ filter:blur(18px);pointer-events:none;
+}
+.hero-3d-backdrop{z-index:0!important}
+.hero-copy,.globe-stage-v2{z-index:3!important}
+.hero-depth-light{opacity:.42!important;filter:blur(38px)!important}
+.hero-atmosphere{opacity:.7!important;filter:blur(18px)!important}
+.hero-route-glow{opacity:.5!important}
+.hero-starfield{opacity:.48!important}
+.hero-actions .btn{box-shadow:0 8px 24px rgba(201,170,114,.16);transition:transform .25s ease,box-shadow .25s ease,background .25s ease}
+.hero-actions .btn:hover{box-shadow:0 12px 30px rgba(201,170,114,.25)}
+.product-art{height:205px!important}
+.product-card{border-radius:2px;box-shadow:0 12px 28px rgba(17,28,37,.055)!important}
+.product-info{padding:22px!important}
+.product-info h3{letter-spacing:-.02em}
+@media(max-width:850px){
+ .hero{grid-template-columns:1fr!important;gap:0!important;padding:68px 7% 44px!important}
+ .globe-stage-v2{height:420px!important;margin-top:4px}
+ .globe-core{width:min(390px,80%)!important}
+}
+@media(max-width:540px){
+ .hero{padding:56px 6% 35px!important}
+ .hero h1{font-size:clamp(49px,12.5vw,62px)!important}
+ .globe-stage-v2{height:340px!important;margin-top:0}
+ .globe-core{width:min(300px,80%)!important}
+ .hero-meta{margin-top:38px!important}
+}
