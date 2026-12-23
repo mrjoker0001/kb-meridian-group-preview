@@ -432,3 +432,49 @@
 .globe-stage-v2:before{content:none!important;display:none!important;background:none!important;filter:none!important}
 .globe-core{filter:drop-shadow(0 18px 30px rgba(0,0,0,.42))!important;background:transparent!important}
 #earthCanvas{background:transparent!important;box-shadow:none!important}
+
+
+/* V36 — clean hero rebuild: one Earth, one restrained deep-space background */
+.hero.hero-clean{
+ position:relative!important;isolation:isolate!important;overflow:hidden!important;
+ min-height:690px!important;padding:92px 8.5% 76px!important;
+ display:grid!important;grid-template-columns:minmax(0,.96fr) minmax(390px,1.04fr)!important;
+ gap:2.5%!important;align-items:center!important;color:#fff!important;
+ background:
+  radial-gradient(ellipse 48% 68% at 77% 49%,rgba(53,91,120,.25),transparent 72%),
+  radial-gradient(ellipse 60% 38% at 68% 100%,rgba(30,66,93,.22),transparent 78%),
+  linear-gradient(112deg,#030b18 0%,#071629 52%,#0a1b2e 100%)!important;
+}
+.hero.hero-clean:before{
+ content:""!important;position:absolute!important;inset:0!important;z-index:0!important;pointer-events:none!important;
+ opacity:.7!important;background-image:
+ radial-gradient(1px 1px at 8% 18%,rgba(229,238,246,.8) 50%,transparent 100%),
+ radial-gradient(1px 1px at 19% 72%,rgba(229,238,246,.58) 50%,transparent 100%),
+ radial-gradient(1.5px 1.5px at 35% 26%,rgba(229,238,246,.6) 50%,transparent 100%),
+ radial-gradient(1px 1px at 58% 14%,rgba(229,238,246,.65) 50%,transparent 100%),
+ radial-gradient(1.5px 1.5px at 86% 22%,rgba(229,238,246,.65) 50%,transparent 100%),
+ radial-gradient(1px 1px at 92% 76%,rgba(229,238,246,.56) 50%,transparent 100%);
+ background-size:370px 290px,430px 330px,510px 390px,440px 320px,520px 360px,390px 280px;
+}
+.hero.hero-clean:after{content:none!important;display:none!important}
+.hero-clean .hero-copy{position:relative!important;z-index:2!important;max-width:600px}
+.hero-clean .hero h1,.hero-clean h1{font-size:clamp(56px,6.1vw,82px)!important;line-height:.98!important;text-shadow:0 5px 28px rgba(0,0,0,.18)}
+.hero-clean .hero-lead{color:#c8d2dc!important;max-width:435px}
+.hero-clean .hero-meta{color:#91a2b2}
+.hero-clean .globe-stage-v2{height:500px!important;position:relative!important;z-index:2!important;display:grid!important;place-items:center!important;perspective:none!important;isolation:isolate!important}
+.hero-clean .globe-core{width:min(470px,100%)!important;aspect-ratio:1!important;position:relative!important;display:grid!important;place-items:center!important;filter:drop-shadow(0 22px 34px rgba(0,0,0,.38))!important;animation:none!important;background:transparent!important;border:0!important;box-shadow:none!important;overflow:visible!important}
+.hero-clean #earthCanvas{width:100%!important;height:100%!important;min-height:0!important;position:relative!important;display:block!important;overflow:hidden!important;background:transparent!important;box-shadow:none!important}
+.hero-clean #earthCanvas canvas{display:block!important;width:100%!important;height:100%!important}
+.hero-clean .earth-load-error{color:#d7dce2;text-align:center;font-size:12px}
+@media(max-width:850px){
+ .hero.hero-clean{min-height:0!important;grid-template-columns:1fr!important;gap:0!important;padding:68px 7% 44px!important}
+ .hero-clean .globe-stage-v2{height:420px!important;margin-top:8px}
+ .hero-clean .globe-core{width:min(390px,80%)!important}
+}
+@media(max-width:540px){
+ .hero.hero-clean{padding:56px 6% 35px!important}
+ .hero-clean h1{font-size:clamp(49px,12.5vw,62px)!important}
+ .hero-clean .globe-stage-v2{height:340px!important;margin-top:0}
+ .hero-clean .globe-core{width:min(300px,80%)!important}
+ .hero-clean .hero-meta{margin-top:38px!important}
+}
