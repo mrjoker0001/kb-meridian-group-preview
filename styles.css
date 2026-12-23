@@ -400,3 +400,29 @@
  .hero:after{background:linear-gradient(90deg,rgba(3,10,20,.22),transparent 75%)!important}
 }
 @media(prefers-reduced-motion:reduce){.hero-3d-backdrop canvas{opacity:.65!important}}
+
+
+/* V27 — stronger cinematic deep-space treatment */
+.hero{
+ background:
+  radial-gradient(ellipse 58% 88% at 79% 48%,rgba(63,112,157,.30),transparent 72%),
+  radial-gradient(ellipse 48% 62% at 58% 5%,rgba(86,64,103,.16),transparent 75%),
+  radial-gradient(ellipse 70% 45% at 82% 100%,rgba(35,88,125,.26),transparent 76%),
+  linear-gradient(112deg,#020713 0%,#061326 43%,#0a1e35 100%)!important;
+}
+.hero-3d-backdrop{opacity:1!important;mix-blend-mode:screen!important;filter:saturate(1.28) contrast(1.12)}
+.hero-3d-backdrop canvas{opacity:.98!important}
+.hero:after{
+ background:
+  radial-gradient(ellipse 34% 52% at 77% 48%,rgba(117,173,211,.16),transparent 76%),
+  radial-gradient(ellipse 26% 46% at 68% 13%,rgba(202,161,111,.10),transparent 80%),
+  linear-gradient(90deg,rgba(2,7,17,.36),transparent 58%)!important;
+}
+.globe-stage-v2:before{
+ background:radial-gradient(circle,rgba(115,178,218,.29),rgba(62,117,158,.13) 43%,transparent 74%)!important;
+ filter:blur(40px)!important;
+}
+.globe-core{
+ filter:drop-shadow(0 24px 48px rgba(0,0,0,.58)) drop-shadow(0 0 42px rgba(95,166,213,.24))!important;
+}
+@media(max-width:700px){.hero-3d-backdrop canvas{opacity:.94!important}}
