@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#101d31">
 <title>KB MERIDIAN GROUP | Global Wholesale</title>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=43">
+<link rel="stylesheet" href="styles.css?v=44">
 </head>
 <body>
 <header class="topbar">
@@ -77,7 +77,7 @@
    r:.35+Math.random()*1.15,a:.09+Math.random()*.34,t:Math.random()
   });
  }
- const stars=Array.from({length:430},()=>({
+ const stars=Array.from({length:620},()=>({
   x:Math.random()*2-1,y:Math.random()*2-1,z:Math.random()*1.8+.15,
   r:.25+Math.random()*1.1,a:.2+Math.random()*.65,p:Math.random()*6.28
  }));
@@ -91,7 +91,33 @@
   frame++;
   g.clearRect(0,0,gw,gh);
   const cx=gw*.72,cy=gh*.49,scale=Math.min(gw,gh)*.92;
-  const yaw=frame*.00042,tilt=.72+Math.sin(frame*.00019)*.055;
+  // Layered, soft nebula clouds create depth before the sharper star particles.
+  g.save();
+  g.globalCompositeOperation='screen';
+  g.filter='blur(34px)';
+  const clouds=[
+   {x:.69,y:.34,rx:.31,ry:.095,c:'rgba(102,126,174,.19)'},
+   {x:.79,y:.48,rx:.27,ry:.12,c:'rgba(151,111,151,.15)'},
+   {x:.62,y:.57,rx:.24,ry:.085,c:'rgba(72,126,166,.16)'},
+   {x:.86,y:.65,rx:.20,ry:.075,c:'rgba(185,145,112,.10)'},
+   {x:.48,y:.29,rx:.18,ry:.07,c:'rgba(82,112,158,.10)'}
+  ];
+  for(const c of clouds){
+   const cg=g.createRadialGradient(gw*c.x,gh*c.y,2,gw*c.x,gh*c.y,Math.max(gw*c.rx,gh*c.ry));
+   cg.addColorStop(0,c.c);cg.addColorStop(1,'rgba(5,12,27,0)');
+   g.fillStyle=cg;g.beginPath();g.ellipse(gw*c.x,gh*c.y,gw*c.rx,gh*c.ry,-.24,0,Math.PI*2);g.fill();
+  }
+  g.filter='none';
+  // A faint, curved galactic dust lane gives the spiral a coherent luminous core.
+  g.lineCap='round';g.lineWidth=Math.max(2,gh*.012);
+  const lane=g.createLinearGradient(gw*.35,gh*.2,gw*.96,gh*.72);
+  lane.addColorStop(0,'rgba(115,142,180,0)');
+  lane.addColorStop(.48,'rgba(176,165,185,.12)');
+  lane.addColorStop(1,'rgba(93,137,178,0)');
+  g.strokeStyle=lane;g.shadowColor='rgba(139,161,205,.24)';g.shadowBlur=24;
+  g.beginPath();g.moveTo(gw*.40,gh*.22);g.bezierCurveTo(gw*.55,gh*.05,gw*.70,gh*.91,gw*.98,gh*.62);g.stroke();
+  g.restore();
+  const yaw=frame*.00030,tilt=.72+Math.sin(frame*.00016)*.045;
   const ca=Math.cos(yaw),sa=Math.sin(yaw),ct=Math.cos(tilt),st=Math.sin(tilt);
   const glow=g.createRadialGradient(cx,cy,2,cx,cy,scale*.72);
   glow.addColorStop(0,'rgba(132,153,190,.18)');
@@ -110,7 +136,7 @@
   projected.sort((a,b)=>a.z-b.z);
   for(const p of projected){
    const tw=.78+.22*Math.sin(frame*.009+p.t*11);
-   const col=p.t<.30?'239,207,168':p.t<.68?'145,174,211':'137,126,181';
+   const col=p.t<.24?'244,218,184':p.t<.56?'166,190,220':p.t<.82?'166,145,190':'119,157,190';
    g.fillStyle='rgba('+col+','+(p.alpha*tw)+')';
    g.beginPath();g.arc(p.x,p.y,p.r,0,Math.PI*2);g.fill();
   }
