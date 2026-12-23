@@ -581,3 +581,19 @@
  background:radial-gradient(ellipse at 30% 27%,rgba(255,255,255,.13),transparent 35%),radial-gradient(ellipse at 78% 55%,rgba(1,8,20,.05),rgba(1,8,20,.25) 84%,rgba(0,0,0,.48) 100%)!important;
 }
 .earth-map-fallback{filter:saturate(1.22) brightness(1.12)!important}
+
+
+/* V41 — natural NASA Blue Marble true-colour surface */
+.earth-map{
+ filter:saturate(1.20) brightness(1.17) contrast(1.04)!important;
+}
+.earth-css-globe{
+ box-shadow:inset -15px -8px 27px rgba(0,0,0,.42),inset 7px 4px 18px rgba(225,242,252,.22),0 22px 38px rgba(0,0,0,.42)!important;
+}
+.earth-css-globe:before{
+ box-shadow:inset 7px 3px 16px rgba(235,247,255,.20),inset -14px -5px 23px rgba(0,0,0,.40)!important;
+ background:radial-gradient(ellipse at 32% 25%,rgba(255,255,255,.10),transparent 42%),linear-gradient(90deg,rgba(0,0,0,.08),transparent 30%,transparent 72%,rgba(0,0,0,.10))!important;
+}
+.earth-shading{
+ background:radial-gradient(ellipse at 29% 25%,rgba(255,255,255,.12),transparent 36%),radial-gradient(ellipse at 78% 55%,rgba(1,8,20,.04),rgba(1,8,20,.20) 86%,rgba(0,0,0,.42) 100%)!important;
+}
