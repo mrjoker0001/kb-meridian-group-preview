@@ -110,3 +110,14 @@
 @media(prefers-reduced-motion:reduce){
  .hero-3d-backdrop{display:none}
 }
+
+/* Stronger visible 3D global scene, blended into the original hero art direction */
+.hero{position:relative;isolation:isolate;overflow:hidden}
+.hero-3d-backdrop{position:absolute!important;inset:0!important;z-index:1!important;display:block!important;pointer-events:none;opacity:1!important;overflow:hidden}
+.hero-3d-backdrop canvas{position:absolute;inset:0;display:block;width:100%!important;height:100%!important;opacity:1!important}
+.hero:before{z-index:2!important;opacity:.12!important;pointer-events:none}
+.hero:after{z-index:2!important;opacity:.55!important;pointer-events:none}
+.hero-copy{position:relative;z-index:4!important}
+.globe-stage{position:relative;z-index:4!important}
+@media(max-width:850px){.hero-3d-backdrop{opacity:.78!important}}
+@media(prefers-reduced-motion:reduce){.hero-3d-backdrop{display:block!important}}
