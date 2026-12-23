@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#101d31">
 <title>KB MERIDIAN GROUP | Global Wholesale</title>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=25">
+<link rel="stylesheet" href="styles.css?v=26">
 </head>
 <body>
 <header class="topbar">
@@ -103,9 +103,24 @@ if(T&&spaceHost){
   const starGeo=new T.BufferGeometry();starGeo.setAttribute('position',new T.BufferAttribute(positions,3));starGeo.setAttribute('aSize',new T.BufferAttribute(sizes,1));
   const starMat=new T.ShaderMaterial({transparent:true,depthWrite:false,blending:T.AdditiveBlending,uniforms:{uTime:{value:0}},vertexShader:'attribute float aSize; uniform float uTime; void main(){vec4 mv=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatrix*mv;gl_PointSize=aSize*(1.0+0.22*sin(uTime*1.4+position.x*19.0));}',fragmentShader:'void main(){float d=length(gl_PointCoord-.5);float a=1.0-smoothstep(.12,.5,d);gl_FragColor=vec4(.72,.84,1.0,a*.8);}'});
   const stars=new T.Points(starGeo,starMat);stars.position.z=.1;spaceScene.add(stars);
+  // Layered deep-field dust creates gentle 3D parallax.
+  const dustLayers=[];
+  for(let layer=0;layer<3;layer++){
+   const count=layer===0?180:layer===1?120:70,arr=new Float32Array(count*3);
+   for(let i=0;i<count;i++){arr[i*3]=(rand()*2-1)*2.4;arr[i*3+1]=(rand()*2-1)*1.45;arr[i*3+2]=-.35+layer*.22+rand()*.12}
+   const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(arr,3));
+   const m=new T.PointsMaterial({color:layer===1?0x9bbbd4:0xd9e6f0,size:layer===0?1.0:1.5,transparent:true,opacity:layer===0?.28:.42,depthWrite:false,blending:T.AdditiveBlending,sizeAttenuation:false});
+   const p=new T.Points(g,m);spaceScene.add(p);dustLayers.push(p);
+  }
+  // A periodic shooting star crosses the deep-space backdrop.
+  const meteorGroup=new T.Group();spaceScene.add(meteorGroup);
+  const meteorGeo=new T.BufferGeometry();meteorGeo.setAttribute('position',new T.BufferAttribute(new Float32Array([-.18,.10,0,.04,-.02,0,.30,-.16,0,.58,-.34,0]),3));
+  const meteorLine=new T.Line(meteorGeo,new T.LineBasicMaterial({color:0xc8e4f7,transparent:true,opacity:0,blending:T.AdditiveBlending}));meteorGroup.add(meteorLine);
+  const meteorHead=new T.Mesh(new T.SphereGeometry(.012,8,8),new T.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:0}));meteorHead.position.set(-.18,.10,.01);meteorGroup.add(meteorHead);
+  let meteorCycle=0;
   let spaceRaf=0;const spaceResize=()=>spaceRenderer.setSize(Math.max(spaceHost.clientWidth,1),Math.max(spaceHost.clientHeight,1),false);
   const spaceRO=new ResizeObserver(spaceResize);spaceRO.observe(spaceHost);spaceResize();
-  const spaceClock=new T.Clock();const drawSpace=()=>{spaceRaf=requestAnimationFrame(drawSpace);const t=spaceClock.getElapsedTime();nebulaMat.uniforms.uTime.value=t;starMat.uniforms.uTime.value=t;stars.rotation.z=Math.sin(t*.018)*.012;spaceRenderer.render(spaceScene,spaceCamera)};drawSpace();
+  const spaceClock=new T.Clock();const drawSpace=()=>{spaceRaf=requestAnimationFrame(drawSpace);const t=spaceClock.getElapsedTime();nebulaMat.uniforms.uTime.value=t;starMat.uniforms.uTime.value=t;stars.rotation.z=Math.sin(t*.018)*.012;dustLayers.forEach((p,i)=>{p.position.x=Math.sin(t*(.018+i*.009))*(.025+i*.012);p.position.y=Math.cos(t*(.014+i*.007))*(.018+i*.01)});meteorCycle=(meteorCycle+.0035)%1;const meteorOn=meteorCycle>.72&&meteorCycle<.88;meteorLine.material.opacity=meteorOn?Math.sin((meteorCycle-.72)/.16*Math.PI)*.8:0;meteorHead.material.opacity=meteorLine.material.opacity;meteorGroup.position.set(-.95+meteorCycle*.8,.72-meteorCycle*.55,0);spaceRenderer.render(spaceScene,spaceCamera)};drawSpace();
   addEventListener('pagehide',()=>{cancelAnimationFrame(spaceRaf);spaceRO.disconnect();spaceRenderer.dispose();starGeo.dispose();starMat.dispose();nebulaMat.dispose()},{once:true});
  }catch(err){console.warn('Cinematic space layer unavailable',err)}
 }
@@ -146,10 +161,19 @@ if(T&&host){(async()=>{try{
  scene.add(new T.AmbientLight(0x9bb4c8,.56));
  const key=new T.DirectionalLight(0xffe8c5,2.0);key.position.set(-3.5,1.8,4.5);scene.add(key);
  const fill=new T.DirectionalLight(0x4d87b2,.34);fill.position.set(3,-1.5,-3);scene.add(fill);
+ // Small satellite and three luminous nodes orbit the existing Earth.
+ const satelliteOrbit=new T.Group();scene.add(satelliteOrbit);
+ const satBody=new T.Mesh(new T.BoxGeometry(.055,.038,.045),new T.MeshStandardMaterial({color:0xc9b98f,metalness:.72,roughness:.3,emissive:0x40321a,emissiveIntensity:.25}));satBody.position.set(1.28,.12,.28);satelliteOrbit.add(satBody);
+ const panelMat=new T.MeshStandardMaterial({color:0x294b69,metalness:.55,roughness:.38,emissive:0x10283d,emissiveIntensity:.22});
+ for(const side of [-1,1]){const panel=new T.Mesh(new T.BoxGeometry(.16,.012,.075),panelMat);panel.position.set(1.28+side*.12,.12,.28);satelliteOrbit.add(panel)}
+ const antenna=new T.Mesh(new T.CylinderGeometry(.003,.003,.10,6),new T.MeshBasicMaterial({color:0xd8d0b6}));antenna.position.set(1.28,.19,.28);satelliteOrbit.add(antenna);
+ const satGlow=new T.PointLight(0x8cc9ef,.55,.55);satGlow.position.set(1.28,.12,.34);satelliteOrbit.add(satGlow);
+ const beaconOrbit=new T.Group();scene.add(beaconOrbit);const beaconMat=new T.MeshBasicMaterial({color:0xe8c98a});
+ for(let i=0;i<3;i++){const beacon=new T.Mesh(new T.SphereGeometry(.012,10,10),beaconMat);const a=i*Math.PI*2/3;beacon.position.set(Math.cos(a)*1.18,Math.sin(a)*.72,.26);beaconOrbit.add(beacon)}
  world.rotation.y=-1.05;world.rotation.x=.035;
  const resize=()=>{const w=Math.max(host.clientWidth,220),h=Math.max(host.clientHeight,220);renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()};
  const ro=new ResizeObserver(resize);ro.observe(host);resize();
- let raf=0;const tick=()=>{raf=requestAnimationFrame(tick);world.rotation.y+=.00019;if(world.userData.clouds)world.userData.clouds.rotation.y+=.000035;renderer.render(scene,camera)};tick();
+ let raf=0;const tick=()=>{raf=requestAnimationFrame(tick);world.rotation.y+=.00019;if(world.userData.clouds)world.userData.clouds.rotation.y+=.000035;satelliteOrbit.rotation.y+=.0024;satelliteOrbit.rotation.x=.20+Math.sin(performance.now()*.00022)*.035;beaconOrbit.rotation.y-=.00075;renderer.render(scene,camera)};tick();
  addEventListener('pagehide',()=>{cancelAnimationFrame(raf);ro.disconnect();renderer.dispose();day.dispose();cloudMap?.dispose();nightMap?.dispose()},{once:true});
  }catch(e){console.error('Earth globe',e);host.innerHTML='<div class="earth-load-error">3D Earth could not load. Please refresh with internet connected.</div>'}})()}
 </script>
