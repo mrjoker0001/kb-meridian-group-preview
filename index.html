@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#101d31">
 <title>KB MERIDIAN GROUP | Global Wholesale</title>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=26">
+<link rel="stylesheet" href="styles.css?v=27">
 </head>
 <body>
 <header class="topbar">
@@ -97,19 +97,22 @@ if(T&&spaceHost){
     }`
   });
   const nebula=new T.Mesh(new T.PlaneGeometry(2,2),nebulaMat);nebula.position.z=-.5;spaceScene.add(nebula);
-  const starCount=950,positions=new Float32Array(starCount*3),sizes=new Float32Array(starCount);
+  const starCount=2400,positions=new Float32Array(starCount*3),sizes=new Float32Array(starCount);
   let seed=9127;const rand=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296};
-  for(let i=0;i<starCount;i++){positions[i*3]=(rand()*2-1)*1.9;positions[i*3+1]=(rand()*2-1)*1.15;positions[i*3+2]=rand()*.7;sizes[i]=.7+rand()*1.6}
+  for(let i=0;i<starCount;i++){positions[i*3]=(rand()*2-1)*1.9;positions[i*3+1]=(rand()*2-1)*1.15;positions[i*3+2]=rand()*.7;sizes[i]=.8+rand()*2.2}
   const starGeo=new T.BufferGeometry();starGeo.setAttribute('position',new T.BufferAttribute(positions,3));starGeo.setAttribute('aSize',new T.BufferAttribute(sizes,1));
   const starMat=new T.ShaderMaterial({transparent:true,depthWrite:false,blending:T.AdditiveBlending,uniforms:{uTime:{value:0}},vertexShader:'attribute float aSize; uniform float uTime; void main(){vec4 mv=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatrix*mv;gl_PointSize=aSize*(1.0+0.22*sin(uTime*1.4+position.x*19.0));}',fragmentShader:'void main(){float d=length(gl_PointCoord-.5);float a=1.0-smoothstep(.12,.5,d);gl_FragColor=vec4(.72,.84,1.0,a*.8);}'});
   const stars=new T.Points(starGeo,starMat);stars.position.z=.1;spaceScene.add(stars);
+  // Cinematic distant stellar core with layered halo and soft radial rays.
+  const flareMat=new T.ShaderMaterial({transparent:true,depthWrite:false,blending:T.AdditiveBlending,uniforms:{uTime:{value:0}},vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position,1.);}',fragmentShader:`varying vec2 vUv;uniform float uTime;void main(){vec2 p=vUv-.5;p.x*=.78;float r=length(p);float halo=exp(-r*9.0)*.34;float core=exp(-r*48.0)*.72;float rays=pow(max(0.,1.-abs(p.y)*3.0),13.0)*.035+pow(max(0.,1.-abs(p.x)*3.0),15.0)*.025;float pulse=.92+.08*sin(uTime*.65);vec3 c=mix(vec3(.28,.55,.78),vec3(1.0,.83,.61),smoothstep(.18,0.,r));gl_FragColor=vec4(c,(halo+core+rays)*pulse);}`});
+  const stellarFlare=new T.Mesh(new T.PlaneGeometry(.9,.9),flareMat);stellarFlare.position.set(.48,.22,-.28);spaceScene.add(stellarFlare);
   // Layered deep-field dust creates gentle 3D parallax.
   const dustLayers=[];
   for(let layer=0;layer<3;layer++){
-   const count=layer===0?180:layer===1?120:70,arr=new Float32Array(count*3);
+   const count=layer===0?420:layer===1?260:150,arr=new Float32Array(count*3);
    for(let i=0;i<count;i++){arr[i*3]=(rand()*2-1)*2.4;arr[i*3+1]=(rand()*2-1)*1.45;arr[i*3+2]=-.35+layer*.22+rand()*.12}
    const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(arr,3));
-   const m=new T.PointsMaterial({color:layer===1?0x9bbbd4:0xd9e6f0,size:layer===0?1.0:1.5,transparent:true,opacity:layer===0?.28:.42,depthWrite:false,blending:T.AdditiveBlending,sizeAttenuation:false});
+   const m=new T.PointsMaterial({color:layer===1?0x9bbbd4:0xd9e6f0,size:layer===0?1.0:1.5,transparent:true,opacity:layer===0?.36:.52,depthWrite:false,blending:T.AdditiveBlending,sizeAttenuation:false});
    const p=new T.Points(g,m);spaceScene.add(p);dustLayers.push(p);
   }
   // A periodic shooting star crosses the deep-space backdrop.
@@ -120,8 +123,8 @@ if(T&&spaceHost){
   let meteorCycle=0;
   let spaceRaf=0;const spaceResize=()=>spaceRenderer.setSize(Math.max(spaceHost.clientWidth,1),Math.max(spaceHost.clientHeight,1),false);
   const spaceRO=new ResizeObserver(spaceResize);spaceRO.observe(spaceHost);spaceResize();
-  const spaceClock=new T.Clock();const drawSpace=()=>{spaceRaf=requestAnimationFrame(drawSpace);const t=spaceClock.getElapsedTime();nebulaMat.uniforms.uTime.value=t;starMat.uniforms.uTime.value=t;stars.rotation.z=Math.sin(t*.018)*.012;dustLayers.forEach((p,i)=>{p.position.x=Math.sin(t*(.018+i*.009))*(.025+i*.012);p.position.y=Math.cos(t*(.014+i*.007))*(.018+i*.01)});meteorCycle=(meteorCycle+.0035)%1;const meteorOn=meteorCycle>.72&&meteorCycle<.88;meteorLine.material.opacity=meteorOn?Math.sin((meteorCycle-.72)/.16*Math.PI)*.8:0;meteorHead.material.opacity=meteorLine.material.opacity;meteorGroup.position.set(-.95+meteorCycle*.8,.72-meteorCycle*.55,0);spaceRenderer.render(spaceScene,spaceCamera)};drawSpace();
-  addEventListener('pagehide',()=>{cancelAnimationFrame(spaceRaf);spaceRO.disconnect();spaceRenderer.dispose();starGeo.dispose();starMat.dispose();nebulaMat.dispose()},{once:true});
+  const spaceClock=new T.Clock();const drawSpace=()=>{spaceRaf=requestAnimationFrame(drawSpace);const t=spaceClock.getElapsedTime();nebulaMat.uniforms.uTime.value=t;starMat.uniforms.uTime.value=t;flareMat.uniforms.uTime.value=t;stars.rotation.z=Math.sin(t*.018)*.012;dustLayers.forEach((p,i)=>{p.position.x=Math.sin(t*(.018+i*.009))*(.025+i*.012);p.position.y=Math.cos(t*(.014+i*.007))*(.018+i*.01)});meteorCycle=(meteorCycle+.0055)%1;const meteorOn=meteorCycle>.58&&meteorCycle<.78;meteorLine.material.opacity=meteorOn?Math.sin((meteorCycle-.58)/.20*Math.PI)*.8:0;meteorHead.material.opacity=meteorLine.material.opacity;meteorGroup.position.set(-.95+meteorCycle*.8,.72-meteorCycle*.55,0);spaceRenderer.render(spaceScene,spaceCamera)};drawSpace();
+  addEventListener('pagehide',()=>{cancelAnimationFrame(spaceRaf);spaceRO.disconnect();spaceRenderer.dispose();starGeo.dispose();starMat.dispose();nebulaMat.dispose();flareMat.dispose()},{once:true});
  }catch(err){console.warn('Cinematic space layer unavailable',err)}
 }
 
