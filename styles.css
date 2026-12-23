@@ -613,3 +613,45 @@
     radial-gradient(ellipse at 32% 25%,rgba(255,255,255,.11),transparent 42%),
     linear-gradient(90deg,rgba(0,0,0,.045),transparent 30%,transparent 72%,rgba(0,0,0,.07))!important;
 }
+
+
+/* V44 — cinematic atmospheric depth: distant nebula, soft star haze and natural contrast */
+.hero.hero-clean{
+ background:
+  radial-gradient(ellipse 48% 54% at 77% 42%,rgba(56,91,132,.24),transparent 76%),
+  radial-gradient(ellipse 36% 32% at 61% 15%,rgba(89,69,112,.14),transparent 78%),
+  radial-gradient(ellipse 42% 30% at 86% 82%,rgba(42,91,125,.17),transparent 80%),
+  radial-gradient(ellipse 70% 80% at 50% 50%,rgba(12,27,48,.22),transparent 78%),
+  linear-gradient(118deg,#020713 0%,#071426 43%,#0b1d32 100%)!important;
+}
+#galaxyCanvas{
+ opacity:.98!important;
+ mix-blend-mode:screen!important;
+ filter:saturate(1.16) contrast(1.08)!important;
+}
+.hero.hero-clean:before{
+ opacity:.42!important;
+ background-size:310px 250px,390px 310px,470px 350px,420px 330px,490px 350px,360px 270px!important;
+}
+.hero.hero-clean:after{
+ content:""!important;display:block!important;position:absolute!important;inset:0!important;
+ z-index:1!important;pointer-events:none!important;opacity:1!important;filter:none!important;
+ background:
+  radial-gradient(ellipse 40% 32% at 73% 42%,rgba(119,143,177,.075),transparent 78%),
+  radial-gradient(ellipse 30% 20% at 83% 67%,rgba(163,126,148,.065),transparent 80%),
+  linear-gradient(90deg,rgba(2,8,18,.30) 0%,rgba(3,10,20,.08) 43%,transparent 75%),
+  linear-gradient(0deg,rgba(2,7,16,.22),transparent 36%,rgba(2,7,16,.12))!important;
+}
+.hero-clean .hero-copy{ text-shadow:0 3px 24px rgba(0,0,0,.30)!important }
+.hero-clean .globe-core{
+ filter:drop-shadow(0 24px 38px rgba(0,0,0,.48))!important;
+}
+@media(max-width:700px){
+ #galaxyCanvas{opacity:.84!important;filter:saturate(1.12) contrast(1.06)!important}
+ .hero.hero-clean:after{
+  background:
+   linear-gradient(180deg,rgba(2,8,18,.20),transparent 34%,rgba(2,8,18,.16)),
+   linear-gradient(90deg,rgba(2,8,18,.18),transparent 88%)!important;
+ }
+}
+@media(prefers-reduced-motion:reduce){#galaxyCanvas{opacity:.62!important}}
