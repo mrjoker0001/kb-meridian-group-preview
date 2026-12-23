@@ -565,3 +565,19 @@
 @keyframes earthMapDrift{from{background-position:0 center}to{background-position:205% center}}
 @media(max-width:540px){.earth-css-globe{width:100%}}
 @media(prefers-reduced-motion:reduce){.earth-map{animation:none!important}}
+
+
+/* V40 — natural daylight Earth palette: brighter oceans, land and softer night-side shading */
+.earth-css-globe{
+ background:radial-gradient(circle at 34% 28%,rgba(255,255,255,.28),transparent 27%),linear-gradient(145deg,#267eaa 0%,#0b416d 58%,#041a32 100%)!important;
+ box-shadow:inset -14px -8px 28px rgba(0,0,0,.48),inset 7px 4px 18px rgba(213,235,248,.24),0 22px 38px rgba(0,0,0,.42)!important;
+}
+.earth-css-globe:before{
+ box-shadow:inset 8px 3px 16px rgba(235,247,255,.24),inset -13px -5px 22px rgba(0,0,0,.48)!important;
+ background:radial-gradient(ellipse at 32% 25%,rgba(255,255,255,.13),transparent 42%),linear-gradient(90deg,rgba(0,0,0,.10),transparent 27%,transparent 72%,rgba(0,0,0,.12))!important;
+}
+.earth-map{filter:saturate(1.42) brightness(1.22) contrast(1.06)!important}
+.earth-shading{
+ background:radial-gradient(ellipse at 30% 27%,rgba(255,255,255,.13),transparent 35%),radial-gradient(ellipse at 78% 55%,rgba(1,8,20,.05),rgba(1,8,20,.25) 84%,rgba(0,0,0,.48) 100%)!important;
+}
+.earth-map-fallback{filter:saturate(1.22) brightness(1.12)!important}
