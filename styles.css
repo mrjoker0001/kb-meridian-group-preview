@@ -47,9 +47,36 @@
 #earthCanvas canvas{width:100%!important;height:100%!important;display:block}
 
 
-/* True 3D NASA Earth globe */
-#earthCanvas{width:100%;height:100%;min-height:320px;position:relative;z-index:2;display:block;overflow:visible}
-#earthCanvas canvas{width:100%!important;height:100%!important;display:block;outline:none}
-.globe-core{width:min(440px,92%);height:auto;aspect-ratio:1;border:0!important;outline:0!important;box-shadow:none!important;border-radius:50%;overflow:visible!important;filter:drop-shadow(0 18px 28px #020b18aa)}
+/* True 3D Earth — enforce a square viewport so the sphere can never stretch */
+.globe-core{
+  width:min(440px,92vw)!important;
+  height:auto!important;
+  aspect-ratio:1 / 1!important;
+  flex:0 0 auto;
+  border:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+  border-radius:50%;
+  overflow:hidden!important;
+  filter:drop-shadow(0 18px 28px #020b18aa);
+}
+#earthCanvas{
+  position:relative;
+  display:block;
+  width:100%!important;
+  height:100%!important;
+  min-height:0!important;
+  aspect-ratio:1 / 1!important;
+  overflow:hidden;
+}
+#earthCanvas canvas{
+  display:block;
+  width:100%!important;
+  height:100%!important;
+  aspect-ratio:1 / 1!important;
+  outline:none;
+}
 .globe-aura,.globe-orbit,.network-label,.network-caption{display:none!important}
-@media(max-width:540px){#earthCanvas{min-height:280px}.globe-core{width:min(360px,100%)}}
+@media(max-width:540px){
+  .globe-core{width:min(340px,88vw)!important}
+}
