@@ -527,3 +527,41 @@
  .hero.hero-clean:after{background:linear-gradient(90deg,rgba(3,10,20,.34),transparent 85%)!important}
 }
 @media(prefers-reduced-motion:reduce){#galaxyCanvas{opacity:.5!important}}
+
+
+/* V39 — native-browser Earth and animated spiral galaxy; no WebGL dependency */
+#galaxyCanvas{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;z-index:0!important;pointer-events:none!important;opacity:.9!important;display:block!important}
+.hero.hero-clean:before{z-index:1!important;opacity:.28!important}
+.hero.hero-clean:after{z-index:1!important;opacity:.44!important;pointer-events:none!important}
+.hero-clean .hero-copy,.hero-clean .globe-stage-v2{position:relative!important;z-index:3!important}
+.hero-clean #earthCanvas{display:grid!important;place-items:center!important;overflow:visible!important}
+.earth-css-globe{
+ position:relative;width:100%;aspect-ratio:1;border-radius:50%;overflow:hidden;
+ background:
+  radial-gradient(circle at 34% 28%,rgba(255,255,255,.22),transparent 25%),
+  radial-gradient(circle at 66% 76%,#071629 0%,#020812 72%);
+ box-shadow:inset -24px -12px 42px rgba(0,0,0,.78),inset 8px 4px 22px rgba(171,208,231,.18),0 22px 38px rgba(0,0,0,.46);
+ isolation:isolate;transform:translateZ(0);
+}
+.earth-css-globe:before{
+ content:"";position:absolute;inset:-1px;border-radius:50%;z-index:3;pointer-events:none;
+ box-shadow:inset 10px 4px 20px rgba(213,233,247,.20),inset -22px -8px 34px rgba(0,0,0,.82);
+ background:radial-gradient(ellipse at 32% 25%,rgba(255,255,255,.12),transparent 42%),linear-gradient(90deg,rgba(0,0,0,.30),transparent 34%,transparent 62%,rgba(0,0,0,.22));
+}
+.earth-map{
+ position:absolute;inset:0;border-radius:50%;
+ background-image:url('https://threejs.org/examples/textures/planets/earth_atmos_2048.jpg');
+ background-size:205% 100%;background-repeat:repeat-x;background-position:0 center;
+ filter:saturate(1.12) contrast(1.05);
+ animation:earthMapDrift 42s linear infinite;
+}
+.earth-shading{position:absolute;inset:0;border-radius:50%;z-index:2;pointer-events:none;
+ background:radial-gradient(ellipse at 30% 27%,rgba(255,255,255,.10),transparent 32%),radial-gradient(ellipse at 74% 52%,rgba(1,8,20,.10),rgba(1,8,20,.56) 82%,rgba(0,0,0,.88) 100%);
+}
+.earth-map-fallback{
+ display:grid;place-items:center;color:rgba(240,244,248,.7);font-size:10px;letter-spacing:.16em;
+ background:radial-gradient(circle at 35% 35%,#3f7896,#123d5d 48%,#06192e 74%);
+}
+@keyframes earthMapDrift{from{background-position:0 center}to{background-position:205% center}}
+@media(max-width:540px){.earth-css-globe{width:100%}}
+@media(prefers-reduced-motion:reduce){.earth-map{animation:none!important}}
