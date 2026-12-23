@@ -63,15 +63,46 @@ const backdrop=document.getElementById('heroBackdrop'),host=document.getElementB
 let T;
 try{T=await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js')}catch(e){console.error(e)}
 if(T&&host){(async()=>{try{
- const loader=new T.TextureLoader();loader.setCrossOrigin('anonymous');let map;
- for(const url of ['https://cdn.jsdelivr.net/gh/bobbyroe/threejs-earth@update-2024/textures/earth-daymap-4k.jpg','https://raw.githubusercontent.com/renchies/three-sandbox/main/earth/assets/2k_earth_daymap.jpg','https://www.solarsystemscope.com/textures/download/2k_earth_daymap.jpg']){try{map=await loader.loadAsync(url);break}catch(e){}}
- if(!map)throw Error('Earth texture unavailable');map.colorSpace=T.SRGBColorSpace;
- const scene=new T.Scene(),camera=new T.PerspectiveCamera(34,1,.1,100);camera.position.z=3.15;
- const renderer=new T.WebGLRenderer({antialias:true,alpha:true});renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.5));renderer.setClearColor(0,0);host.replaceChildren(renderer.domElement);
- const group=new T.Group();scene.add(group);group.add(new T.Mesh(new T.SphereGeometry(1,144,144),new T.MeshPhongMaterial({map,shininess:9,specular:new T.Color(0x30485a)})));
- scene.add(new T.AmbientLight(0xffffff,.95));const sun=new T.DirectionalLight(0xfff1dc,1.8);sun.position.set(-3,1.7,4);scene.add(sun);group.rotation.y=-1;
- const resize=()=>{const w=Math.max(host.clientWidth,220),h=Math.max(host.clientHeight,220);renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()};const ro=new ResizeObserver(resize);ro.observe(host);resize();let raf;const tick=()=>{raf=requestAnimationFrame(tick);group.rotation.y+=.00028;renderer.render(scene,camera)};tick();
- addEventListener('pagehide',()=>{cancelAnimationFrame(raf);ro.disconnect();renderer.dispose();map.dispose()},{once:true});
+ const loader=new T.TextureLoader();loader.setCrossOrigin('anonymous');
+ const getTexture=async(url)=>{try{return await loader.loadAsync(url)}catch(e){return null}};
+ const sources=[
+  'https://www.solarsystemscope.com/textures/download/2k_earth_daymap.jpg',
+  'https://cdn.jsdelivr.net/gh/bobbyroe/threejs-earth@update-2024/textures/earth-daymap-4k.jpg',
+  'https://raw.githubusercontent.com/renchies/three-sandbox/main/earth/assets/2k_earth_daymap.jpg'
+ ];
+ let day=null;for(const url of sources){day=await getTexture(url);if(day)break}
+ if(!day)throw Error('Earth surface texture unavailable');
+ day.colorSpace=T.SRGBColorSpace;
+ const [cloudMap,nightMap]=await Promise.all([
+  getTexture('https://www.solarsystemscope.com/textures/download/2k_earth_clouds.png'),
+  getTexture('https://www.solarsystemscope.com/textures/download/2k_earth_nightmap.jpg')
+ ]);
+ if(nightMap)nightMap.colorSpace=T.SRGBColorSpace;
+ const scene=new T.Scene(),camera=new T.PerspectiveCamera(34,1,.1,100);camera.position.z=3.08;
+ const renderer=new T.WebGLRenderer({antialias:true,alpha:true,premultipliedAlpha:false});
+ renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.6));renderer.setClearColor(0x000000,0);host.replaceChildren(renderer.domElement);
+ const world=new T.Group();scene.add(world);
+ const earthMat=new T.MeshPhongMaterial({map:day,shininess:17,specular:new T.Color(0x536c7b),emissive:nightMap?new T.Color(0x18202a):new T.Color(0x000000),emissiveMap:nightMap||null,emissiveIntensity:nightMap?.38:0});
+ const earth=new T.Mesh(new T.SphereGeometry(1,160,160),earthMat);world.add(earth);
+ if(cloudMap){
+  cloudMap.colorSpace=T.SRGBColorSpace;
+  const cloudMat=new T.MeshPhongMaterial({map:cloudMap,transparent:true,opacity:.22,depthWrite:false,blending:T.NormalBlending});
+  const clouds=new T.Mesh(new T.SphereGeometry(1.006,160,160),cloudMat);world.add(clouds);
+  world.userData.clouds=clouds;
+ }
+ // Thin blue atmospheric limb, physically outside the surface and softly blended.
+ const atmosphere=new T.Mesh(new T.SphereGeometry(1.025,128,128),new T.MeshBasicMaterial({color:0x5ca6d1,transparent:true,opacity:.105,side:T.BackSide,blending:T.AdditiveBlending,depthWrite:false}));
+ world.add(atmosphere);
+ const rim=new T.Mesh(new T.SphereGeometry(1.012,128,128),new T.MeshBasicMaterial({color:0x8abbd4,transparent:true,opacity:.055,side:T.FrontSide,blending:T.AdditiveBlending,depthWrite:false}));
+ world.add(rim);
+ scene.add(new T.AmbientLight(0x9bb4c8,.56));
+ const key=new T.DirectionalLight(0xffe8c5,2.0);key.position.set(-3.5,1.8,4.5);scene.add(key);
+ const fill=new T.DirectionalLight(0x4d87b2,.34);fill.position.set(3,-1.5,-3);scene.add(fill);
+ world.rotation.y=-1.05;world.rotation.x=.035;
+ const resize=()=>{const w=Math.max(host.clientWidth,220),h=Math.max(host.clientHeight,220);renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()};
+ const ro=new ResizeObserver(resize);ro.observe(host);resize();
+ let raf=0;const tick=()=>{raf=requestAnimationFrame(tick);world.rotation.y+=.00019;if(world.userData.clouds)world.userData.clouds.rotation.y+=.000035;renderer.render(scene,camera)};tick();
+ addEventListener('pagehide',()=>{cancelAnimationFrame(raf);ro.disconnect();renderer.dispose();day.dispose();cloudMap?.dispose();nightMap?.dispose()},{once:true});
  }catch(e){console.error('Earth globe',e);host.innerHTML='<div class="earth-load-error">3D Earth could not load. Please refresh with internet connected.</div>'}})()}
 </script>
 
