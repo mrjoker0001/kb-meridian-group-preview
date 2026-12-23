@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#101d31">
 <title>KB MERIDIAN GROUP | Global Wholesale</title>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=38">
+<link rel="stylesheet" href="styles.css?v=39">
 </head>
 <body>
 <header class="topbar">
@@ -56,101 +56,72 @@
 <footer><a class="brand" href="#"><span class="brand-mark">KM</span><span><b>KB MERIDIAN</b><small>G R O U P</small></span></a><span>© 2026 KB MERIDIAN GROUP · Website preview</span><a href="#quote">Start an enquiry ↗</a></footer>
 <div class="modal-backdrop" id="modal" aria-hidden="true"><div class="modal"><button class="modal-close" aria-label="Close">×</button><div id="modalContent"></div></div></div>
 <script src="script.js"></script>
-<script type="module">
-const earthHost=document.getElementById('earthCanvas');
-const galaxyHost=document.getElementById('galaxyCanvas');
-try{
- const T=await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js');
- const makeRenderer=(canvas,alpha=true)=>{
-  const renderer=new T.WebGLRenderer({canvas,alpha,antialias:true,powerPreference:'high-performance'});
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.35));
-  renderer.setClearColor(0x000000,0);renderer.outputColorSpace=T.SRGBColorSpace;
-  return renderer;
- };
- // Deep 3D Milky Way: a tilted spiral disk, layered dust and distant stars.
- const galaxyScene=new T.Scene();
- const galaxyCamera=new T.PerspectiveCamera(52,1,.1,100);galaxyCamera.position.set(0,0,12);
- const galaxyRenderer=makeRenderer(galaxyHost,true);
- const galaxyGroup=new T.Group();galaxyGroup.rotation.set(.42,-.18,-.28);galaxyScene.add(galaxyGroup);
- const count=12500,positions=new Float32Array(count*3),colors=new Float32Array(count*3),sizes=new Float32Array(count);
- const inner=new T.Color('#f6dfbd'),mid=new T.Color('#a7b8d0'),outer=new T.Color('#718bb8');
- for(let i=0;i<count;i++){
-  const radius=Math.pow(Math.random(),.72)*7.2;
-  const arm=(i%5)*(Math.PI*2/5);
-  const angle=arm+radius*1.12+(Math.random()-.5)*(.34+radius*.055);
-  positions[i*3]=Math.cos(angle)*radius;
-  positions[i*3+1]=(Math.random()-.5)*(.22+radius*.055);
-  positions[i*3+2]=Math.sin(angle)*radius*.72;
-  const c=inner.clone().lerp(mid,Math.min(radius/4.8,1)).lerp(outer,Math.max(0,(radius-3.2)/4.2));
-  const variation=.78+Math.random()*.42;
-  colors[i*3]=c.r*variation;colors[i*3+1]=c.g*variation;colors[i*3+2]=c.b*variation;
-  sizes[i]=.7+Math.random()*1.7;
+<script>
+(()=>{
+ const earthHost=document.getElementById('earthCanvas');
+ const galaxy=document.getElementById('galaxyCanvas');
+ if(!earthHost||!galaxy)return;
+ // Native 2D galaxy renderer: no WebGL, module imports or 3D engine required.
+ const g=galaxy.getContext('2d');
+ const stars=Array.from({length:520},()=>({x:Math.random(),y:Math.random(),r:Math.random()*1.25+.2,a:Math.random()*.55+.18,p:Math.random()*6.28}));
+ const arms=5,nebula=[];
+ for(let i=0;i<7800;i++){
+  const radius=Math.pow(Math.random(),.72)*.47;
+  const arm=Math.floor(Math.random()*arms)*Math.PI*2/arms;
+  const angle=arm+radius*17+(Math.random()-.5)*(.18+radius*.9);
+  nebula.push({x:.72+Math.cos(angle)*radius*1.55,y:.49+Math.sin(angle)*radius*.62,r:.25+Math.random()*1.1,a:.10+Math.random()*.36,t:Math.random()});
  }
- const diskGeometry=new T.BufferGeometry();
- diskGeometry.setAttribute('position',new T.BufferAttribute(positions,3));
- diskGeometry.setAttribute('color',new T.BufferAttribute(colors,3));
- const disk=new T.Points(diskGeometry,new T.PointsMaterial({size:.035,vertexColors:true,transparent:true,opacity:.82,depthWrite:false,sizeAttenuation:true}));
- galaxyGroup.add(disk);
- const starCount=2200,starPositions=new Float32Array(starCount*3);
- for(let i=0;i<starCount;i++){
-  starPositions[i*3]=(Math.random()-.5)*27;
-  starPositions[i*3+1]=(Math.random()-.5)*15;
-  starPositions[i*3+2]=(Math.random()-.5)*15-2;
- }
- const starGeometry=new T.BufferGeometry();starGeometry.setAttribute('position',new T.BufferAttribute(starPositions,3));
- const stars=new T.Points(starGeometry,new T.PointsMaterial({color:0xd9e5f4,size:.018,transparent:true,opacity:.72,depthWrite:false}));
- galaxyScene.add(stars);
+ let gw=0,gh=0,frame=0;
  const resizeGalaxy=()=>{
-  const w=Math.max(galaxyHost.clientWidth,1),h=Math.max(galaxyHost.clientHeight,1);
-  galaxyRenderer.setSize(w,h,false);galaxyCamera.aspect=w/h;galaxyCamera.updateProjectionMatrix();
+  const d=Math.min(devicePixelRatio||1,1.5),w=Math.max(galaxy.clientWidth,1),h=Math.max(galaxy.clientHeight,1);
+  galaxy.width=Math.round(w*d);galaxy.height=Math.round(h*d);g.setTransform(d,0,0,d,0,0);gw=w;gh=h;
  };
- const galaxyObserver=new ResizeObserver(resizeGalaxy);galaxyObserver.observe(galaxyHost);resizeGalaxy();
- // Load the Earth map from a primary and two independent public mirrors.
- const loader=new T.TextureLoader();loader.setCrossOrigin('anonymous');
- const candidates=[
+ new ResizeObserver(resizeGalaxy).observe(galaxy);resizeGalaxy();
+ const drawGalaxy=()=>{
+  frame++;
+  g.clearRect(0,0,gw,gh);
+  const glow=g.createRadialGradient(gw*.72,gh*.48,2,gw*.72,gh*.48,Math.max(gw,gh)*.72);
+  glow.addColorStop(0,'rgba(108,132,173,.13)');glow.addColorStop(.32,'rgba(88,91,139,.085)');glow.addColorStop(1,'rgba(3,10,23,0)');
+  g.fillStyle=glow;g.fillRect(0,0,gw,gh);
+  g.save();g.translate(gw*.72,gh*.49);g.rotate(-.25+Math.sin(frame*.00012)*.035);
+  for(const p of nebula){
+   const x=(p.x-.72)*gw,y=(p.y-.49)*gh;
+   const tw=.72+.28*Math.sin(frame*.012+p.t*8);
+   g.fillStyle=p.t<.32?'rgba(239,207,168,'+(p.a*tw)+')':p.t<.68?'rgba(142,166,205,'+(p.a*tw)+')':'rgba(123,113,169,'+(p.a*tw)+')';
+   g.beginPath();g.arc(x,y,p.r,0,Math.PI*2);g.fill();
+  }
+  g.restore();
+  for(const p of stars){
+   const tw=.55+.45*Math.sin(frame*.018+p.p);
+   g.globalAlpha=p.a*tw;g.fillStyle='#dce8f7';g.beginPath();g.arc(p.x*gw,p.y*gh,p.r,0,Math.PI*2);g.fill();
+  }
+  g.globalAlpha=1;
+  requestAnimationFrame(drawGalaxy);
+ };
+ drawGalaxy();
+ // Earth globe with a real equirectangular satellite map, animated by horizontal texture drift.
+ const earth=document.createElement('div');earth.className='earth-css-globe';
+ const map=document.createElement('div');map.className='earth-map';
+ const shade=document.createElement('div');shade.className='earth-shading';
+ earth.append(map,shade);earthHost.replaceChildren(earth);
+ const sources=[
   'https://threejs.org/examples/textures/planets/earth_atmos_2048.jpg',
   'https://raw.githubusercontent.com/pmndrs/drei-assets/master/earthmap1k.jpg',
   'https://www.solarsystemscope.com/textures/download/2k_earth_daymap.jpg'
  ];
- let day=null,lastError=null;
- for(const url of candidates){try{day=await loader.loadAsync(url);break}catch(e){lastError=e;console.warn('Earth texture source unavailable:',url)}}
- if(!day)throw lastError||new Error('No Earth texture source responded');
- day.colorSpace=T.SRGBColorSpace;
- let bump=null;
- try{bump=await loader.loadAsync('https://threejs.org/examples/textures/planets/earth_normal_2048.jpg')}catch(e){console.warn('Earth relief texture unavailable; continuing with colour map only.')}
- const earthScene=new T.Scene();
- const earthCamera=new T.PerspectiveCamera(34,1,.1,100);earthCamera.position.z=3.25;
- const earthRenderer=makeRenderer(earthHost,true);
- const material=new T.MeshStandardMaterial({map:day,normalMap:bump||null,normalScale:new T.Vector2(.22,.22),roughness:.98,metalness:0});
- const earth=new T.Mesh(new T.SphereGeometry(1,160,160),material);earthScene.add(earth);
- earthScene.add(new T.AmbientLight(0xb9c9d8,1.1));
- const sun=new T.DirectionalLight(0xfff0d9,2.25);sun.position.set(-3.5,1.8,4.5);earthScene.add(sun);
- const fill=new T.DirectionalLight(0x668fb0,.18);fill.position.set(3,-1,-2);earthScene.add(fill);
- const resizeEarth=()=>{
-  const w=Math.max(earthHost.clientWidth,1),h=Math.max(earthHost.clientHeight,1);
-  earthRenderer.setSize(w,h,false);earthCamera.aspect=w/h;earthCamera.updateProjectionMatrix();
+ let sourceIndex=0;
+ const loadMap=()=>{
+  if(sourceIndex>=sources.length){
+   map.classList.add('earth-map-fallback');
+   map.textContent='EARTH MAP UNAVAILABLE';
+   return;
+  }
+  const url=sources[sourceIndex++];
+  const probe=new Image();probe.onload=()=>{map.style.backgroundImage='url("'+url+'")';map.classList.remove('earth-map-fallback')};
+  probe.onerror=loadMap;probe.referrerPolicy='no-referrer';probe.src=url;
  };
- const earthObserver=new ResizeObserver(resizeEarth);earthObserver.observe(earthHost);resizeEarth();
- let raf=0;
- const animate=()=>{
-  raf=requestAnimationFrame(animate);
-  earth.rotation.y+=.00018;
-  galaxyGroup.rotation.y+=.00012;
-  galaxyGroup.rotation.z+=.000025;
-  galaxyRenderer.render(galaxyScene,galaxyCamera);
-  earthRenderer.render(earthScene,earthCamera);
- };
- animate();
- addEventListener('pagehide',()=>{
-  cancelAnimationFrame(raf);galaxyObserver.disconnect();earthObserver.disconnect();
-  galaxyRenderer.dispose();earthRenderer.dispose();day.dispose();bump?.dispose();
-  diskGeometry.dispose();disk.material.dispose();starGeometry.dispose();stars.material.dispose();
-  earth.geometry.dispose();material.dispose();
- },{once:true});
-}catch(error){
- console.error('3D space scene:',error);
- if(earthHost)earthHost.innerHTML='<div class="earth-load-error">3D Earth could not start. Please open the page with internet access and refresh.</div>';
-}
+ loadMap();
+})();
 </script>
 
 </body></html>
