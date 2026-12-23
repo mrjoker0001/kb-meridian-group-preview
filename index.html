@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#101d31">
 <title>KB MERIDIAN GROUP | Global Wholesale</title>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=36">
+<link rel="stylesheet" href="styles.css?v=37">
 </head>
 <body>
 <header class="topbar">
@@ -59,41 +59,31 @@
 const host=document.getElementById('earthCanvas');
 try {
  const T=await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js');
- const loader=new T.TextureLoader(); loader.setCrossOrigin('anonymous');
- const urls=[
-  'https://www.solarsystemscope.com/textures/download/2k_earth_daymap.jpg',
-  'https://cdn.jsdelivr.net/gh/bobbyroe/threejs-earth@update-2024/textures/earth-daymap-4k.jpg',
-  'https://raw.githubusercontent.com/renchies/three-sandbox/main/earth/assets/2k_earth_daymap.jpg'
- ];
- let texture=null;
- for(const url of urls){try{texture=await loader.loadAsync(url);if(texture)break}catch(e){}}
- if(!texture) throw new Error('Earth texture unavailable');
- texture.colorSpace=T.SRGBColorSpace;
+ const loader=new T.TextureLoader();loader.setCrossOrigin('anonymous');
+ const base='https://www.solarsystemscope.com/textures/download/';
+ const [day,bump]=await Promise.all([
+  loader.loadAsync(base+'2k_earth_daymap.jpg'),
+  loader.loadAsync(base+'2k_earth_bumpmap.jpg').catch(()=>null)
+ ]);
+ day.colorSpace=T.SRGBColorSpace;
  const scene=new T.Scene();
- const camera=new T.PerspectiveCamera(34,1,.1,100); camera.position.z=3.25;
+ const camera=new T.PerspectiveCamera(34,1,.1,100);camera.position.z=3.25;
  const renderer=new T.WebGLRenderer({alpha:true,antialias:true,premultipliedAlpha:false});
  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));
- renderer.setClearColor(0x000000,0);
- renderer.outputColorSpace=T.SRGBColorSpace;
+ renderer.setClearColor(0x000000,0);renderer.outputColorSpace=T.SRGBColorSpace;
  host.replaceChildren(renderer.domElement);
- const earth=new T.Mesh(
-  new T.SphereGeometry(1,128,128),
-  new T.MeshStandardMaterial({map:texture,roughness:1,metalness:0})
- );
- scene.add(earth);
- scene.add(new T.AmbientLight(0xb8c9d8,1.35));
- const sun=new T.DirectionalLight(0xfff0d8,2.15); sun.position.set(-3.5,1.8,4.5); scene.add(sun);
- const fill=new T.DirectionalLight(0x6d9cbd,.22); fill.position.set(3,-1,-2); scene.add(fill);
- const resize=()=>{
-  const w=Math.max(host.clientWidth,1),h=Math.max(host.clientHeight,1);
-  renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();
- };
+ const material=new T.MeshStandardMaterial({map:day,bumpMap:bump||null,bumpScale:bump?.025:0,roughness:.96,metalness:0});
+ const earth=new T.Mesh(new T.SphereGeometry(1,160,160),material);scene.add(earth);
+ scene.add(new T.AmbientLight(0xb9c9d8,1.15));
+ const sun=new T.DirectionalLight(0xfff0d9,2.35);sun.position.set(-3.5,1.8,4.5);scene.add(sun);
+ const fill=new T.DirectionalLight(0x668fb0,.16);fill.position.set(3,-1,-2);scene.add(fill);
+ const resize=()=>{const w=Math.max(host.clientWidth,1),h=Math.max(host.clientHeight,1);renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()};
  const observer=new ResizeObserver(resize);observer.observe(host);resize();
- let raf=0;const animate=()=>{raf=requestAnimationFrame(animate);earth.rotation.y+=.00022;renderer.render(scene,camera)};animate();
- addEventListener('pagehide',()=>{cancelAnimationFrame(raf);observer.disconnect();renderer.dispose();texture.dispose();earth.geometry.dispose();earth.material.dispose()},{once:true});
+ let raf=0;const animate=()=>{raf=requestAnimationFrame(animate);earth.rotation.y+=.00016;renderer.render(scene,camera)};animate();
+ addEventListener('pagehide',()=>{cancelAnimationFrame(raf);observer.disconnect();renderer.dispose();day.dispose();bump?.dispose();earth.geometry.dispose();material.dispose()},{once:true});
 } catch(error) {
  console.error('Earth renderer:',error);
- host.innerHTML='<div class="earth-load-error">Earth preview needs an internet connection. Please refresh.</div>';
+ host.innerHTML='<div class="earth-load-error">Earth map could not load. Please refresh with internet access.</div>';
 }
 </script>
 
