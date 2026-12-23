@@ -153,11 +153,7 @@ if(T&&host){(async()=>{try{
   const clouds=new T.Mesh(new T.SphereGeometry(1.006,160,160),cloudMat);world.add(clouds);
   world.userData.clouds=clouds;
  }
- // Thin blue atmospheric limb, physically outside the surface and softly blended.
- const atmosphere=new T.Mesh(new T.SphereGeometry(1.025,128,128),new T.MeshBasicMaterial({color:0x64b9ee,transparent:true,opacity:.19,side:T.BackSide,blending:T.AdditiveBlending,depthWrite:false}));
- world.add(atmosphere);
- const rim=new T.Mesh(new T.SphereGeometry(1.012,128,128),new T.MeshBasicMaterial({color:0xb7e4ff,transparent:true,opacity:.10,side:T.FrontSide,blending:T.AdditiveBlending,depthWrite:false}));
- world.add(rim);
+  // Removed the extra spherical atmosphere and rim glow; keep the Earth surface clean.
  scene.add(new T.AmbientLight(0xa8c5dc,.72));
  const key=new T.DirectionalLight(0xffedcf,2.65);key.position.set(-3.5,1.8,4.5);scene.add(key);
  const fill=new T.DirectionalLight(0x68b8ed,.62);fill.position.set(3,-1.5,-3);scene.add(fill);
