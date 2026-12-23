@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#101d31">
 <title>KB MERIDIAN GROUP | Global Wholesale</title>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=34">
+<link rel="stylesheet" href="styles.css?v=35">
 </head>
 <body>
 <header class="topbar">
@@ -137,7 +137,7 @@ if(T&&host){(async()=>{try{
  if(!day)throw Error('Earth surface texture unavailable');
  day.colorSpace=T.SRGBColorSpace;
  const [cloudMap,nightMap]=await Promise.all([
-  getTexture('https://www.solarsystemscope.com/textures/download/2k_earth_clouds.png'),
+  Promise.resolve(null),
   getTexture('https://www.solarsystemscope.com/textures/download/2k_earth_nightmap.jpg')
  ]);
  if(nightMap)nightMap.colorSpace=T.SRGBColorSpace;
@@ -147,12 +147,8 @@ if(T&&host){(async()=>{try{
  const world=new T.Group();scene.add(world);
  const earthMat=new T.MeshPhongMaterial({map:day,shininess:34,specular:new T.Color(0x9bbdce),emissive:nightMap?new T.Color(0x26394b):new T.Color(0x000000),emissiveMap:nightMap||null,emissiveIntensity:nightMap?.62:0});
  const earth=new T.Mesh(new T.SphereGeometry(1,160,160),earthMat);world.add(earth);
- if(cloudMap){
-  cloudMap.colorSpace=T.SRGBColorSpace;
-  const cloudMat=new T.MeshPhongMaterial({map:cloudMap,transparent:true,opacity:.31,depthWrite:false,blending:T.NormalBlending});
-  const clouds=new T.Mesh(new T.SphereGeometry(1.006,160,160),cloudMat);world.add(clouds);
-  world.userData.clouds=clouds;
- }
+  // Cloud shell disabled while isolating the unwanted extra globe-like light.
+
   // Removed the extra spherical atmosphere and rim glow; keep the Earth surface clean.
  scene.add(new T.AmbientLight(0xa8c5dc,.72));
  const key=new T.DirectionalLight(0xffedcf,2.65);key.position.set(-3.5,1.8,4.5);scene.add(key);
@@ -160,7 +156,7 @@ if(T&&host){(async()=>{try{
 world.rotation.y=-1.05;world.rotation.x=.035;
  const resize=()=>{const w=Math.max(host.clientWidth,220),h=Math.max(host.clientHeight,220);renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()};
  const ro=new ResizeObserver(resize);ro.observe(host);resize();
- let raf=0;const tick=()=>{raf=requestAnimationFrame(tick);world.rotation.y+=.00019;if(world.userData.clouds)world.userData.clouds.rotation.y+=.000035;renderer.render(scene,camera)};tick();
+ let raf=0;const tick=()=>{raf=requestAnimationFrame(tick);world.rotation.y+=.00019;renderer.render(scene,camera)};tick();
  addEventListener('pagehide',()=>{cancelAnimationFrame(raf);ro.disconnect();renderer.dispose();day.dispose();cloudMap?.dispose();nightMap?.dispose()},{once:true});
  }catch(e){console.error('Earth globe',e);host.innerHTML='<div class="earth-load-error">3D Earth could not load. Please refresh with internet connected.</div>'}})()}
 </script>
