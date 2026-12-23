@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#101d31">
 <title>KB MERIDIAN GROUP | Global Wholesale</title>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=29">
+<link rel="stylesheet" href="styles.css?v=30">
 </head>
 <body>
 <header class="topbar">
@@ -167,17 +167,17 @@ if(T&&host){(async()=>{try{
  // One clearly visible 3D communications satellite, orbiting the existing Earth.
  const satelliteOrbit=new T.Group();scene.add(satelliteOrbit);
  satelliteOrbit.rotation.x=.58;satelliteOrbit.rotation.z=-.16;
- const satellite=new T.Group();satellite.position.set(1.43,0,0);satelliteOrbit.add(satellite);
+ const satellite=new T.Group();satellite.position.set(1.48,0,0);satellite.scale.setScalar(1.65);satelliteOrbit.add(satellite);
  const satGold=new T.MeshStandardMaterial({color:0xd8c49a,metalness:.78,roughness:.24,emissive:0x594321,emissiveIntensity:.22});
  const satDark=new T.MeshStandardMaterial({color:0x233e5b,metalness:.55,roughness:.3,emissive:0x10283d,emissiveIntensity:.28});
- const satBody=new T.Mesh(new T.BoxGeometry(.13,.095,.11),satGold);satellite.add(satBody);
+ const satBody=new T.Mesh(new T.BoxGeometry(.15,.12,.13),satGold);satellite.add(satBody);
  // Two unmistakable blue solar-array wings with individual cell divisions.
  for(const side of [-1,1]){
   const wing=new T.Group();wing.position.set(side*.205,0,0);satellite.add(wing);
-  const panel=new T.Mesh(new T.BoxGeometry(.27,.012,.17),satDark);wing.add(panel);
+  const panel=new T.Mesh(new T.BoxGeometry(.29,.19,.012),satDark);wing.add(panel);
   const gridMat=new T.MeshBasicMaterial({color:0x8fc4e3,transparent:true,opacity:.72});
-  for(let j=-1;j<=1;j++){const line=new T.Mesh(new T.BoxGeometry(.006,.003,.16),gridMat);line.position.x=j*.075;wing.add(line)}
-  for(let j=-1;j<=1;j++){const line=new T.Mesh(new T.BoxGeometry(.25,.003,.005),gridMat);line.position.z=j*.045;wing.add(line)}
+  for(let j=-1;j<=1;j++){const line=new T.Mesh(new T.BoxGeometry(.004,.18,.003),gridMat);line.position.x=j*.0725;line.position.z=.009;wing.add(line)}
+  for(let j=-1;j<=1;j++){const line=new T.Mesh(new T.BoxGeometry(.28,.004,.003),gridMat);line.position.y=j*.06;line.position.z=.009;wing.add(line)}
   const hinge=new T.Mesh(new T.CylinderGeometry(.018,.018,.035,10),satGold);hinge.rotation.z=Math.PI/2;hinge.position.x=-side*.14;wing.add(hinge);
  }
  const antennaStem=new T.Mesh(new T.CylinderGeometry(.004,.004,.13,8),satGold);antennaStem.position.set(0,.105,0);satellite.add(antennaStem);
