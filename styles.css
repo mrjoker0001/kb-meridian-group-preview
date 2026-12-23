@@ -138,3 +138,119 @@
 @keyframes heroStars{from{background-position:0 0}to{background-position:120px 80px}}
 @media(max-width:700px){.hero-atmosphere{width:112vw;height:112vw;right:-43%;opacity:.46}.hero-route-glow{right:-22%;width:82%;opacity:.5}.hero-starfield{opacity:.42}}
 @media(prefers-reduced-motion:reduce){.hero-depth-light,.hero-atmosphere,.hero-route-glow,.hero-starfield{animation:none!important}}
+
+/* V22 — realistic cinematic hero atmosphere; no second globe or circular planet shape */
+.hero{
+  background:
+    radial-gradient(ellipse 58% 82% at 79% 46%,rgba(67,117,151,.30) 0%,rgba(35,72,103,.18) 34%,transparent 72%),
+    radial-gradient(ellipse 48% 55% at 52% 102%,rgba(28,75,105,.30),transparent 74%),
+    radial-gradient(ellipse 34% 48% at 4% 8%,rgba(28,53,78,.26),transparent 78%),
+    linear-gradient(116deg,#071426 0%,#0b1c30 43%,#102941 100%)!important;
+}
+.hero-3d-backdrop{
+  inset:0!important;opacity:1!important;overflow:hidden!important;
+  background:
+    radial-gradient(ellipse 44% 62% at 78% 48%,rgba(89,139,172,.20),transparent 75%),
+    radial-gradient(ellipse 32% 42% at 68% 80%,rgba(31,81,113,.19),transparent 78%),
+    linear-gradient(90deg,rgba(4,13,25,.12),transparent 48%,rgba(20,47,69,.10))!important;
+}
+.hero-depth-light{
+  inset:-42% -30%!important;opacity:.72!important;filter:blur(30px)!important;
+  background:
+    conic-gradient(from 232deg at 72% 52%,
+      transparent 0deg,rgba(117,165,194,.13) 16deg,transparent 34deg,
+      transparent 56deg,rgba(214,190,145,.07) 69deg,transparent 88deg,
+      transparent 135deg,rgba(71,122,156,.12) 158deg,transparent 180deg)!important;
+  animation:heroLightDrift 24s ease-in-out infinite alternate!important;
+}
+/* Wide soft atmospheric bloom, deliberately not a ring/sphere */
+.hero-atmosphere{
+  width:78%!important;height:115%!important;max-width:none!important;max-height:none!important;
+  right:-19%!important;top:50%!important;transform:translateY(-50%) rotate(-12deg)!important;
+  border:0!important;border-radius:48%!important;
+  background:
+    radial-gradient(ellipse at 53% 48%,rgba(115,161,188,.13),rgba(60,108,141,.07) 33%,transparent 69%)!important;
+  box-shadow:inset 0 0 110px rgba(82,131,163,.06)!important;
+  opacity:1!important;filter:blur(12px)!important;
+  animation:heroBloom 22s ease-in-out infinite alternate!important;
+}
+.hero-atmosphere:before{
+  inset:10% -8%!important;border:0!important;border-radius:50%!important;
+  transform:rotate(-17deg)!important;
+  background:linear-gradient(112deg,transparent 22%,rgba(125,167,190,.045) 48%,transparent 73%)!important;
+  filter:blur(10px);
+}
+.hero-atmosphere:after{
+  inset:22% -12%!important;border:0!important;border-radius:50%!important;
+  transform:rotate(18deg)!important;
+  background:linear-gradient(104deg,transparent 30%,rgba(207,185,143,.045) 52%,transparent 72%)!important;
+  filter:blur(14px);
+}
+/* Fine latitude-like arcs and trade-path sweeps, kept behind the existing Earth */
+.hero-route-glow{
+  right:-2%!important;top:47%!important;width:66%!important;height:55%!important;
+  border:0!important;border-radius:50%!important;transform:rotate(-18deg)!important;
+  background:
+    radial-gradient(ellipse at center,transparent 54%,rgba(154,185,205,.17) 54.2%,transparent 54.55%),
+    radial-gradient(ellipse at center,transparent 68%,rgba(206,184,141,.13) 68.2%,transparent 68.5%),
+    radial-gradient(ellipse at center,transparent 82%,rgba(133,170,194,.11) 82.2%,transparent 82.5%)!important;
+  filter:drop-shadow(0 0 10px rgba(95,145,176,.15))!important;
+  animation:heroRouteFloat 20s ease-in-out infinite alternate!important;
+}
+.hero-starfield{
+  opacity:.76!important;
+  background-image:
+   radial-gradient(1.5px 1.5px at 7% 17%,rgba(227,237,245,.78) 50%,transparent 100%),
+   radial-gradient(1px 1px at 19% 72%,rgba(227,237,245,.56) 50%,transparent 100%),
+   radial-gradient(1.5px 1.5px at 35% 26%,rgba(227,237,245,.55) 50%,transparent 100%),
+   radial-gradient(1px 1px at 58% 14%,rgba(227,237,245,.58) 50%,transparent 100%),
+   radial-gradient(1.5px 1.5px at 86% 22%,rgba(227,237,245,.72) 50%,transparent 100%),
+   radial-gradient(1px 1px at 92% 76%,rgba(227,237,245,.56) 50%,transparent 100%),
+   linear-gradient(rgba(157,184,202,.055) 1px,transparent 1px),
+   linear-gradient(90deg,rgba(157,184,202,.055) 1px,transparent 1px)!important;
+  background-size:290px 220px,350px 260px,410px 300px,370px 280px,430px 310px,330px 240px,72px 72px,72px 72px!important;
+  mask-image:linear-gradient(90deg,rgba(0,0,0,.18),#000 43%,rgba(0,0,0,.82))!important;
+  animation:heroStars 48s linear infinite!important;
+}
+.hero-copy,.globe-stage{z-index:3!important}
+@keyframes heroBloom{from{transform:translateY(-51%) rotate(-15deg) scale(1)}to{transform:translateY(-48%) rotate(-8deg) scale(1.06)}}
+@keyframes heroRouteFloat{from{transform:rotate(-20deg) translate3d(-1%, -1%,0)}to{transform:rotate(-14deg) translate3d(1%,1%,0)}}
+
+/* Catalogue graphics: richer material, layered lighting and restrained motion */
+.product-visual,.product-art,.catalogue-art{
+  position:relative;overflow:hidden;
+  background:
+   radial-gradient(ellipse at 50% 38%,rgba(255,255,255,.92),rgba(239,235,220,.86) 42%,transparent 72%),
+   linear-gradient(135deg,#e9e5d6,#f5f2e9 48%,#e2ddcc)!important;
+}
+.product-visual:before,.product-art:before,.catalogue-art:before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(118deg,transparent 18%,rgba(255,255,255,.48) 39%,transparent 58%),
+    radial-gradient(ellipse at 50% 100%,rgba(157,137,91,.12),transparent 60%);
+  opacity:.8;transform:translateX(-18%);animation:productSheen 12s ease-in-out infinite alternate;
+}
+.product-visual:after,.product-art:after,.catalogue-art:after{
+  content:"";position:absolute;width:58%;aspect-ratio:1;left:21%;top:16%;
+  border:1px solid rgba(157,137,91,.20);border-radius:50%;
+  box-shadow:0 0 0 10px rgba(255,255,255,.12),0 0 34px rgba(169,148,102,.10);
+  pointer-events:none;
+}
+.product-card,.catalogue-card{
+  border:1px solid rgba(151,139,111,.20)!important;
+  box-shadow:0 9px 24px rgba(17,28,37,.045)!important;
+  transition:transform .35s ease,box-shadow .35s ease,border-color .35s ease!important;
+}
+.product-card:hover,.catalogue-card:hover{
+  transform:translateY(-5px)!important;
+  border-color:rgba(174,151,103,.48)!important;
+  box-shadow:0 18px 38px rgba(17,28,37,.10)!important;
+}
+@keyframes productSheen{from{transform:translateX(-18%);opacity:.45}to{transform:translateX(18%);opacity:.85}}
+@media(max-width:700px){
+ .hero-atmosphere{width:112%!important;height:100%!important;right:-40%!important;opacity:.65!important}
+ .hero-route-glow{right:-24%!important;width:90%!important;opacity:.62!important}
+ .hero-starfield{opacity:.46!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .hero-depth-light,.hero-atmosphere,.hero-route-glow,.hero-starfield,.product-visual:before,.product-art:before,.catalogue-art:before{animation:none!important}
+}
