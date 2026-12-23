@@ -426,3 +426,9 @@
  filter:drop-shadow(0 24px 48px rgba(0,0,0,.58)) drop-shadow(0 0 42px rgba(95,166,213,.24))!important;
 }
 @media(max-width:700px){.hero-3d-backdrop canvas{opacity:.94!important}}
+
+
+/* V34 — remove the separate circular bloom behind the Earth */
+.globe-stage-v2:before{content:none!important;display:none!important;background:none!important;filter:none!important}
+.globe-core{filter:drop-shadow(0 18px 30px rgba(0,0,0,.42))!important;background:transparent!important}
+#earthCanvas{background:transparent!important;box-shadow:none!important}
