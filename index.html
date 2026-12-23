@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#101d31">
 <title>KB MERIDIAN GROUP | Global Wholesale</title>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=44">
+<link rel="stylesheet" href="styles.css?v=45">
 </head>
 <body>
 <header class="topbar">
@@ -61,94 +61,101 @@
  const earthHost=document.getElementById('earthCanvas');
  const galaxy=document.getElementById('galaxyCanvas');
  if(!earthHost||!galaxy)return;
- // 3D-depth Milky Way renderer on native canvas (no WebGL/CDN dependency).
- // Particles are projected from a rotating, tilted 3D spiral galaxy.
+ // V45 — natural Milky Way star-cloud field with slow parallax and occasional meteors.
+ // This is a lightweight 2D sky simulation, not a 3D astronomical renderer.
  const g=galaxy.getContext('2d');
- const arms=5,nebula=[];
- for(let i=0;i<5600;i++){
-  const radius=Math.pow(Math.random(),.72)*.49;
-  const arm=Math.floor(Math.random()*arms)*Math.PI*2/arms;
-  const angle=arm+radius*17+(Math.random()-.5)*(.16+radius*.72);
-  const spread=(Math.random()-.5)*(.035+radius*.15);
-  nebula.push({
-   x:Math.cos(angle)*radius*1.55+Math.cos(angle+Math.PI/2)*spread,
-   y:Math.sin(angle)*radius*.78+Math.sin(angle+Math.PI/2)*spread,
-   z:(Math.random()-.5)*(.035+radius*.13),
-   r:.35+Math.random()*1.15,a:.09+Math.random()*.34,t:Math.random()
-  });
- }
- const stars=Array.from({length:620},()=>({
-  x:Math.random()*2-1,y:Math.random()*2-1,z:Math.random()*1.8+.15,
-  r:.25+Math.random()*1.1,a:.2+Math.random()*.65,p:Math.random()*6.28
+ const dust=Array.from({length:5200},()=>({
+  u:Math.random(),v:(Math.random()-.5)*(.07+Math.random()*.30),
+  z:.35+Math.random()*1.8,r:.25+Math.random()*1.35,
+  a:.035+Math.random()*.19,h:Math.random()
  }));
- let gw=0,gh=0,frame=0;
+ const stars=Array.from({length:1050},()=>({
+  x:Math.random(),y:Math.random(),z:.35+Math.random()*2.2,
+  r:.25+Math.random()*1.05,a:.18+Math.random()*.72,
+  phase:Math.random()*6.28,colour:Math.random()
+ }));
+ let gw=0,gh=0,frame=0,meteor=null,nextMeteor=220+Math.random()*240;
  const resizeGalaxy=()=>{
   const d=Math.min(devicePixelRatio||1,1.35),w=Math.max(galaxy.clientWidth,1),h=Math.max(galaxy.clientHeight,1);
-  galaxy.width=Math.round(w*d);galaxy.height=Math.round(h*d);g.setTransform(d,0,0,d,0,0);gw=w;gh=h;
+  galaxy.width=Math.round(w*d);galaxy.height=Math.round(h*d);
+  g.setTransform(d,0,0,d,0,0);gw=w;gh=h;
  };
  new ResizeObserver(resizeGalaxy).observe(galaxy);resizeGalaxy();
  const drawGalaxy=()=>{
-  frame++;
-  g.clearRect(0,0,gw,gh);
-  const cx=gw*.72,cy=gh*.49,scale=Math.min(gw,gh)*.92;
-  // Layered, soft nebula clouds create depth before the sharper star particles.
-  g.save();
-  g.globalCompositeOperation='screen';
-  g.filter='blur(34px)';
-  const clouds=[
-   {x:.69,y:.34,rx:.31,ry:.095,c:'rgba(102,126,174,.19)'},
-   {x:.79,y:.48,rx:.27,ry:.12,c:'rgba(151,111,151,.15)'},
-   {x:.62,y:.57,rx:.24,ry:.085,c:'rgba(72,126,166,.16)'},
-   {x:.86,y:.65,rx:.20,ry:.075,c:'rgba(185,145,112,.10)'},
-   {x:.48,y:.29,rx:.18,ry:.07,c:'rgba(82,112,158,.10)'}
+  frame++;g.clearRect(0,0,gw,gh);
+  const drift=frame*.000055,bandAngle=-.31+Math.sin(frame*.000035)*.012;
+  const bx=gw*.72,by=gh*.49;
+  // Broad, uneven galactic glow: several translucent layers rather than a graphic spiral.
+  g.save();g.globalCompositeOperation='screen';
+  const haze=[
+   [.70,.47,.58,.31,'rgba(93,119,160,.075)'],
+   [.76,.43,.43,.19,'rgba(129,117,159,.085)'],
+   [.61,.55,.34,.16,'rgba(104,139,174,.075)'],
+   [.87,.32,.24,.12,'rgba(179,148,127,.045)']
   ];
-  for(const c of clouds){
-   const cg=g.createRadialGradient(gw*c.x,gh*c.y,2,gw*c.x,gh*c.y,Math.max(gw*c.rx,gh*c.ry));
-   cg.addColorStop(0,c.c);cg.addColorStop(1,'rgba(5,12,27,0)');
-   g.fillStyle=cg;g.beginPath();g.ellipse(gw*c.x,gh*c.y,gw*c.rx,gh*c.ry,-.24,0,Math.PI*2);g.fill();
+  for(const [x,y,rx,ry,c] of haze){
+   const q=g.createRadialGradient(gw*x,gh*y,1,gw*x,gh*y,Math.max(gw*rx,gh*ry));
+   q.addColorStop(0,c);q.addColorStop(1,'rgba(3,9,20,0)');
+   g.fillStyle=q;g.beginPath();g.ellipse(gw*x,gh*y,gw*rx,gh*ry,bandAngle,0,Math.PI*2);g.fill();
   }
-  g.filter='none';
-  // A faint, curved galactic dust lane gives the spiral a coherent luminous core.
-  g.lineCap='round';g.lineWidth=Math.max(2,gh*.012);
-  const lane=g.createLinearGradient(gw*.35,gh*.2,gw*.96,gh*.72);
-  lane.addColorStop(0,'rgba(115,142,180,0)');
-  lane.addColorStop(.48,'rgba(176,165,185,.12)');
-  lane.addColorStop(1,'rgba(93,137,178,0)');
-  g.strokeStyle=lane;g.shadowColor='rgba(139,161,205,.24)';g.shadowBlur=24;
-  g.beginPath();g.moveTo(gw*.40,gh*.22);g.bezierCurveTo(gw*.55,gh*.05,gw*.70,gh*.91,gw*.98,gh*.62);g.stroke();
+  // Soft, granular Milky Way band with natural variation and darker dust gaps.
+  g.translate(bx,by);g.rotate(bandAngle);
+  const band=g.createLinearGradient(0,-gh*.24,0,gh*.24);
+  band.addColorStop(0,'rgba(94,121,160,0)');
+  band.addColorStop(.27,'rgba(122,143,174,.035)');
+  band.addColorStop(.50,'rgba(174,165,174,.10)');
+  band.addColorStop(.72,'rgba(105,132,164,.045)');
+  band.addColorStop(1,'rgba(72,103,140,0)');
+  g.fillStyle=band;g.fillRect(-gw*.95,-gh*.25,gw*1.9,gh*.5);
+  // Irregular dark dust lanes interrupt the glow, avoiding a smooth artificial ribbon.
+  g.globalCompositeOperation='source-over';
+  g.strokeStyle='rgba(3,9,21,.20)';g.lineWidth=Math.max(5,gh*.018);g.lineCap='round';
+  for(let k=0;k<3;k++){
+   const yy=(k-1)*gh*.047+Math.sin(frame*.0007+k)*gh*.009;
+   g.beginPath();g.moveTo(-gw*.55,yy+gh*.025);
+   g.bezierCurveTo(-gw*.22,yy-gh*.035,gw*.12,yy+gh*.032,gw*.56,yy-gh*.018);
+   g.stroke();
+  }
   g.restore();
-  const yaw=frame*.00030,tilt=.72+Math.sin(frame*.00016)*.045;
-  const ca=Math.cos(yaw),sa=Math.sin(yaw),ct=Math.cos(tilt),st=Math.sin(tilt);
-  const glow=g.createRadialGradient(cx,cy,2,cx,cy,scale*.72);
-  glow.addColorStop(0,'rgba(132,153,190,.18)');
-  glow.addColorStop(.34,'rgba(96,105,157,.11)');
-  glow.addColorStop(1,'rgba(3,10,23,0)');
-  g.fillStyle=glow;g.fillRect(0,0,gw,gh);
-  // Distant dust lanes are drawn first; nearer stars and arms layer over them.
-  const projected=[];
-  for(const p of nebula){
-   const rx=p.x*ca-p.y*sa,ry=p.x*sa+p.y*ca;
-   const py=ry*ct-p.z*st,pz=ry*st+p.z*ct;
-   const perspective=1/(1.08+pz*.42);
-   projected.push({x:cx+rx*scale*perspective,y:cy+py*scale*perspective,
-    r:p.r*(.58+perspective*.48),alpha:p.a*(.62+perspective*.5),t:p.t,z:pz});
+  // Dust grains follow a gently curved band and drift at different apparent distances.
+  g.save();g.globalCompositeOperation='screen';
+  for(const p of dust){
+   const u=(p.u+drift*(.22+p.z*.12))%1;
+   const curve=Math.sin((u-.5)*Math.PI*1.7)*gh*.105;
+   const spread=p.v*gh*.82;
+   const x=gw*(.18+u*.98)+Math.sin(frame*.0003+p.h*9)*p.z*1.4;
+   const y=by+Math.tan(bandAngle)*(x-bx)+curve+spread;
+   const tw=.82+.18*Math.sin(frame*.008+p.h*17);
+   const alpha=p.a*tw/(.72+p.z*.24);
+   const rgb=p.h<.18?'198,174,151':p.h<.68?'151,169,194':'126,137,174';
+   g.fillStyle='rgba('+rgb+','+alpha+')';
+   g.beginPath();g.arc(x,y,p.r/(.7+p.z*.25),0,Math.PI*2);g.fill();
   }
-  projected.sort((a,b)=>a.z-b.z);
-  for(const p of projected){
-   const tw=.78+.22*Math.sin(frame*.009+p.t*11);
-   const col=p.t<.24?'244,218,184':p.t<.56?'166,190,220':p.t<.82?'166,145,190':'119,157,190';
-   g.fillStyle='rgba('+col+','+(p.alpha*tw)+')';
-   g.beginPath();g.arc(p.x,p.y,p.r,0,Math.PI*2);g.fill();
-  }
+  g.restore();
+  // Foreground stars: restrained twinkle and slow depth parallax.
   for(const p of stars){
-   const drift=frame*.00022*(1.8-p.z);
-   const x=cx+(p.x+Math.sin(drift+p.p)*.018)*scale*.82/p.z;
-   const y=cy+(p.y+Math.cos(drift+p.p)*.012)*scale*.55/p.z;
-   const tw=.58+.42*Math.sin(frame*.016+p.p);
-   g.globalAlpha=p.a*tw;g.fillStyle='#e5edf8';
-   g.beginPath();g.arc(x,y,p.r/p.z,0,Math.PI*2);g.fill();
+   const x=((p.x*gw+Math.sin(frame*.00022+p.phase)*p.z*2.2)%gw+gw)%gw;
+   const y=((p.y*gh+Math.cos(frame*.00019+p.phase)*p.z*1.5)%gh+gh)%gh;
+   const tw=.72+.28*Math.sin(frame*.012+p.phase);
+   g.globalAlpha=p.a*tw;
+   g.fillStyle=p.colour>.94?'#d9e8ff':p.colour>.78?'#f2dfc7':'#dce5f2';
+   g.beginPath();g.arc(x,y,p.r/(.72+p.z*.22),0,Math.PI*2);g.fill();
   }
   g.globalAlpha=1;
+  // A brief, rare meteor crosses the sky and fades naturally.
+  if(!meteor&&frame>nextMeteor)meteor={age:0,x:gw*(.52+Math.random()*.34),y:gh*(.10+Math.random()*.24),len:Math.min(gw,gh)*.13};
+  if(meteor){
+   meteor.age++;const t=meteor.age/54;
+   if(t>=1){meteor=null;nextMeteor=frame+300+Math.random()*420}
+   else{
+    const x=meteor.x+t*meteor.len*.72,y=meteor.y+t*meteor.len*.42;
+    const fade=Math.sin(Math.PI*t);
+    const tail=g.createLinearGradient(x-meteor.len*.72,y-meteor.len*.42,x,y);
+    tail.addColorStop(0,'rgba(190,218,245,0)');tail.addColorStop(1,'rgba(225,237,255,'+(fade*.72)+')');
+    g.strokeStyle=tail;g.lineWidth=1.5;g.beginPath();g.moveTo(x-meteor.len*.72,y-meteor.len*.42);g.lineTo(x,y);g.stroke();
+    g.fillStyle='rgba(255,255,255,'+(fade*.9)+')';g.beginPath();g.arc(x,y,1.5,0,Math.PI*2);g.fill();
+   }
+  }
   requestAnimationFrame(drawGalaxy);
  };
  drawGalaxy();
