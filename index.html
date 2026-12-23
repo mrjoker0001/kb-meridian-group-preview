@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#101d31">
 <title>KB MERIDIAN GROUP | Global Wholesale</title>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=24">
+<link rel="stylesheet" href="styles.css?v=25">
 </head>
 <body>
 <header class="topbar">
@@ -62,6 +62,54 @@
 const backdrop=document.getElementById('heroBackdrop'),host=document.getElementById('earthCanvas');
 let T;
 try{T=await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js')}catch(e){console.error(e)}
+
+// Cinematic deep-space backdrop: procedural nebula, star field and soft volumetric-style beams.
+const spaceHost=document.querySelector('.hero-3d-backdrop');
+if(T&&spaceHost){
+ try{
+  const spaceScene=new T.Scene();
+  const spaceCamera=new T.OrthographicCamera(-1,1,1,-1,0.1,10);spaceCamera.position.z=2;
+  const spaceRenderer=new T.WebGLRenderer({alpha:true,antialias:true,premultipliedAlpha:false});
+  spaceRenderer.setPixelRatio(Math.min(devicePixelRatio||1,1.5));
+  spaceRenderer.setSize(spaceHost.clientWidth||900,spaceHost.clientHeight||650);
+  spaceRenderer.setClearColor(0x000000,0);
+  spaceRenderer.domElement.setAttribute('aria-hidden','true');
+  spaceHost.replaceChildren(spaceRenderer.domElement);
+  const nebulaMat=new T.ShaderMaterial({
+   transparent:true,depthWrite:false,uniforms:{uTime:{value:0}},
+   vertexShader:'varying vec2 vUv; void main(){vUv=uv;gl_Position=vec4(position,1.0);}',
+   fragmentShader:`
+    precision highp float; varying vec2 vUv; uniform float uTime;
+    float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+    float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.0-2.0*f);return mix(mix(hash(i),hash(i+vec2(1.,0.)),f.x),mix(hash(i+vec2(0.,1.)),hash(i+vec2(1.,1.)),f.x),f.y);}
+    float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*noise(p);p=p*2.03+vec2(13.1,7.7);a*=.5;}return v;}
+    void main(){
+     vec2 uv=vUv; vec2 p=(uv-vec2(.70,.48))*vec2(1.35,1.0);
+     float n=fbm(p*3.2+vec2(uTime*.012,-uTime*.008));
+     float wisps=fbm(p*7.0+vec2(-uTime*.009,uTime*.006));
+     float cloud=smoothstep(.39,.78,n*.72+wisps*.36);
+     float core=exp(-dot(p*vec2(1.0,1.5),p*vec2(1.0,1.5))*3.1);
+     vec3 nebula=mix(vec3(.10,.24,.39),vec3(.28,.39,.52),cloud);
+     nebula=mix(nebula,vec3(.57,.43,.29),smoothstep(.67,.94,wisps)*.34);
+     float beam=pow(max(0.,1.-abs((uv.x-.70)*.52+(uv.y-.47))),8.)*.11;
+     float alpha=(cloud*.18+core*.12+beam)*smoothstep(.02,.25,uv.x)*smoothstep(.0,.2,uv.y);
+     gl_FragColor=vec4(nebula*(.55+core*.6)+vec3(.65,.58,.45)*beam,alpha);
+    }`
+  });
+  const nebula=new T.Mesh(new T.PlaneGeometry(2,2),nebulaMat);nebula.position.z=-.5;spaceScene.add(nebula);
+  const starCount=950,positions=new Float32Array(starCount*3),sizes=new Float32Array(starCount);
+  let seed=9127;const rand=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296};
+  for(let i=0;i<starCount;i++){positions[i*3]=(rand()*2-1)*1.9;positions[i*3+1]=(rand()*2-1)*1.15;positions[i*3+2]=rand()*.7;sizes[i]=.7+rand()*1.6}
+  const starGeo=new T.BufferGeometry();starGeo.setAttribute('position',new T.BufferAttribute(positions,3));starGeo.setAttribute('aSize',new T.BufferAttribute(sizes,1));
+  const starMat=new T.ShaderMaterial({transparent:true,depthWrite:false,blending:T.AdditiveBlending,uniforms:{uTime:{value:0}},vertexShader:'attribute float aSize; uniform float uTime; void main(){vec4 mv=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatrix*mv;gl_PointSize=aSize*(1.0+0.22*sin(uTime*1.4+position.x*19.0));}',fragmentShader:'void main(){float d=length(gl_PointCoord-.5);float a=1.0-smoothstep(.12,.5,d);gl_FragColor=vec4(.72,.84,1.0,a*.8);}'});
+  const stars=new T.Points(starGeo,starMat);stars.position.z=.1;spaceScene.add(stars);
+  let spaceRaf=0;const spaceResize=()=>spaceRenderer.setSize(Math.max(spaceHost.clientWidth,1),Math.max(spaceHost.clientHeight,1),false);
+  const spaceRO=new ResizeObserver(spaceResize);spaceRO.observe(spaceHost);spaceResize();
+  const spaceClock=new T.Clock();const drawSpace=()=>{spaceRaf=requestAnimationFrame(drawSpace);const t=spaceClock.getElapsedTime();nebulaMat.uniforms.uTime.value=t;starMat.uniforms.uTime.value=t;stars.rotation.z=Math.sin(t*.018)*.012;spaceRenderer.render(spaceScene,spaceCamera)};drawSpace();
+  addEventListener('pagehide',()=>{cancelAnimationFrame(spaceRaf);spaceRO.disconnect();spaceRenderer.dispose();starGeo.dispose();starMat.dispose();nebulaMat.dispose()},{once:true});
+ }catch(err){console.warn('Cinematic space layer unavailable',err)}
+}
+
 if(T&&host){(async()=>{try{
  const loader=new T.TextureLoader();loader.setCrossOrigin('anonymous');
  const getTexture=async(url)=>{try{return await loader.loadAsync(url)}catch(e){return null}};
