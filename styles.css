@@ -254,3 +254,33 @@
 @media(prefers-reduced-motion:reduce){
  .hero-depth-light,.hero-atmosphere,.hero-route-glow,.hero-starfield,.product-visual:before,.product-art:before,.catalogue-art:before{animation:none!important}
 }
+
+/* Fine finish: layered 3D medallions for catalogue category artwork */
+.product-art{
+  isolation:isolate!important;
+  background:
+    radial-gradient(ellipse at 50% 35%,#fffef9 0%,#f5f1e6 34%,rgba(224,218,199,.82) 62%,transparent 78%),
+    linear-gradient(135deg,#e6e1d2 0%,#f7f4ec 48%,#e3ddcb 100%)!important;
+}
+.product-art:before{
+  z-index:0;inset:0!important;
+  background:
+   radial-gradient(ellipse at 50% 92%,rgba(130,111,75,.16),transparent 48%),
+   linear-gradient(115deg,transparent 22%,rgba(255,255,255,.62) 43%,transparent 61%)!important;
+}
+.product-art:after{
+  z-index:0;width:58%!important;left:21%!important;top:17%!important;
+  background:radial-gradient(circle at 34% 27%,rgba(255,255,255,.96),rgba(250,248,239,.92) 48%,rgba(224,217,198,.88) 100%);
+  border:1px solid rgba(164,145,104,.25)!important;
+  box-shadow:0 12px 24px rgba(81,70,48,.10),inset 0 2px 5px rgba(255,255,255,.9),inset 0 -8px 14px rgba(151,133,98,.10)!important;
+}
+.product-art span{
+  position:relative;z-index:2!important;
+  display:grid;place-items:center;width:30%;aspect-ratio:1;
+  font:clamp(35px,4vw,52px) Georgia,serif!important;
+  color:#9d8556!important;
+  text-shadow:0 1px 0 #fff,0 5px 12px rgba(87,72,43,.18);
+  transform:translateY(-1px);
+}
+.product-art small{z-index:3}
+.product-card:hover .product-art span{transform:translateY(-3px) scale(1.04);transition:transform .35s ease}
