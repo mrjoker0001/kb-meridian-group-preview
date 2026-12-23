@@ -597,3 +597,19 @@
 .earth-shading{
  background:radial-gradient(ellipse at 29% 25%,rgba(255,255,255,.12),transparent 36%),radial-gradient(ellipse at 78% 55%,rgba(1,8,20,.04),rgba(1,8,20,.20) 86%,rgba(0,0,0,.42) 100%)!important;
 }
+
+
+/* V42 — correct ocean colour: richer natural blue water without oversaturating land */
+.earth-map{
+  filter:saturate(1.52) hue-rotate(-6deg) brightness(1.10) contrast(1.08)!important;
+}
+.earth-shading{
+  background:
+    radial-gradient(ellipse at 29% 25%,rgba(255,255,255,.13),transparent 36%),
+    radial-gradient(ellipse at 76% 55%,rgba(2,17,35,.025),rgba(2,17,35,.13) 86%,rgba(0,0,0,.32) 100%)!important;
+}
+.earth-css-globe:before{
+  background:
+    radial-gradient(ellipse at 32% 25%,rgba(255,255,255,.11),transparent 42%),
+    linear-gradient(90deg,rgba(0,0,0,.045),transparent 30%,transparent 72%,rgba(0,0,0,.07))!important;
+}
