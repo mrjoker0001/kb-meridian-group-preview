@@ -18,3 +18,14 @@ document.querySelector(".menu-toggle").onclick=()=>document.getElementById("nav"
 document.querySelectorAll("#nav a").forEach(a=>a.addEventListener("click",()=>document.getElementById("nav").classList.remove("open")));
 document.getElementById("quoteForm").addEventListener("submit",e=>{e.preventDefault();const d=new FormData(e.target);const subject=encodeURIComponent("Wholesale enquiry — KB MERIDIAN GROUP");const body=encodeURIComponent([...d.entries()].map(([k,v])=>`${k}: ${v}`).join("\n"));const email="YOUR_BUSINESS_EMAIL@example.com";if(email.includes("YOUR_BUSINESS_EMAIL")){document.getElementById("formHint").textContent="Setup needed: replace YOUR_BUSINESS_EMAIL@example.com in script.js with your business email before using the enquiry form.";return}window.location.href=`mailto:${email}?subject=${subject}&body=${body}`});
 render();
+
+/* V48 — reveal-on-scroll and staggered card entrance */
+(()=>{
+ const targets=document.querySelectorAll('.section-head,.capability-card,.product-card,.steps article,.quote-form,.about');
+ targets.forEach((el,i)=>{el.classList.add('motion-in');el.dataset.delay=String(i%4)});
+ if(!('IntersectionObserver' in window)){targets.forEach(el=>el.classList.add('is-visible'));return}
+ const observer=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target)}});
+ },{threshold:.12,rootMargin:'0px 0px -35px 0px'});
+ targets.forEach(el=>observer.observe(el));
+})();
