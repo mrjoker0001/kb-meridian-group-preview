@@ -1,26 +1,48 @@
-# KB MERIDIAN GROUP — Premium Wholesale Store Preview v3
+# KB MERIDIAN GROUP — Premium Wholesale Website Preview
 
-## Included
-- Premium navy, ivory and champagne visual identity
-- Animated CSS globe and motion details
-- Responsive mobile and desktop layout
-- Searchable and filterable illustrative catalogue
-- Product detail modal
-- Product-aware wholesale enquiry form
+## Current preview
 
-## Before publishing
-1. Replace `YOUR_BUSINESS_EMAIL@example.com` in `script.js` with a real business email address.
-2. The six catalogue entries are illustrative placeholders, not confirmed stock, supplier listings or offers.
-3. MOQ, pricing, stock, certifications, delivery and shipping are not verified. Confirm them in writing before publishing specific claims.
-4. The enquiry form opens the visitor's email app (`mailto`). It does not store enquiries or submit them to a server.
-5. This is a static front-end preview. It does not yet include admin login, database, customer accounts, payment processing, order tracking or supplier integrations.
+- Responsive premium corporate website using deep navy, ivory and champagne-gold styling.
+- Animated CSS Earth presentation and a procedural Canvas 2D Milky Way background.
+- Searchable, filterable illustrative catalogue with product detail modals.
+- Wholesale enquiry form prepared as a device-side email draft only.
+- Trade process, transparency principles, FAQ, and planned customer/admin workspace sections.
+- Catalogue product imagery is illustrative and may be served from external image hosts.
 
-## Free static deployment
-The site can be deployed using GitHub Pages or Cloudflare Pages. A free project address may be assigned, subject to availability and current platform terms.
+## Important status — not a live trading platform yet
 
-## Next development stage
-Connect a secure backend and database for saved enquiries, admin catalogue management and buyer accounts. Do not collect sensitive buyer or payment data through this static demo.
+This repository is a static front-end preview. It does not currently provide:
+- Google authentication or verified customer/admin accounts.
+- Database storage, customer profiles, saved addresses or order history.
+- Administrator dashboard, staff invitations, role permissions or audit logs.
+- Live enquiry submission, payment processing, checkout, order tracking or supplier integrations.
+- Confirmed supplier relationships, inventory, MOQ, quotations, delivery, shipping or certifications.
 
-## Earth globe imagery attribution
+The customer and administrator workspace is a design preview only. Google sign-in is the planned authentication method. A secure backend must be selected, configured and tested before accounts or admin tools can go live. Never put OAuth client secrets, service-role keys or private credentials in this public repository.
 
-The homepage uses a real-time Three.js rotating Earth sphere with the Earth day-map texture from [Solar System Scope](https://www.solarsystemscope.com/textures/), licensed under [Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/). NASA Blue Marble cloud imagery is used as a separate cloud layer. This is a visual brand illustration, not a live satellite feed.
+## Enquiry form setup
+
+The form in `script.js` currently contains `YOUR_BUSINESS_EMAIL@example.com`. Replace it with a verified business inbox before using the mailto workflow. Until configured, the form displays a setup notice. The form does not upload or store personal data on a server.
+
+## Before accepting orders
+
+1. Verify the business identity, contact channels and supplier arrangements.
+2. Confirm each product's specifications, quality requirements, MOQ and price.
+3. Confirm freight, insurance, customs, import requirements, delivery estimates and responsibilities.
+4. Publish accurate privacy, terms, returns/refunds and shipping policies appropriate to the actual operating model.
+5. Connect and test secure authentication, database access rules, admin role permissions, backups and audit logging.
+6. Only then enable customer registration, quotation submission, order placement or payments.
+
+## Suggested development sequence
+
+1. Confirm business contact details and operating model.
+2. Select a suitable free-tier backend for Google sign-in, database and secure server-side functions.
+3. Implement customer profiles and verified contact details.
+4. Implement administrator bootstrap, staff invitations and role-based access control.
+5. Build catalogue management, enquiry inbox, quotations and order workflow.
+6. Add shipping/payment integrations only after providers and commercial terms are confirmed.
+7. Security review, accessibility testing, mobile QA and production deployment.
+
+## Deployment
+
+The static preview can be hosted on GitHub Pages or another static hosting provider, subject to that provider's current terms. Static hosting alone cannot provide secure authentication or database functionality.
