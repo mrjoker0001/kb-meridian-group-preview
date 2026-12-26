@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#101d31">
 <title>KB MERIDIAN GROUP | Global Wholesale</title>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=57">
+<link rel="stylesheet" href="styles.css?v=58">
 </head>
 <body>
 <header class="topbar">
@@ -54,10 +54,10 @@
  <div><p class="eyebrow">LET'S DISCUSS YOUR REQUIREMENTS</p><h2>Have a product<br><em>in mind?</em></h2><p class="muted">Send a wholesale enquiry. Share your target quantity and destination so the requirements can be reviewed.</p></div>
  <form id="quoteForm" class="quote-form">
   <div class="form-row"><label>Your name<input name="name" required placeholder="Full name"></label><label>Business email<input name="email" type="email" required placeholder="you@company.com"></label></div>
-  <div class="form-row"><label>Product / item<input name="product" id="quoteProduct" placeholder="Select from catalogue or enter item"></label><label>Estimated quantity<input name="quantity" placeholder="e.g. 500 pieces"></label></div>
-  <div class="form-row"><label>Destination country<input name="country" placeholder="Country"></label><label>WhatsApp / phone<input name="phone" placeholder="+ country code"></label></div>
+  <div class="form-row"><label>Product / item<input name="product" id="quoteProduct" required placeholder="Select from catalogue or enter item"></label><label>Estimated quantity<input name="quantity" required placeholder="e.g. 500 pieces"></label></div>
+  <div class="form-row"><label>Destination country<input name="country" required placeholder="Country"></label><label>WhatsApp / phone<input name="phone" type="tel" autocomplete="tel" placeholder="+ country code"></label></div>
   <label>Tell us more<textarea name="message" rows="3" placeholder="Specifications, target price, packaging or other requirements…"></textarea></label>
-  <button class="btn gold submit" type="submit">Prepare enquiry <span>↗</span></button><p class="form-hint" id="formHint">This demo prepares an email on your device; it does not save or submit data online.</p>
+  <button class="btn gold submit" type="submit">Prepare enquiry <span>↗</span></button><p class="form-hint" id="formHint">Your product, quantity and destination are required. This preview does not store or submit enquiries online.</p><p class="form-privacy-note">Please do not include payment details, passwords or other sensitive information in this enquiry.</p>
  </form>
 </section>
 <section class="section process" id="process">
@@ -118,7 +118,7 @@
 </main>
 <footer><a class="brand" href="#"><span class="brand-mark">KM</span><span><b>KB MERIDIAN</b><small>G R O U P</small></span></a><span>© 2026 KB MERIDIAN GROUP · Website preview</span><a href="#quote">Start an enquiry ↗</a></footer>
 <div class="modal-backdrop" id="modal" aria-hidden="true"><div class="modal"><button class="modal-close" aria-label="Close">×</button><div id="modalContent"></div></div></div>
-<script src="script.js?v=57"></script>
+<script src="script.js?v=58"></script>
 <script>
 (()=>{
  const earthHost=document.getElementById('earthCanvas');
