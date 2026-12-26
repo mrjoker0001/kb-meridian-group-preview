@@ -33,6 +33,12 @@ The form in `script.js` currently contains `YOUR_BUSINESS_EMAIL@example.com`. Re
 5. Connect and test secure authentication, database access rules, admin role permissions, backups and audit logging.
 6. Only then enable customer registration, quotation submission, order placement or payments.
 
+## V59 catalogue and script stability update
+
+- Removed an orphaned duplicate enquiry-handler fragment that ran outside the submit event and could stop the rest of the page script from initializing.
+- Kept the enquiry workflow device-side only; the placeholder business inbox still prevents an email draft until a verified address is configured.
+- Catalogue product records remain illustrative and are documented in `CATALOGUE_DATA_MODEL.md` for a future secured admin-managed backend.
+
 ## V58 enquiry form update
 
 - Product/item, estimated quantity and destination country are required before an enquiry can be prepared.
