@@ -1349,3 +1349,15 @@ body{overflow-x:hidden}
 .modal #modalQuote{width:100%;justify-content:space-between;margin-top:4px}
 .modal-close:focus-visible{outline:2px solid #a88d5d;outline-offset:3px}
 @media(max-width:480px){.detail-status-grid{grid-template-columns:1fr 1fr}.modal{padding:20px}.modal .product-art{height:160px}}
+
+
+/* V61 — accessible catalogue feedback and empty state */
+.catalogue-status{min-height:18px;margin:18px 0 13px;color:#7c8490;font-size:11px;letter-spacing:.035em}
+.catalogue-empty{grid-column:1/-1;min-height:210px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px;border:1px dashed rgba(31,47,67,.2);border-radius:12px;background:rgba(255,255,255,.42)}
+.catalogue-empty>span{font-size:9px;letter-spacing:.18em;color:#a38b60}
+.catalogue-empty p{margin:12px 0 18px;color:#737d88;font-size:13px}
+.catalogue-empty button{border:1px solid rgba(165,139,94,.45);border-radius:30px;background:transparent;padding:10px 16px;color:#6e5a38;font:inherit;font-size:11px;cursor:pointer;transition:background .2s,border-color .2s}
+.catalogue-empty button:hover{background:rgba(201,170,114,.12);border-color:#b99a65}
+.product-card:focus-visible{outline:2px solid #b99a65;outline-offset:4px;border-radius:12px}
+.filters button[aria-pressed="true"]{outline:1px solid rgba(201,170,114,.4);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.catalogue-empty button{transition:none}}
