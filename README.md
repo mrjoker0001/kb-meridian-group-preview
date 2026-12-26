@@ -33,6 +33,12 @@ The form in `script.js` currently contains `YOUR_BUSINESS_EMAIL@example.com`. Re
 5. Connect and test secure authentication, database access rules, admin role permissions, backups and audit logging.
 6. Only then enable customer registration, quotation submission, order placement or payments.
 
+## V60 catalogue detail experience
+
+- Expanded product detail panels with explicit quote-only pricing, unconfirmed availability, MOQ status and a sourcing verification checklist.
+- Added Escape-key modal dismissal, focus placement, and quantity-field focus after selecting an item for enquiry.
+- The catalogue remains illustrative; no supplier, inventory, price, certification or delivery claims are made.
+
 ## V59 catalogue and script stability update
 
 - Removed an orphaned duplicate enquiry-handler fragment that ran outside the submit event and could stop the rest of the page script from initializing.
