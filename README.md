@@ -33,6 +33,10 @@ The form in `script.js` currently contains `YOUR_BUSINESS_EMAIL@example.com`. Re
 5. Connect and test secure authentication, database access rules, admin role permissions, backups and audit logging.
 6. Only then enable customer registration, quotation submission, order placement or payments.
 
+## Backend architecture
+
+See [BACKEND_ARCHITECTURE.md](BACKEND_ARCHITECTURE.md) for the proposed Firebase-first design, data model, security model and phased implementation plan. Google sign-in is the selected direction, but it is not connected or active yet.
+
 ## Suggested development sequence
 
 1. Confirm business contact details and operating model.
