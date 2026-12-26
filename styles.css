@@ -1331,3 +1331,21 @@ body{overflow-x:hidden}
 .quote-form .form-privacy-note{margin:-5px 0 0;color:rgba(245,242,234,.48);font-size:10px;line-height:1.6}
 .quote-form input:required:invalid:not(:placeholder-shown){border-color:rgba(202,132,116,.75)}
 .quote-form input:focus-visible,.quote-form textarea:focus-visible{outline:2px solid rgba(210,188,145,.75);outline-offset:2px}
+
+/* V60 — refined catalogue detail panel */
+.modal{width:min(650px,100%);padding:clamp(22px,4vw,38px);border:1px solid rgba(191,166,119,.35);box-shadow:0 35px 100px rgba(0,0,0,.35)}
+.modal .product-art{height:190px;border-radius:10px;margin:0 0 24px}
+.detail-kicker{font-size:9px;letter-spacing:.16em;color:#9d8356;font-weight:700;margin:0 0 9px}
+.modal h2{font-size:clamp(29px,5vw,38px);margin:0 0 12px}
+.modal .detail-description{font-size:13px;line-height:1.85;color:#66717c}
+.detail-status-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:22px 0}
+.detail-status-grid div{padding:13px 14px;background:#f0ede6;border:1px solid #e4dfd4;display:grid;gap:7px}
+.detail-status-grid span{font-size:8px;letter-spacing:.13em;color:#8c7958}
+.detail-status-grid b{font-size:11px;font-weight:650;color:#24354a}
+.detail-checklist{padding:18px 19px;border-left:2px solid #c5a875;background:#f6f3ec}
+.detail-checklist h3{font:18px Georgia,serif;color:#1b2b40;margin:0 0 12px}
+.detail-checklist ul{padding-left:17px;margin:0;display:grid;gap:8px;color:#69747e;font-size:11px;line-height:1.65}
+.detail-disclaimer{padding:12px 14px;background:#f1e9da;color:#76674d!important;font-size:10px!important;line-height:1.7!important}
+.modal #modalQuote{width:100%;justify-content:space-between;margin-top:4px}
+.modal-close:focus-visible{outline:2px solid #a88d5d;outline-offset:3px}
+@media(max-width:480px){.detail-status-grid{grid-template-columns:1fr 1fr}.modal{padding:20px}.modal .product-art{height:160px}}
