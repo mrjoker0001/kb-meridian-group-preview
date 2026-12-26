@@ -1023,3 +1023,56 @@ footer>a:last-child:hover{color:#fff}
  .hero-clean .globe-core{animation:none!important}
  .nav-cta,.hero-actions .btn{transition:none!important}
 }
+
+
+/* V50 — Executive polish: precise motion, navigation clarity and responsive finish */
+:root{--gold-light:#e0c99c;--deep-shadow:0 24px 70px rgba(5,16,30,.16)}
+html{scroll-padding-top:100px}
+body{overflow-x:hidden}
+.topbar{backdrop-filter:blur(18px) saturate(125%);-webkit-backdrop-filter:blur(18px) saturate(125%);background:rgba(7,19,34,.94)}
+.topbar:after{content:"";position:absolute;left:8%;right:8%;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,rgba(201,170,114,.42),transparent);pointer-events:none}
+.hero.hero-clean{position:relative;isolation:isolate}
+.hero.hero-clean .hero-copy:after{content:"";position:absolute;left:-34px;bottom:-18px;width:74px;height:1px;background:linear-gradient(90deg,var(--gold),transparent);opacity:.85}
+.hero-actions .btn{position:relative;overflow:hidden}
+.hero-actions .btn:after,.quote-form .submit:after{content:"";position:absolute;inset:0;transform:translateX(-130%);background:linear-gradient(105deg,transparent 28%,rgba(255,255,255,.34) 50%,transparent 72%);transition:transform .8s ease}
+.hero-actions .btn:hover:after,.quote-form .submit:hover:after{transform:translateX(130%)}
+.text-link{transition:color .25s ease,border-color .25s ease}
+.text-link:hover{color:var(--gold-light);border-color:var(--gold)}
+.capabilities,.catalogue,.process{position:relative}
+.capabilities:after,.catalogue:after,.process:after{content:"";position:absolute;top:0;left:9%;right:9%;height:1px;background:linear-gradient(90deg,transparent,rgba(169,145,105,.25),transparent);pointer-events:none}
+.capability-card{transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s ease,border-color .35s ease}
+.capability-card:hover{transform:translateY(-4px);box-shadow:0 18px 42px rgba(12,28,46,.10);border-color:rgba(190,161,111,.48)}
+.product-card{overflow:hidden;box-shadow:0 8px 24px rgba(20,35,52,.035)}
+.product-card:hover{box-shadow:var(--deep-shadow)}
+.product-art{background-image:radial-gradient(ellipse at 50% 38%,rgba(255,255,255,.75),transparent 58%),linear-gradient(145deg,#e6e2d8,#f7f5ef)}
+.product-info .product-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.product-bottom span{font-size:8px;letter-spacing:.12em;color:#9a8054}
+.quote-form{box-shadow:0 26px 70px rgba(0,0,0,.18),inset 0 1px rgba(255,255,255,.92)!important}
+.quote-form input,.quote-form textarea{transition:border-color .2s ease,box-shadow .2s ease}
+.quote-form input:focus,.quote-form textarea:focus{outline:none}
+.steps article{transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease}
+.steps article:hover{transform:translateY(-5px);box-shadow:0 18px 38px rgba(17,33,50,.09);border-color:rgba(177,148,98,.45)}
+.about{box-shadow:0 25px 75px rgba(19,37,56,.10),inset 0 1px 0 #fff!important}
+:focus-visible{outline:2px solid #c8ad7d!important;outline-offset:4px!important}
+#scrollProgress{position:fixed;z-index:30;top:0;left:0;width:0;height:2px;background:linear-gradient(90deg,#a98a58,#e4d0a7);box-shadow:0 0 12px rgba(201,170,114,.55);pointer-events:none}
+@media(max-width:850px){
+ .topbar{background:rgba(7,19,34,.97)}
+ nav.open{background:rgba(7,19,34,.98);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(201,170,114,.22);box-shadow:0 24px 45px rgba(0,0,0,.24)}
+ nav.open a{padding:13px 17px;border-bottom:1px solid rgba(255,255,255,.07)}
+ nav.open .nav-cta{margin:8px 12px 12px;text-align:center}
+ .hero.hero-clean:before{background-size:58px 58px;opacity:.18}
+ .hero-clean .hero-copy:after{left:-18px}
+ .catalog-tools{gap:13px}
+}
+@media(max-width:540px){
+ .topbar:after{left:6%;right:6%}
+ .hero-meta{border-top-color:rgba(255,255,255,.16)}
+ .product-info{padding:20px!important}
+ .product-info h3{font-size:21px!important}
+ .quote-form{box-shadow:0 16px 42px rgba(0,0,0,.16),inset 0 1px rgba(255,255,255,.92)!important}
+ .about:after{right:-180px}
+}
+@media(prefers-reduced-motion:reduce){
+ .hero-actions .btn:after,.quote-form .submit:after{display:none}
+ .capability-card,.steps article,.product-card,.text-link{transition:none!important}
+}
