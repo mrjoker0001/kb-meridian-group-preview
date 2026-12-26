@@ -33,6 +33,13 @@ The form in `script.js` currently contains `YOUR_BUSINESS_EMAIL@example.com`. Re
 5. Connect and test secure authentication, database access rules, admin role permissions, backups and audit logging.
 6. Only then enable customer registration, quotation submission, order placement or payments.
 
+## V58 enquiry form update
+
+- Product/item, estimated quantity and destination country are required before an enquiry can be prepared.
+- Phone is treated as an optional contact field.
+- The form validates required fields and explains that a verified business inbox must be configured.
+- No enquiry is saved or submitted to a server in this static preview.
+
 ## Backend architecture
 
 See [BACKEND_ARCHITECTURE.md](BACKEND_ARCHITECTURE.md) for the proposed Firebase-first design, data model, security model and phased implementation plan. Google sign-in is the selected direction, but it is not connected or active yet.
