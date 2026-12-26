@@ -1324,3 +1324,10 @@ body{overflow-x:hidden}
 .faq-list summary:focus-visible{outline:2px solid #b69c69;outline-offset:5px;border-radius:3px}
 @media(max-width:760px){.trade-faq{grid-template-columns:1fr;gap:25px;padding:76px 6%}.faq-intro{position:static}.faq-list summary{font-size:19px;padding:20px 38px 20px 0}.faq-list details p{margin-right:4px}}
 @media(prefers-reduced-motion:reduce){.faq-list details p{animation:none}.faq-list summary:after{transition:none}}
+
+
+/* V58 — enquiry form clarity and privacy microcopy */
+.quote-form .form-hint{margin:4px 0 0;padding:11px 13px;border-left:2px solid rgba(199,174,126,.72);background:rgba(255,255,255,.045);color:rgba(245,242,234,.72);font-size:11px;line-height:1.7}
+.quote-form .form-privacy-note{margin:-5px 0 0;color:rgba(245,242,234,.48);font-size:10px;line-height:1.6}
+.quote-form input:required:invalid:not(:placeholder-shown){border-color:rgba(202,132,116,.75)}
+.quote-form input:focus-visible,.quote-form textarea:focus-visible{outline:2px solid rgba(210,188,145,.75);outline-offset:2px}
