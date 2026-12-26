@@ -33,6 +33,15 @@ The form in `script.js` currently contains `YOUR_BUSINESS_EMAIL@example.com`. Re
 5. Connect and test secure authentication, database access rules, admin role permissions, backups and audit logging.
 6. Only then enable customer registration, quotation submission, order placement or payments.
 
+## V61 catalogue accessibility and interaction update
+
+- Added a live result count for catalogue searches and category filters.
+- Added a clear-search recovery state when no categories match.
+- Search now also checks the longer category detail text.
+- Improved keyboard access for product cards, including Space activation and focus return after closing the detail dialog.
+- Added dialog semantics, Escape dismissal and keyboard focus containment.
+- These changes improve the static preview only; they do not activate backend accounts or online enquiry storage.
+
 ## V60 catalogue detail experience
 
 - Expanded product detail panels with explicit quote-only pricing, unconfirmed availability, MOQ status and a sourcing verification checklist.
