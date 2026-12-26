@@ -12,8 +12,21 @@ function render(){let q=search.value.toLowerCase();let list=products.filter(p=>(
 filters.addEventListener("click",e=>{let b=e.target.closest("button[data-filter]");if(!b)return;active=b.dataset.filter;filters.querySelectorAll("button").forEach(x=>x.classList.toggle("active",x===b));render()});
 search.addEventListener("input",render);
 const modal=document.getElementById("modal"),modalContent=document.getElementById("modalContent");
-function openProduct(id){let p=products.find(x=>x.id===id);if(!p)return;modalContent.innerHTML=`<div class="product-art art-${p.id}"><small>${p.label}</small><div class="art-object" aria-hidden="true"><i></i><b></b><em></em></div><span class="art-caption">${p.symbol}</span></div><p class="eyebrow">${p.label}</p><h2>${p.name}</h2><p>${p.detail}</p><p><strong>MOQ:</strong> ${p.moq}<br><strong>Pricing:</strong> On verified enquiry<br><strong>Availability:</strong> Not yet confirmed</p><button class="btn gold" id="modalQuote">Enquire about this item ↗</button>`;modal.classList.add("open");modal.setAttribute("aria-hidden","false");document.getElementById("modalQuote").onclick=()=>{document.getElementById("quoteProduct").value=p.name;modal.classList.remove("open");modal.setAttribute("aria-hidden","true");document.getElementById("quote").scrollIntoView({behavior:"smooth"})}}
-document.querySelector(".modal-close").onclick=()=>{modal.classList.remove("open");modal.setAttribute("aria-hidden","true")};modal.addEventListener("click",e=>{if(e.target===modal){modal.classList.remove("open");modal.setAttribute("aria-hidden","true")}});
+function closeProduct(){modal.classList.remove("open");modal.setAttribute("aria-hidden","true");}
+function openProduct(id){
+ const p=products.find(x=>x.id===id);if(!p)return;
+ modalContent.innerHTML=`<div class="product-art art-${p.id}"><small>${p.label}</small><div class="art-object" aria-hidden="true"><i></i><b></b><em></em></div><span class="art-caption">${p.symbol}</span></div>
+ <div class="detail-kicker">CATALOGUE PREVIEW · ${p.label}</div><h2>${p.name}</h2><p class="detail-description">${p.detail}</p>
+ <div class="detail-status-grid"><div><span>PRICING</span><b>Quotation only</b></div><div><span>MINIMUM ORDER</span><b>${p.moq}</b></div><div><span>AVAILABILITY</span><b>Not confirmed</b></div><div><span>SUPPLIER STATUS</span><b>Verification required</b></div></div>
+ <div class="detail-checklist"><h3>What will be confirmed for your enquiry</h3><ul><li>Exact model, material and product specifications</li><li>Supplier availability, sample and quality requirements</li><li>Minimum order, packaging and lead time</li><li>Destination suitability, freight and applicable duties</li></ul></div>
+ <p class="detail-disclaimer">This is an illustrative category, not a verified stock listing or offer to sell. No price, supplier, certification or delivery promise is currently confirmed.</p>
+ <button class="btn gold" id="modalQuote" type="button">Add to wholesale enquiry <span>↗</span></button>`;
+ modal.classList.add("open");modal.setAttribute("aria-hidden","false");
+ const quoteButton=document.getElementById("modalQuote");
+ quoteButton.onclick=()=>{document.getElementById("quoteProduct").value=p.name;closeProduct();document.getElementById("quote").scrollIntoView({behavior:"smooth"});document.querySelector('[name="quantity"]').focus({preventScroll:true})};
+ const close=modal.querySelector(".modal-close");if(close)close.focus();
+}
+document.querySelector(".modal-close").onclick=closeProduct;document.addEventListener("keydown",e=>{if(e.key==="Escape"&&modal.classList.contains("open"))closeProduct()});modal.addEventListener("click",e=>{if(e.target===modal){modal.classList.remove("open");modal.setAttribute("aria-hidden","true")}});
 document.querySelector(".menu-toggle").onclick=()=>document.getElementById("nav").classList.toggle("open");
 document.querySelectorAll("#nav a").forEach(a=>a.addEventListener("click",()=>document.getElementById("nav").classList.remove("open")));
 document.getElementById("quoteForm").addEventListener("submit",e=>{e.preventDefault();const form=e.currentTarget;if(!form.reportValidity())return;const d=new FormData(form);const subject=encodeURIComponent("Wholesale enquiry — KB MERIDIAN GROUP");const body=encodeURIComponent(Array.from(d.entries()).map(([k,v])=>k+": "+String(v).trim()).join("\n"));const email="YOUR_BUSINESS_EMAIL@example.com";const hint=document.getElementById("formHint");if(email.includes("YOUR_BUSINESS_EMAIL")){hint.textContent="Enquiry setup is not complete yet. A verified KB MERIDIAN GROUP business email must be configured before this form can open an email draft.";hint.setAttribute("role","status");return}window.location.href="mailto:"+email+"?subject="+subject+"&body="+body});
