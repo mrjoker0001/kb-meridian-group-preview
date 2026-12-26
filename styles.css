@@ -1076,3 +1076,73 @@ body{overflow-x:hidden}
  .hero-actions .btn:after,.quote-form .submit:after{display:none}
  .capability-card,.steps article,.product-card,.text-link{transition:none!important}
 }
+
+
+/* V51 — Planetary cinema: layered atmosphere, cloud veil and space-depth finishing */
+.hero.hero-clean{
+ background:
+  radial-gradient(ellipse 42% 56% at 76% 49%,rgba(68,111,151,.20),transparent 76%),
+  radial-gradient(ellipse 28% 28% at 70% 18%,rgba(173,151,126,.075),transparent 78%),
+  linear-gradient(118deg,#020812 0%,#071426 48%,#0b1d31 100%)!important;
+}
+#galaxyCanvas{opacity:.96!important;filter:saturate(.86) contrast(1.08)}
+.globe-stage-v2{isolation:isolate}
+.globe-stage-v2:before{
+ width:min(39vw,458px)!important;
+ border-color:rgba(173,197,219,.105)!important;
+ box-shadow:0 0 0 24px rgba(255,255,255,.012),0 0 0 68px rgba(255,255,255,.008),inset 0 0 75px rgba(95,145,187,.055)!important;
+}
+.globe-core{filter:drop-shadow(0 24px 34px rgba(0,0,0,.58)) drop-shadow(0 0 28px rgba(89,151,197,.15))!important}
+.earth-css-globe{
+ isolation:isolate;
+ box-shadow:inset -25px -16px 42px rgba(0,0,0,.60),inset 7px 5px 22px rgba(218,238,249,.22),0 0 0 1px rgba(205,225,240,.18)!important;
+ filter:saturate(1.08) contrast(1.045);
+}
+.earth-css-globe:before{
+ z-index:4!important;
+ background:
+  radial-gradient(ellipse at 31% 23%,rgba(255,255,255,.16),transparent 35%),
+  linear-gradient(90deg,rgba(0,0,0,.24),transparent 27%,transparent 65%,rgba(0,0,0,.30))!important;
+ box-shadow:inset 9px 4px 21px rgba(221,239,250,.20),inset -24px -10px 38px rgba(0,0,0,.66)!important;
+}
+.earth-css-globe:after{
+ content:"";position:absolute;inset:1px;border-radius:50%;z-index:3;pointer-events:none;
+ box-shadow:inset 0 0 0 1px rgba(203,226,242,.16),inset 0 0 23px rgba(91,165,211,.13);
+}
+.earth-map{overflow:hidden}
+.earth-map:after{
+ content:"";position:absolute;inset:-3%;border-radius:50%;pointer-events:none;
+ background:
+  radial-gradient(ellipse 18% 9% at 24% 31%,rgba(246,250,250,.34),transparent 72%),
+  radial-gradient(ellipse 24% 11% at 57% 22%,rgba(245,249,249,.28),transparent 72%),
+  radial-gradient(ellipse 15% 8% at 73% 58%,rgba(239,247,249,.24),transparent 74%),
+  radial-gradient(ellipse 25% 10% at 39% 76%,rgba(238,245,248,.18),transparent 74%),
+  radial-gradient(ellipse 12% 7% at 87% 35%,rgba(241,247,248,.22),transparent 72%);
+ mix-blend-mode:screen;opacity:.46;filter:blur(3px);
+ animation:earthCloudDrift 58s linear infinite;
+}
+.earth-shading{z-index:5!important;background:
+ radial-gradient(ellipse at 29% 25%,rgba(255,255,255,.08),transparent 34%),
+ radial-gradient(ellipse at 72% 52%,rgba(1,8,20,.08),rgba(1,8,20,.38) 76%,rgba(0,0,0,.69) 100%)!important;
+}
+@keyframes earthCloudDrift{from{transform:translateX(-2.5%)}to{transform:translateX(2.5%)}}
+.ticker{position:relative}
+.ticker:before,.ticker:after{content:"";position:absolute;top:0;bottom:0;width:7%;z-index:1;pointer-events:none}
+.ticker:before{left:0;background:linear-gradient(90deg,#c4a977,transparent)}
+.ticker:after{right:0;background:linear-gradient(270deg,#c4a977,transparent)}
+.product-art{position:relative}
+.product-art:before{transition:transform .65s cubic-bezier(.2,.7,.2,1),opacity .4s ease}
+.product-card:hover .product-art:before{transform:scale(1.08);opacity:.85}
+.product-art span{transition:transform .5s cubic-bezier(.2,.7,.2,1),text-shadow .5s ease}
+.product-card:hover .product-art span{transform:translateY(-4px) scale(1.035);text-shadow:0 12px 30px rgba(134,109,70,.23)}
+@media(max-width:850px){
+ .globe-stage-v2:before{width:min(80vw,390px)!important}
+}
+@media(max-width:540px){
+ .globe-stage-v2:before{width:84vw!important}
+ .earth-map:after{opacity:.34}
+}
+@media(prefers-reduced-motion:reduce){
+ .earth-map:after{animation:none!important}
+ .product-art:before,.product-art span{transition:none!important}
+}
