@@ -29,3 +29,28 @@ render();
  },{threshold:.12,rootMargin:'0px 0px -35px 0px'});
  targets.forEach(el=>observer.observe(el));
 })();
+
+
+/* V50 — subtle reading progress and accessible keyboard navigation */
+(()=>{
+ const bar=document.createElement('div');bar.id='scrollProgress';bar.setAttribute('aria-hidden','true');document.body.appendChild(bar);
+ let ticking=false;
+ const update=()=>{
+  const root=document.documentElement;
+  const max=root.scrollHeight-root.clientHeight;
+  bar.style.width=(max>0?Math.min(100,root.scrollTop/max*100):0)+'%';
+  ticking=false;
+ };
+ window.addEventListener('scroll',()=>{if(!ticking){requestAnimationFrame(update);ticking=true}},{passive:true});
+ window.addEventListener('resize',update,{passive:true});update();
+ document.querySelectorAll('.product-card[tabindex]').forEach(card=>{
+  card.addEventListener('keydown',event=>{if(event.key===' '){event.preventDefault();card.click()}});
+ });
+ const menu=document.querySelector('.menu-toggle');
+ const nav=document.getElementById('nav');
+ if(menu&&nav){
+  menu.setAttribute('aria-expanded','false');
+  menu.addEventListener('click',()=>menu.setAttribute('aria-expanded',String(nav.classList.contains('open'))));
+  nav.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>menu.setAttribute('aria-expanded','false')));
+ }
+})();
