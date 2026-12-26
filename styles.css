@@ -1194,3 +1194,56 @@ body{overflow-x:hidden}
 @media(max-width:850px){.catalogue .section-head:after{display:none}.product-art{height:205px}}
 @media(max-width:540px){.catalog-tools{padding:12px}.product-art{height:215px}.product-info h3{min-height:0}}
 @media(prefers-reduced-motion:reduce){.art-object{transition:none!important}}
+
+
+/* V53 — Brand experience: editorial trade principles and seamless section rhythm */
+.trade-standard{
+ position:relative;overflow:hidden;padding:112px clamp(26px,9%,140px) 92px;
+ display:grid;grid-template-columns:minmax(240px,.78fr) minmax(0,1.22fr);
+ column-gap:clamp(40px,8vw,120px);row-gap:36px;
+ color:#e9e6df;
+ background:
+  radial-gradient(ellipse at 12% 16%,rgba(192,165,116,.12),transparent 42%),
+  radial-gradient(ellipse at 88% 84%,rgba(74,111,145,.16),transparent 48%),
+  linear-gradient(125deg,#0a1728,#142943 58%,#0b1a2c);
+}
+.trade-standard:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.22;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:72px 72px;mask-image:linear-gradient(90deg,black,transparent 80%)}
+.trade-standard:after{content:"KM";position:absolute;right:5%;top:2%;font:clamp(170px,27vw,370px)/1 Georgia,serif;letter-spacing:-.1em;color:rgba(255,255,255,.022);pointer-events:none}
+.trade-standard-head,.trade-standard-list,.trade-standard-foot{position:relative;z-index:1}
+.trade-standard-head{align-self:start;position:sticky;top:125px}
+.trade-standard-head .eyebrow{color:#d3ba8c}
+.trade-standard-head h2{font:clamp(42px,5vw,65px)/1.02 Georgia,serif;letter-spacing:-.045em;margin:20px 0 23px;color:#f3f0e9}
+.trade-standard-head h2 em{color:#d2b47d}
+.trade-standard-head>p:last-child{max-width:340px;color:#b7c1cb;font-size:12px;line-height:2}
+.trade-standard-list{display:grid;gap:0;border-top:1px solid rgba(218,195,154,.25)}
+.trade-standard-list article{display:grid;grid-template-columns:42px 1fr 20px;align-items:start;gap:20px;padding:27px 4px 29px;border-bottom:1px solid rgba(218,195,154,.20);transition:padding .35s ease,background .35s ease}
+.trade-standard-list article>span{font:17px Georgia,serif;color:#c9aa72;padding-top:2px}
+.trade-standard-list article h3{font:22px Georgia,serif;color:#f0eee8;margin:0 0 9px}
+.trade-standard-list article p{font-size:11px;line-height:1.9;color:#aeb9c5;margin:0;max-width:490px}
+.trade-standard-list article>b{font-size:15px;font-weight:400;color:#c9aa72;transition:transform .3s ease}
+.trade-standard-list article:hover{padding-left:13px;background:linear-gradient(90deg,rgba(255,255,255,.035),transparent)}
+.trade-standard-list article:hover>b{transform:translate(3px,-3px)}
+.trade-standard-foot{grid-column:2;display:flex;align-items:start;gap:18px;padding:18px 20px;border:1px solid rgba(201,170,114,.22);background:rgba(255,255,255,.045);backdrop-filter:blur(14px)}
+.trade-standard-foot span{flex:none;color:#d1b783;font-size:8px;letter-spacing:.18em;font-weight:700;padding-top:3px}
+.trade-standard-foot p{margin:0;color:#9eacba;font-size:10px;line-height:1.8}
+.about{transition:transform .6s cubic-bezier(.2,.7,.2,1),box-shadow .6s ease}
+.about.is-visible{animation:meridianSettle .85s cubic-bezier(.2,.7,.2,1) both}
+@keyframes meridianSettle{from{opacity:.55;transform:translateY(22px) scale(.992)}to{opacity:1;transform:translateY(0) scale(1)}}
+.section,.capabilities,.quote-band,.process,.about,.trade-standard{scroll-margin-top:92px}
+@media(max-width:850px){
+ .trade-standard{grid-template-columns:1fr;padding:78px 7% 68px;gap:28px}
+ .trade-standard-head{position:relative;top:auto}
+ .trade-standard-head h2 br{display:none}
+ .trade-standard-foot{grid-column:1}
+}
+@media(max-width:540px){
+ .trade-standard{padding:66px 6% 58px}
+ .trade-standard-list article{grid-template-columns:30px 1fr 16px;gap:12px;padding:22px 0}
+ .trade-standard-list article h3{font-size:20px}
+ .trade-standard-foot{padding:15px;gap:12px}
+ .trade-standard:after{right:-8%;top:12%;font-size:190px}
+}
+@media(prefers-reduced-motion:reduce){
+ .trade-standard-list article,.trade-standard-list article>b,.about{transition:none!important}
+ .about.is-visible{animation:none!important}
+}
