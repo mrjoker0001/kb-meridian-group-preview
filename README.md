@@ -33,7 +33,7 @@ The form in `script.js` currently contains `YOUR_BUSINESS_EMAIL@example.com`. Re
 5. Connect and test secure authentication, database access rules, admin role permissions, backups and audit logging.
 6. Only then enable customer registration, quotation submission, order placement or payments.
 
-## V62 administrator catalogue interface concept
+## V63 product management studio prototype\n\n- Added a local product editor with product name, category, description, MOQ, lead time, pricing mode and origin fields.\n- Supports creating draft records, editing records, searching/filtering, reviewing specifications, and local Draft → Published → Archived transitions.\n- Updates sample dashboard counts and validates required fields and duplicate names.\n- All records are demonstration data held in page memory only; refresh resets changes. No secure login, persistent database, image upload or public catalogue publishing is active.\n\n## V62 administrator catalogue interface concept
 
 - Added a premium, responsive visual concept for the future administrator catalogue workspace.
 - Included sample catalogue metrics, sample product records, status filters, search and expandable record notes.
