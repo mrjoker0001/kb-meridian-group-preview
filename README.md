@@ -33,6 +33,14 @@ The form in `script.js` currently contains `YOUR_BUSINESS_EMAIL@example.com`. Re
 5. Connect and test secure authentication, database access rules, admin role permissions, backups and audit logging.
 6. Only then enable customer registration, quotation submission, order placement or payments.
 
+## V62 administrator catalogue interface concept
+
+- Added a premium, responsive visual concept for the future administrator catalogue workspace.
+- Included sample catalogue metrics, sample product records, status filters, search and expandable record notes.
+- All displayed records are fictional placeholders. The filters and record details operate locally in the browser and reset on refresh.
+- No administrator authentication, database, persistent edits, image uploads or publication workflow is connected.
+- The interface follows the future data model and role boundaries documented in `CATALOGUE_DATA_MODEL.md`.
+
 ## V61 catalogue accessibility and interaction update
 
 - Added a live result count for catalogue searches and category filters.
