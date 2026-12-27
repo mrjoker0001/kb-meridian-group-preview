@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#101d31">
 <title>KB MERIDIAN GROUP | Global Wholesale</title>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=62">
+<link rel="stylesheet" href="styles.css?v=63">
 </head>
 <body>
 <header class="topbar">
@@ -140,6 +140,23 @@
    </div>
    <div class="admin-table-panel">
     <div class="admin-table-head"><div><h4>Product records</h4><p>Search and inspect sample catalogue entries.</p></div><span class="admin-table-count" id="adminCount" aria-live="polite">6 RECORDS</span></div>
+    <div class="admin-product-editor" id="adminProductEditor" aria-labelledby="productEditorTitle">
+     <div class="editor-heading"><div><span class="editor-kicker">PRODUCT WORKFLOW · LOCAL DEMO</span><h4 id="productEditorTitle">Create a product record</h4><p>Enter sample details. Nothing is uploaded or permanently saved.</p></div><span class="editor-step">01 / PRODUCT</span></div>
+     <form id="adminProductForm">
+      <input type="hidden" name="recordId" id="adminRecordId">
+      <div class="editor-grid">
+       <label>Product name <input name="name" id="adminProductName" maxlength="80" required placeholder="e.g. Cotton garment accessories"></label>
+       <label>Category <select name="category" id="adminProductCategory" required><option value="">Choose category</option><option>Electronics</option><option>Home & Living</option><option>Textile Supplies</option><option>Fashion Accessories</option><option>Other</option></select></label>
+       <label class="editor-wide">Short description <textarea name="description" id="adminProductDescription" maxlength="220" rows="2" required placeholder="Describe the product clearly…"></textarea></label>
+       <label>Minimum order quantity <input name="moq" id="adminProductMoq" maxlength="50" placeholder="To be confirmed"></label>
+       <label>Lead time <input name="leadTime" id="adminProductLead" maxlength="50" placeholder="To be confirmed"></label>
+       <label>Pricing mode <select name="pricing" id="adminProductPricing"><option value="quote">Quotation only</option><option value="fixed">Fixed price (not enabled)</option><option value="tiered">Tiered pricing (not enabled)</option></select></label>
+       <label>Country of origin <input name="origin" id="adminProductOrigin" maxlength="60" placeholder="Not confirmed"></label>
+      </div>
+      <div class="editor-actions"><button class="editor-secondary" type="reset" id="adminReset">Clear form</button><button class="editor-primary" type="submit" id="adminSave">Save as draft <span>↗</span></button></div>
+      <p class="editor-feedback" id="adminEditorFeedback" role="status" aria-live="polite">Demo only — records exist in this browser session and reset when the page reloads.</p>
+     </form>
+    </div>
     <div class="admin-table-tools"><label class="admin-search"><span>⌕</span><input id="adminSearch" type="search" placeholder="Search records…" aria-label="Search sample product records"></label><label class="admin-filter-label">STATUS<select id="adminStatus"><option value="all">All statuses</option><option value="published">Published</option><option value="draft">Draft</option><option value="archived">Archived</option></select></label></div>
     <div class="admin-record-list" id="adminRecordList">
      <div class="admin-record admin-record-header"><span>PRODUCT</span><span>CATEGORY</span><span>STATUS</span><span>REVIEW</span></div>
@@ -154,7 +171,7 @@
 </main>
 <footer><a class="brand" href="#"><span class="brand-mark">KM</span><span><b>KB MERIDIAN</b><small>G R O U P</small></span></a><span>© 2026 KB MERIDIAN GROUP · Website preview</span><a href="#quote">Start an enquiry ↗</a></footer>
 <div class="modal-backdrop" id="modal" aria-hidden="true"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="modal-close" aria-label="Close">×</button><div id="modalContent"></div></div></div>
-<script src="script.js?v=62"></script>
+<script src="script.js?v=63"></script>
 <script>
 (()=>{
  const earthHost=document.getElementById('earthCanvas');
