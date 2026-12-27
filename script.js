@@ -107,9 +107,58 @@ render();
   {id:"KM-006",name:"Fashion Accessories",category:"Fashion Accessories",status:"archived",description:"Sample category for fashion and apparel accessories.",moq:"To be confirmed",leadTime:"To be confirmed",pricing:"quote",origin:"Not confirmed",note:"Hidden from public catalogue"}
  ];
  let editingId=null;
+ const categories=["Electronics","Home & Living","Textile Supplies","Fashion Accessories","Other"];
+ let selectedImages=[];let imageUrls=[];
  const byId=id=>document.getElementById(id);
  const searchBox=byId("adminSearch"),statusBox=byId("adminStatus"),count=byId("adminCount"),empty=byId("adminEmpty");
  const form=byId("adminProductForm"),feedback=byId("adminEditorFeedback"),title=byId("productEditorTitle"),save=byId("adminSave");
+ const categorySelect=byId("adminProductCategory"),categoryList=byId("adminCategoryList"),categoryForm=byId("adminCategoryForm"),categoryFeedback=byId("adminCategoryFeedback");
+ const imageInput=byId("adminProductImages"),imagePreviews=byId("adminImagePreviews");
+ function renderCategoryOptions(selected=""){
+  categorySelect.innerHTML='<option value="">Choose category</option>'+categories.map(c=>'<option value="'+esc(c)+'">'+esc(c)+'</option>').join("");
+  if(selected&&categories.includes(selected))categorySelect.value=selected;
+ }
+ function renderCategories(){
+  categoryList.innerHTML="";
+  categories.forEach(category=>{
+   const chip=document.createElement("span");chip.className="category-chip";
+   const name=document.createElement("b");name.textContent=category;
+   const remove=document.createElement("button");remove.type="button";remove.textContent="×";remove.setAttribute("aria-label","Remove "+category);
+   remove.addEventListener("click",()=>{
+    if(records.some(r=>r.category===category)){categoryFeedback.textContent="This category is assigned to a product record. Reassign those records before removing it.";return;}
+    if(categories.length===1){categoryFeedback.textContent="Keep at least one category in the catalogue.";return;}
+    categories=categories.filter(c=>c!==category);renderCategoryOptions();renderCategories();categoryFeedback.textContent=category+" removed from this local demo.";
+   });
+   chip.append(name,remove);categoryList.appendChild(chip);
+  });
+  byId("adminCategoryCount").textContent=categories.length+" CATEGOR"+(categories.length===1?"Y":"IES");
+ }
+ function clearImagePreviews(){
+  imageUrls.forEach(url=>URL.revokeObjectURL(url));imageUrls=[];selectedImages=[];
+  imagePreviews.innerHTML='<div class="image-empty-state">IMAGE PREVIEW<br><small>No images selected</small></div>';
+  imageInput.value="";
+ }
+ function showImagePreviews(files){
+  clearImagePreviews();
+  const chosen=Array.from(files).filter(file=>file.type.startsWith("image/")).slice(0,5);
+  if(!chosen.length)return;
+  selectedImages=chosen;imagePreviews.innerHTML="";
+  chosen.forEach((file,index)=>{
+   const url=URL.createObjectURL(file);imageUrls.push(url);
+   const figure=document.createElement("figure");figure.className="image-preview-tile";
+   const img=document.createElement("img");img.src=url;img.alt="Local preview "+(index+1)+" — "+file.name;
+   const caption=document.createElement("figcaption");caption.textContent=(index===0?"COVER · ":"IMAGE "+(index+1)+" · ")+file.name;
+   figure.append(img,caption);imagePreviews.appendChild(figure);
+  });
+  if(files.length>5)feedback.textContent="Only the first five selected images are shown in this local preview.";
+ }
+ imageInput.addEventListener("change",()=>showImagePreviews(imageInput.files));
+ categoryForm.addEventListener("submit",event=>{
+  event.preventDefault();const input=byId("adminNewCategory"),name=input.value.trim();
+  if(!name)return;
+  if(categories.some(c=>c.toLowerCase()===name.toLowerCase())){categoryFeedback.textContent="That category already exists.";return;}
+  categories.push(name);renderCategoryOptions(name);renderCategories();input.value="";categoryFeedback.textContent=name+" added to the local category list.";
+ });
  const esc=value=>String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
  const slugId=()=> "KM-"+String(Math.max(6,...records.map(r=>Number(r.id.split("-")[1])||0))+1).padStart(3,"0");
  function updateStats(){
@@ -142,13 +191,13 @@ render();
   updateStats();
  }
  function resetEditor(){
-  editingId=null;form.reset();byId("adminRecordId").value="";
+  editingId=null;form.reset();clearImagePreviews();byId("adminRecordId").value="";
   title.textContent="Create a product record";save.innerHTML='Save as draft <span>↗</span>';
   feedback.textContent="Demo only — records exist in this browser session and reset when the page reloads.";
  }
  function loadForEdit(record){
   editingId=record.id;byId("adminRecordId").value=record.id;
-  byId("adminProductName").value=record.name;byId("adminProductCategory").value=record.category;
+  byId("adminProductName").value=record.name;renderCategoryOptions(record.category);
   byId("adminProductDescription").value=record.description;byId("adminProductMoq").value=record.moq;
   byId("adminProductLead").value=record.leadTime;byId("adminProductPricing").value=record.pricing;
   byId("adminProductOrigin").value=record.origin;
@@ -167,8 +216,7 @@ render();
   feedback.textContent=editingId?"Record updated locally.":"Product added as a draft in this session.";
   resetEditor();searchBox.value="";statusBox.value="all";draw();
  });
- form.addEventListener("reset",()=>{setTimeout(resetEditor,0);});
  byId("adminReset").addEventListener("click",()=>{resetEditor();});
  searchBox.addEventListener("input",draw);statusBox.addEventListener("change",draw);
- draw();
+ renderCategoryOptions();renderCategories();draw();
 })();
