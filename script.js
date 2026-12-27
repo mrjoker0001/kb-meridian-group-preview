@@ -93,3 +93,48 @@ render();
  },{threshold:.12,rootMargin:'0px 0px -28px 0px'});
  items.forEach(el=>observer.observe(el));
 })();
+
+/* V62 — administrator catalogue interface prototype; local demo data only */
+(()=>{
+ const list=document.getElementById("adminRecordList");
+ if(!list)return;
+ const demoRecords=[
+  {id:"KM-001",name:"Wireless Accessories",category:"Electronics",status:"published",note:"Illustrative category record"},
+  {id:"KM-002",name:"Smart Home Essentials",category:"Electronics",status:"draft",note:"Specifications awaiting review"},
+  {id:"KM-003",name:"Kitchen & Dining",category:"Home & Living",status:"published",note:"Illustrative category record"},
+  {id:"KM-004",name:"Home Organisation",category:"Home & Living",status:"draft",note:"Image and dimensions not verified"},
+  {id:"KM-005",name:"Textile & Garment Supplies",category:"Textile Supplies",status:"draft",note:"Supplier details not confirmed"},
+  {id:"KM-006",name:"Fashion Accessories",category:"Textile Supplies",status:"archived",note:"Hidden from public catalogue"}
+ ];
+ const searchBox=document.getElementById("adminSearch");
+ const statusBox=document.getElementById("adminStatus");
+ const count=document.getElementById("adminCount");
+ const empty=document.getElementById("adminEmpty");
+ const escapeHtml=value=>String(value).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+ function draw(){
+  const query=searchBox.value.trim().toLowerCase();
+  const status=statusBox.value;
+  const records=demoRecords.filter(record=>(status==="all"||record.status===status)&&[record.id,record.name,record.category,record.note].join(" ").toLowerCase().includes(query));
+  list.querySelectorAll(".admin-record:not(.admin-record-header)").forEach(row=>row.remove());
+  records.forEach(record=>{
+   const row=document.createElement("div");
+   row.className="admin-record";
+   row.innerHTML=`<span class="admin-product-cell"><b>${escapeHtml(record.name)}</b><small>${escapeHtml(record.id)} · SAMPLE RECORD</small></span><span class="admin-category-cell">${escapeHtml(record.category)}</span><span><i class="admin-status status-${record.status}">${record.status}</i></span><button class="admin-review-btn" type="button" aria-expanded="false">Review <span>↗</span></button><div class="admin-record-detail" hidden><b>Record note</b><p>${escapeHtml(record.note)}. This is demonstration content only; verify all details before any real publication.</p><small>Pricing: quote only · MOQ: unconfirmed · Availability: unconfirmed</small></div>`;
+   const review=row.querySelector(".admin-review-btn");
+   review.addEventListener("click",()=>{
+    const detail=row.querySelector(".admin-record-detail");
+    const opening=detail.hidden;
+    detail.hidden=!opening;
+    review.setAttribute("aria-expanded",String(opening));
+    review.innerHTML=opening?'Close <span>−</span>':'Review <span>↗</span>';
+    row.classList.toggle("expanded",opening);
+   });
+   list.appendChild(row);
+  });
+  count.textContent=records.length+" RECORD"+(records.length===1?"":"S");
+  empty.hidden=records.length>0;
+ }
+ searchBox.addEventListener("input",draw);
+ statusBox.addEventListener("change",draw);
+ draw();
+})();
