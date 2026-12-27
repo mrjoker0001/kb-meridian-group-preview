@@ -110,10 +110,45 @@
    <p class="eyebrow">FOR THE TEAM</p><h3>Administrator centre</h3>
    <p>A protected control centre for account approvals, team access, customer enquiries and day-to-day platform administration.</p>
    <ul><li>Restricted administrator Google sign-in</li><li>Invite and manage team members</li><li>Role-based permissions</li><li>Customer and enquiry management</li></ul>
-   <span class="workspace-link planned-link">Secure access design in progress <span>↗</span></span>
+   <a href="#catalogue-admin" class="workspace-link planned-link">Explore admin interface concept <span>↗</span></a>
   </article>
  </div>
  <p class="workspace-foot"><span>SECURITY FIRST</span> Sign-in, account data and permissions will only be activated after a secure backend is connected. This preview does not collect or store account credentials.</p>
+</section>
+<section class="admin-catalogue-preview" id="catalogue-admin" aria-labelledby="admin-catalogue-title">
+ <div class="admin-preview-heading">
+  <div><p class="eyebrow">ADMINISTRATOR CENTRE · INTERFACE CONCEPT</p><h2 id="admin-catalogue-title">Catalogue <em>control.</em></h2><p>A visual prototype of the future product-management workspace. No account access or live product data is connected.</p></div>
+  <span class="admin-preview-badge">DESIGN PREVIEW ONLY</span>
+ </div>
+ <div class="admin-preview-shell">
+  <aside class="admin-preview-sidebar">
+   <div class="admin-preview-brand"><span class="brand-mark">KM</span><span><b>MERIDIAN</b><small>CONTROL CENTRE</small></span></div>
+   <p class="admin-side-label">WORKSPACE</p>
+   <span class="admin-side-item active"><i>▦</i> Catalogue</span>
+   <span class="admin-side-item"><i>◫</i> Categories</span>
+   <span class="admin-side-item"><i>◷</i> Enquiries <small>PLANNED</small></span>
+   <span class="admin-side-item"><i>♙</i> Team access <small>PLANNED</small></span>
+   <div class="admin-sidebar-foot"><span class="admin-avatar">KM</span><span><b>Administrator</b><small>Sample interface</small></span></div>
+  </aside>
+  <div class="admin-preview-main">
+   <div class="admin-preview-top"><div><span class="admin-breadcrumb">WORKSPACE / CATALOGUE</span><h3>Product catalogue</h3><p>Manage draft records and review publication status.</p></div><span class="admin-prototype-pill"><i></i> DEMO DATA</span></div>
+   <div class="admin-stat-grid">
+    <article><span>TOTAL RECORDS</span><b id="adminTotal">6</b><small>Illustrative records</small></article>
+    <article><span>PUBLISHED</span><b id="adminPublished">2</b><small>Sample status only</small></article>
+    <article><span>DRAFTS</span><b id="adminDrafts">3</b><small>Awaiting review</small></article>
+    <article><span>ARCHIVED</span><b id="adminArchived">1</b><small>Not shown publicly</small></article>
+   </div>
+   <div class="admin-table-panel">
+    <div class="admin-table-head"><div><h4>Product records</h4><p>Search and inspect sample catalogue entries.</p></div><span class="admin-table-count" id="adminCount" aria-live="polite">6 RECORDS</span></div>
+    <div class="admin-table-tools"><label class="admin-search"><span>⌕</span><input id="adminSearch" type="search" placeholder="Search records…" aria-label="Search sample product records"></label><label class="admin-filter-label">STATUS<select id="adminStatus"><option value="all">All statuses</option><option value="published">Published</option><option value="draft">Draft</option><option value="archived">Archived</option></select></label></div>
+    <div class="admin-record-list" id="adminRecordList">
+     <div class="admin-record admin-record-header"><span>PRODUCT</span><span>CATEGORY</span><span>STATUS</span><span>REVIEW</span></div>
+    </div>
+    <p class="admin-empty" id="adminEmpty" hidden>No sample records match these filters.</p>
+   </div>
+   <div class="admin-preview-note"><span>ⓘ</span><p><b>Preview boundary:</b> This screen uses fictional sample records. Search and status filters work in this browser session only. Changes are not saved, and this is not a secure administrator login.</p></div>
+  </div>
+ </div>
 </section>
 <section class="about" id="about"><div class="about-symbol">KM</div><div><p class="eyebrow">KB MERIDIAN GROUP</p><h2>Connecting needs<br>with <em>possibility.</em></h2><p>We are building a wholesale sourcing and trade coordination platform focused on clear communication, practical requirements and dependable process. Every product, supplier and transaction is subject to verification and agreed terms.</p></div></section>
 </main>
