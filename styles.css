@@ -1434,3 +1434,30 @@ body{overflow-x:hidden}
 @media(max-width:900px){.admin-catalogue-preview{padding:78px 5%}.admin-preview-shell{grid-template-columns:175px minmax(0,1fr)}.admin-preview-sidebar{padding:20px 12px}.admin-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-record{grid-template-columns:minmax(0,1.4fr) minmax(85px,.8fr) 76px 65px;gap:6px}}
 @media(max-width:620px){.admin-preview-heading{display:block}.admin-preview-badge{display:inline-block;margin-top:12px}.admin-preview-shell{grid-template-columns:1fr}.admin-preview-sidebar{padding:14px 16px}.admin-preview-brand{padding:0 0 13px}.admin-side-label,.admin-sidebar-foot{display:none}.admin-preview-sidebar{display:block}.admin-side-item{display:inline-flex;padding:9px 8px;font-size:9px}.admin-side-item:not(.active){display:none}.admin-preview-main{padding:22px 13px}.admin-preview-top h3{font-size:23px}.admin-stat-grid{gap:7px;margin:18px 0}.admin-stat-grid article{padding:12px}.admin-stat-grid article b{font-size:23px}.admin-table-panel{padding:15px 10px 9px}.admin-table-tools{align-items:stretch;flex-direction:column}.admin-filter-label{justify-content:space-between}.admin-filter-label select{flex:1;max-width:none}.admin-record{grid-template-columns:minmax(0,1fr) 70px 60px;gap:5px;padding:12px 3px}.admin-record-header{grid-template-columns:minmax(0,1fr) 70px 60px}.admin-category-cell{display:none}.admin-record-header span:nth-child(2){display:none}.admin-product-cell b{font-size:9px}.admin-status{font-size:6px;padding:5px 6px}.admin-review-btn{font-size:8px}.admin-record-detail{padding:10px}.admin-prototype-pill{font-size:7px}}
 @media(prefers-reduced-motion:reduce){.admin-review-btn{transition:none}}
+
+/* V63 — product management editor and local workflow */
+.admin-product-editor{margin:20px 0 22px;padding:20px;border:1px solid #e6e0d4;border-radius:9px;background:linear-gradient(145deg,#fbfaf7,#f4f1e9)}
+.editor-heading{display:flex;justify-content:space-between;gap:15px;align-items:flex-start;margin-bottom:17px}
+.editor-kicker{color:#9a835a;font-size:7px;letter-spacing:.16em}
+.editor-heading h4{margin:7px 0 5px;color:#25364a;font:21px Georgia,serif}
+.editor-heading p{margin:0;color:#828991;font-size:9px;line-height:1.6}
+.editor-step{padding:7px 9px;border:1px solid #e2dacb;border-radius:30px;color:#99835e;font-size:7px;letter-spacing:.1em;white-space:nowrap}
+.editor-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.editor-grid label{display:grid;gap:6px;color:#777d83;font-size:8px;letter-spacing:.06em}
+.editor-grid input,.editor-grid select,.editor-grid textarea{width:100%;min-width:0;padding:10px 11px;border:1px solid #e4e0d8;border-radius:5px;background:#fff;color:#29394d;font:11px Arial,sans-serif;letter-spacing:0;outline:none}
+.editor-grid input:focus,.editor-grid select:focus,.editor-grid textarea:focus{border-color:#b69b6a;box-shadow:0 0 0 2px rgba(182,155,106,.12)}
+.editor-grid textarea{resize:vertical;line-height:1.6}
+.editor-wide{grid-column:1/-1}
+.editor-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:15px}
+.editor-actions button{padding:10px 14px;border-radius:5px;font-size:9px;cursor:pointer}
+.editor-secondary{border:1px solid #ded8cb;background:transparent;color:#69717b}
+.editor-primary{border:1px solid #b49a69;background:#b49a69;color:#17263a}
+.editor-primary span{margin-left:12px}
+.editor-feedback{margin:12px 0 0;color:#8b806d;font-size:8px;line-height:1.6}
+.admin-row-actions{display:flex;justify-content:flex-end;gap:9px}
+.admin-row-actions .admin-review-btn{font-size:8px}
+.admin-status-actions{display:flex;gap:8px;margin:9px 0}
+.admin-status-actions button{padding:7px 10px;border:1px solid #ded6c7;border-radius:4px;background:#fff;color:#76613e;font-size:8px;cursor:pointer}
+.admin-record-detail p{margin:7px 0}
+@media(max-width:620px){.admin-product-editor{padding:14px 11px}.editor-grid{grid-template-columns:1fr;gap:10px}.editor-wide{grid-column:auto}.editor-heading h4{font-size:18px}.editor-step{font-size:6px}.editor-actions button{flex:1}.admin-row-actions{gap:5px;flex-direction:column;align-items:flex-end}}
+@media(prefers-reduced-motion:reduce){.editor-primary,.editor-secondary,.admin-status-actions button{transition:none}}
