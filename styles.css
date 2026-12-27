@@ -1405,7 +1405,7 @@ body{overflow-x:hidden}
 .admin-table-count{color:#9a835a;font-size:8px;letter-spacing:.1em}
 .admin-table-tools{display:flex;gap:10px;align-items:center;margin:18px 0 12px}
 .admin-search{display:flex;align-items:center;gap:8px;flex:1;min-width:0;height:38px;padding:0 11px;border:1px solid #e7e3da;border-radius:6px;color:#a18a61}
-.admin-search input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:#26374b;font:10px inherit}
+.admin-search input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:#26374b;font:inherit;font-size:10px}
 .admin-search input::placeholder{color:#a1a5aa}
 .admin-filter-label{display:flex;align-items:center;gap:8px;color:#999083;font-size:7px;letter-spacing:.1em;white-space:nowrap}
 .admin-filter-label select{max-width:130px;padding:9px 25px 9px 9px;border:1px solid #e7e3da;border-radius:6px;background:#fff;color:#3b4858;font:10px inherit}
@@ -1418,7 +1418,7 @@ body{overflow-x:hidden}
 .admin-category-cell{color:#77808a;font-size:9px}
 .admin-status{display:inline-block;padding:6px 8px;border-radius:30px;font-size:7px;font-style:normal;text-transform:uppercase;letter-spacing:.07em}
 .status-published{background:#e5efe8;color:#4c765b}.status-draft{background:#f4eddf;color:#927548}.status-archived{background:#ececef;color:#767b85}
-.admin-review-btn{border:0;background:none;color:#8d744b;font:9px inherit;text-align:right;cursor:pointer}
+.admin-review-btn{border:0;background:none;color:#8d744b;font:inherit;font-size:9px;text-align:right;cursor:pointer}
 .admin-review-btn span{font-size:12px}
 .admin-record-detail{grid-column:1/-1;padding:13px 14px;border-left:2px solid #c6aa78;background:#f6f4ef}
 .admin-record-detail[hidden]{display:none}
