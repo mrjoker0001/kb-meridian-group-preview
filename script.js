@@ -94,47 +94,81 @@ render();
  items.forEach(el=>observer.observe(el));
 })();
 
-/* V62 — administrator catalogue interface prototype; local demo data only */
+/* V63 — local product management studio prototype; no persistence or upload */
 (()=>{
  const list=document.getElementById("adminRecordList");
  if(!list)return;
- const demoRecords=[
-  {id:"KM-001",name:"Wireless Accessories",category:"Electronics",status:"published",note:"Illustrative category record"},
-  {id:"KM-002",name:"Smart Home Essentials",category:"Electronics",status:"draft",note:"Specifications awaiting review"},
-  {id:"KM-003",name:"Kitchen & Dining",category:"Home & Living",status:"published",note:"Illustrative category record"},
-  {id:"KM-004",name:"Home Organisation",category:"Home & Living",status:"draft",note:"Image and dimensions not verified"},
-  {id:"KM-005",name:"Textile & Garment Supplies",category:"Textile Supplies",status:"draft",note:"Supplier details not confirmed"},
-  {id:"KM-006",name:"Fashion Accessories",category:"Textile Supplies",status:"archived",note:"Hidden from public catalogue"}
+ const records=[
+  {id:"KM-001",name:"Wireless Accessories",category:"Electronics",status:"published",description:"Illustrative category record for mobile and connectivity accessories.",moq:"To be confirmed",leadTime:"To be confirmed",pricing:"quote",origin:"Not confirmed",note:"Illustrative category record"},
+  {id:"KM-002",name:"Smart Home Essentials",category:"Electronics",status:"draft",description:"Sample category for selected smart-home products.",moq:"To be confirmed",leadTime:"To be confirmed",pricing:"quote",origin:"Not confirmed",note:"Specifications awaiting review"},
+  {id:"KM-003",name:"Kitchen & Dining",category:"Home & Living",status:"published",description:"Illustrative category for useful home and kitchen goods.",moq:"To be confirmed",leadTime:"To be confirmed",pricing:"quote",origin:"Not confirmed",note:"Illustrative category record"},
+  {id:"KM-004",name:"Home Organisation",category:"Home & Living",status:"draft",description:"Sample category for storage and organisation products.",moq:"To be confirmed",leadTime:"To be confirmed",pricing:"quote",origin:"Not confirmed",note:"Image and dimensions not verified"},
+  {id:"KM-005",name:"Textile & Garment Supplies",category:"Textile Supplies",status:"draft",description:"Illustrative category for garment-making accessories.",moq:"To be confirmed",leadTime:"To be confirmed",pricing:"quote",origin:"Not confirmed",note:"Supplier details not confirmed"},
+  {id:"KM-006",name:"Fashion Accessories",category:"Fashion Accessories",status:"archived",description:"Sample category for fashion and apparel accessories.",moq:"To be confirmed",leadTime:"To be confirmed",pricing:"quote",origin:"Not confirmed",note:"Hidden from public catalogue"}
  ];
- const searchBox=document.getElementById("adminSearch");
- const statusBox=document.getElementById("adminStatus");
- const count=document.getElementById("adminCount");
- const empty=document.getElementById("adminEmpty");
- const escapeHtml=value=>String(value).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+ let editingId=null;
+ const byId=id=>document.getElementById(id);
+ const searchBox=byId("adminSearch"),statusBox=byId("adminStatus"),count=byId("adminCount"),empty=byId("adminEmpty");
+ const form=byId("adminProductForm"),feedback=byId("adminEditorFeedback"),title=byId("productEditorTitle"),save=byId("adminSave");
+ const esc=value=>String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+ const slugId=()=> "KM-"+String(Math.max(6,...records.map(r=>Number(r.id.split("-")[1])||0))+1).padStart(3,"0");
+ function updateStats(){
+  byId("adminTotal").textContent=records.length;
+  byId("adminPublished").textContent=records.filter(r=>r.status==="published").length;
+  byId("adminDrafts").textContent=records.filter(r=>r.status==="draft").length;
+  byId("adminArchived").textContent=records.filter(r=>r.status==="archived").length;
+ }
  function draw(){
-  const query=searchBox.value.trim().toLowerCase();
-  const status=statusBox.value;
-  const records=demoRecords.filter(record=>(status==="all"||record.status===status)&&[record.id,record.name,record.category,record.note].join(" ").toLowerCase().includes(query));
+  const q=searchBox.value.trim().toLowerCase(),status=statusBox.value;
+  const visible=records.filter(r=>(status==="all"||r.status===status)&&[r.id,r.name,r.category,r.description,r.origin].join(" ").toLowerCase().includes(q));
   list.querySelectorAll(".admin-record:not(.admin-record-header)").forEach(row=>row.remove());
-  records.forEach(record=>{
-   const row=document.createElement("div");
-   row.className="admin-record";
-   row.innerHTML=`<span class="admin-product-cell"><b>${escapeHtml(record.name)}</b><small>${escapeHtml(record.id)} · SAMPLE RECORD</small></span><span class="admin-category-cell">${escapeHtml(record.category)}</span><span><i class="admin-status status-${record.status}">${record.status}</i></span><button class="admin-review-btn" type="button" aria-expanded="false">Review <span>↗</span></button><div class="admin-record-detail" hidden><b>Record note</b><p>${escapeHtml(record.note)}. This is demonstration content only; verify all details before any real publication.</p><small>Pricing: quote only · MOQ: unconfirmed · Availability: unconfirmed</small></div>`;
-   const review=row.querySelector(".admin-review-btn");
-   review.addEventListener("click",()=>{
-    const detail=row.querySelector(".admin-record-detail");
-    const opening=detail.hidden;
-    detail.hidden=!opening;
-    review.setAttribute("aria-expanded",String(opening));
-    review.innerHTML=opening?'Close <span>−</span>':'Review <span>↗</span>';
-    row.classList.toggle("expanded",opening);
-   });
+  visible.forEach(record=>{
+   const row=document.createElement("div");row.className="admin-record";
+   const statusActions=record.status==="draft"?'<button type="button" data-action="publish">Publish</button>':record.status==="published"?'<button type="button" data-action="archive">Archive</button>':'<button type="button" data-action="restore">Restore</button>';
+   row.innerHTML='<span class="admin-product-cell"><b>'+esc(record.name)+'</b><small>'+esc(record.id)+' · DEMO RECORD</small></span><span class="admin-category-cell">'+esc(record.category)+'</span><span><i class="admin-status status-'+record.status+'">'+record.status+'</i></span><span class="admin-row-actions"><button class="admin-review-btn" type="button" data-action="edit" aria-label="Edit '+esc(record.name)+'">Edit</button><button class="admin-review-btn" type="button" data-action="details" aria-expanded="false">Details</button></span><div class="admin-record-detail" hidden><b>Product specifications</b><p>'+esc(record.description)+'</p><p>MOQ: '+esc(record.moq||"To be confirmed")+' · Lead time: '+esc(record.leadTime||"To be confirmed")+'</p><p>Pricing: '+esc(record.pricing)+' · Origin: '+esc(record.origin||"Not confirmed")+'</p><div class="admin-status-actions">'+statusActions+'</div><small>All values are demo data and require verification before real publication.</small></div>';
+   row.querySelectorAll("button").forEach(button=>button.addEventListener("click",()=>{
+    const action=button.dataset.action;
+    if(action==="edit"){loadForEdit(record);return;}
+    if(action==="details"){const detail=row.querySelector(".admin-record-detail");detail.hidden=!detail.hidden;button.setAttribute("aria-expanded",String(!detail.hidden));return;}
+    if(action==="publish"){record.status="published";record.note="Demo record marked published locally.";}
+    if(action==="archive"){record.status="archived";record.note="Demo record archived locally.";}
+    if(action==="restore"){record.status="draft";record.note="Demo record restored to draft locally.";}
+    draw();updateStats();
+   }));
    list.appendChild(row);
   });
-  count.textContent=records.length+" RECORD"+(records.length===1?"":"S");
-  empty.hidden=records.length>0;
+  count.textContent=visible.length+" RECORD"+(visible.length===1?"":"S");
+  empty.hidden=visible.length>0;
+  updateStats();
  }
- searchBox.addEventListener("input",draw);
- statusBox.addEventListener("change",draw);
+ function resetEditor(){
+  editingId=null;form.reset();byId("adminRecordId").value="";
+  title.textContent="Create a product record";save.innerHTML='Save as draft <span>↗</span>';
+  feedback.textContent="Demo only — records exist in this browser session and reset when the page reloads.";
+ }
+ function loadForEdit(record){
+  editingId=record.id;byId("adminRecordId").value=record.id;
+  byId("adminProductName").value=record.name;byId("adminProductCategory").value=record.category;
+  byId("adminProductDescription").value=record.description;byId("adminProductMoq").value=record.moq;
+  byId("adminProductLead").value=record.leadTime;byId("adminProductPricing").value=record.pricing;
+  byId("adminProductOrigin").value=record.origin;
+  title.textContent="Edit "+record.name;save.innerHTML='Update record <span>↗</span>';
+  feedback.textContent="Editing "+record.id+". Saving updates this local demo record only.";
+  byId("adminProductName").focus();byId("adminProductEditor").scrollIntoView({behavior:"smooth",block:"center"});
+ }
+ form.addEventListener("submit",event=>{
+  event.preventDefault();if(!form.reportValidity())return;
+  const data=new FormData(form),name=String(data.get("name")).trim();
+  const duplicate=records.some(r=>r.name.toLowerCase()===name.toLowerCase()&&r.id!==editingId);
+  if(duplicate){feedback.textContent="A demo record with this product name already exists. Choose a distinct name.";byId("adminProductName").focus();return;}
+  const item={id:editingId||slugId(),name,category:String(data.get("category")),description:String(data.get("description")).trim(),moq:String(data.get("moq")).trim()||"To be confirmed",leadTime:String(data.get("leadTime")).trim()||"To be confirmed",pricing:String(data.get("pricing")),origin:String(data.get("origin")).trim()||"Not confirmed",status:"draft",note:"Created in the local V63 demonstration."};
+  if(editingId){const index=records.findIndex(r=>r.id===editingId);if(index>=0){item.status=records[index].status;records[index]=item;}}
+  else records.unshift(item);
+  feedback.textContent=editingId?"Record updated locally.":"Product added as a draft in this session.";
+  resetEditor();searchBox.value="";statusBox.value="all";draw();
+ });
+ form.addEventListener("reset",()=>{setTimeout(resetEditor,0);});
+ byId("adminReset").addEventListener("click",()=>{resetEditor();});
+ searchBox.addEventListener("input",draw);statusBox.addEventListener("change",draw);
  draw();
 })();
