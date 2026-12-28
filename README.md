@@ -94,3 +94,12 @@ See [BACKEND_ARCHITECTURE.md](BACKEND_ARCHITECTURE.md) for the proposed Firebase
 ## Deployment
 
 The static preview can be hosted on GitHub Pages or another static hosting provider, subject to that provider's current terms. Static hosting alone cannot provide secure authentication or database functionality.
+
+
+## V65 administrator dashboard overview
+
+- Added category distribution, record-readiness progress, incomplete-record alerts and a recent activity timeline.
+- Analytics recalculate from sample records as local demo edits, category changes and status transitions occur.
+- Activity entries reflect actions during the current browser session; the initial timeline is seeded sample activity.
+- Alerts identify missing or unconfirmed description, MOQ, lead-time and origin fields. A complete record in this demo is not supplier or compliance verification.
+- The dashboard remains a front-end demonstration with fictional records held in page memory. No live accounts, persistent audit trail, backend analytics or real operational monitoring are connected.
