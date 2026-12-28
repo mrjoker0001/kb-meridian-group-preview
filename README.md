@@ -103,3 +103,11 @@ The static preview can be hosted on GitHub Pages or another static hosting provi
 - Activity entries reflect actions during the current browser session; the initial timeline is seeded sample activity.
 - Alerts identify missing or unconfirmed description, MOQ, lead-time and origin fields. A complete record in this demo is not supplier or compliance verification.
 - The dashboard remains a front-end demonstration with fictional records held in page memory. No live accounts, persistent audit trail, backend analytics or real operational monitoring are connected.
+
+
+## V66 enquiry management centre prototype
+
+- Added a responsive enquiry inbox with search, status filters, sample request counters and a selected-request detail view.
+- Added local status updates (New, In review, Replied, Closed) and an internal follow-up note field.
+- The inbox contains fictional sample requests and example.com placeholder email addresses only. No customer enquiries have been received through this preview.
+- Updates exist in browser memory only and reset on reload. No messages are sent, no customer information is collected, and no secure staff access or database is connected.
