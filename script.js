@@ -127,7 +127,7 @@ render();
    remove.addEventListener("click",()=>{
     if(records.some(r=>r.category===category)){categoryFeedback.textContent="This category is assigned to a product record. Reassign those records before removing it.";return;}
     if(categories.length===1){categoryFeedback.textContent="Keep at least one category in the catalogue.";return;}
-    categories=categories.filter(c=>c!==category);renderCategoryOptions();renderCategories();categoryFeedback.textContent=category+" removed from this local demo.";
+    categories=categories.filter(c=>c!==category);renderCategoryOptions();renderCategories();addActivity("Category removed",category+" removed from the local list");categoryFeedback.textContent=category+" removed from this local demo.";
    });
    chip.append(name,remove);categoryList.appendChild(chip);
   });
@@ -157,15 +157,29 @@ render();
   event.preventDefault();const input=byId("adminNewCategory"),name=input.value.trim();
   if(!name)return;
   if(categories.some(c=>c.toLowerCase()===name.toLowerCase())){categoryFeedback.textContent="That category already exists.";return;}
-  categories.push(name);renderCategoryOptions(name);renderCategories();input.value="";categoryFeedback.textContent=name+" added to the local category list.";
+  categories.push(name);renderCategoryOptions(name);renderCategories();addActivity("Category added",name+" added to the local list");input.value="";categoryFeedback.textContent=name+" added to the local category list.";
  });
  const esc=value=>String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
  const slugId=()=> "KM-"+String(Math.max(6,...records.map(r=>Number(r.id.split("-")[1])||0))+1).padStart(3,"0");
+ const activity=[{label:"Workspace opened",detail:"Sample catalogue overview loaded",time:"Just now"},{label:"Category review",detail:"Five illustrative categories available",time:"Session start"},{label:"Catalogue check",detail:"Six sample records loaded",time:"Session start"}];
+ function addActivity(label,detail){activity.unshift({label,detail,time:"Just now"});activity.splice(8);}
+ function renderOverview(){
+  const grouped=categories.map(category=>({category,total:records.filter(r=>r.category===category).length})).filter(item=>item.total>0).sort((a,b)=>b.total-a.total||a.category.localeCompare(b.category));
+  const max=Math.max(1,...grouped.map(item=>item.total));
+  byId("adminCategoryAnalytics").innerHTML=grouped.length?grouped.map(item=>'<div class="category-analytics-row"><span>'+esc(item.category)+'</span><div class="analytics-track"><i style="width:'+Math.round(item.total/max*100)+'%"></i></div><b>'+item.total+'</b></div>').join(""):'<p class="overview-empty">No category records yet.</p>';
+  const complete=records.filter(r=>[r.description,r.moq,r.leadTime,r.origin].every(v=>v&&v.trim()&&!/to be confirmed|not confirmed/i.test(v))).length;
+  const percent=records.length?Math.round(complete/records.length*100):0;
+  byId("adminReadinessLabel").textContent=percent+"% COMPLETE";byId("adminReadinessBar").style.width=percent+"%";
+  byId("adminReadinessText").textContent=complete+" of "+records.length+" records have description, MOQ, lead time and origin details filled with confirmed values in this demo.";
+  const alerts=records.map(record=>{const missing=[];if(!record.description||!record.description.trim())missing.push("description");if(!record.moq||/to be confirmed/i.test(record.moq))missing.push("MOQ");if(!record.leadTime||/to be confirmed/i.test(record.leadTime))missing.push("lead time");if(!record.origin||/not confirmed/i.test(record.origin))missing.push("origin");return{record,missing};}).filter(item=>item.missing.length);
+  byId("adminAlertCount").textContent=alerts.length+" FLAGS";
+  byId("adminIncompleteAlerts").innerHTML=alerts.length?alerts.slice(0,5).map(item=>'<div class="incomplete-alert"><span class="alert-mark">!</span><div><b>'+esc(item.record.name)+'</b><small>Missing or unconfirmed: '+esc(item.missing.join(", "))+'</small></div><span class="alert-status">'+item.missing.length+' ITEMS</span></div>').join(""):'<p class="overview-empty">No incomplete sample records detected.</p>';
+  byId("adminActivityTimeline").innerHTML=activity.slice(0,6).map(item=>'<li><i></i><div><b>'+esc(item.label)+'</b><small>'+esc(item.detail)+'</small></div><time>'+esc(item.time)+'</time></li>').join("");
+ }
  function updateStats(){
-  byId("adminTotal").textContent=records.length;
-  byId("adminPublished").textContent=records.filter(r=>r.status==="published").length;
-  byId("adminDrafts").textContent=records.filter(r=>r.status==="draft").length;
-  byId("adminArchived").textContent=records.filter(r=>r.status==="archived").length;
+  byId("adminTotal").textContent=records.length;byId("adminPublished").textContent=records.filter(r=>r.status==="published").length;
+  byId("adminDrafts").textContent=records.filter(r=>r.status==="draft").length;byId("adminArchived").textContent=records.filter(r=>r.status==="archived").length;
+  renderOverview();
  }
  function draw(){
   const q=searchBox.value.trim().toLowerCase(),status=statusBox.value;
@@ -179,9 +193,9 @@ render();
     const action=button.dataset.action;
     if(action==="edit"){loadForEdit(record);return;}
     if(action==="details"){const detail=row.querySelector(".admin-record-detail");detail.hidden=!detail.hidden;button.setAttribute("aria-expanded",String(!detail.hidden));return;}
-    if(action==="publish"){record.status="published";record.note="Demo record marked published locally.";}
-    if(action==="archive"){record.status="archived";record.note="Demo record archived locally.";}
-    if(action==="restore"){record.status="draft";record.note="Demo record restored to draft locally.";}
+    if(action==="publish"){record.status="published";record.note="Demo record marked published locally.";addActivity("Record published",record.name+" moved to published status");}
+    if(action==="archive"){record.status="archived";record.note="Demo record archived locally.";addActivity("Record archived",record.name+" moved to archived status");}
+    if(action==="restore"){record.status="draft";record.note="Demo record restored to draft locally.";addActivity("Record restored",record.name+" returned to draft status");}
     draw();updateStats();
    }));
    list.appendChild(row);
@@ -211,8 +225,8 @@ render();
   const duplicate=records.some(r=>r.name.toLowerCase()===name.toLowerCase()&&r.id!==editingId);
   if(duplicate){feedback.textContent="A demo record with this product name already exists. Choose a distinct name.";byId("adminProductName").focus();return;}
   const item={id:editingId||slugId(),name,category:String(data.get("category")),description:String(data.get("description")).trim(),moq:String(data.get("moq")).trim()||"To be confirmed",leadTime:String(data.get("leadTime")).trim()||"To be confirmed",pricing:String(data.get("pricing")),origin:String(data.get("origin")).trim()||"Not confirmed",status:"draft",note:"Created in the local V63 demonstration."};
-  if(editingId){const index=records.findIndex(r=>r.id===editingId);if(index>=0){item.status=records[index].status;records[index]=item;}}
-  else records.unshift(item);
+  if(editingId){const index=records.findIndex(r=>r.id===editingId);if(index>=0){item.status=records[index].status;records[index]=item;addActivity("Product updated",name+" details updated locally");}}
+  else{records.unshift(item);addActivity("Product created",name+" added as a draft");}
   feedback.textContent=editingId?"Record updated locally.":"Product added as a draft in this session.";
   resetEditor();searchBox.value="";statusBox.value="all";draw();
  });
