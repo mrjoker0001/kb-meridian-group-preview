@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#101d31">
 <title>KB MERIDIAN GROUP | Global Wholesale</title>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=65">
+<link rel="stylesheet" href="styles.css?v=66">
 </head>
 <body>
 <header class="topbar">
@@ -126,7 +126,7 @@
    <p class="admin-side-label">WORKSPACE</p>
    <span class="admin-side-item active"><i>▦</i> Catalogue</span>
    <span class="admin-side-item"><i>◫</i> Categories</span>
-   <span class="admin-side-item"><i>◷</i> Enquiries <small>PLANNED</small></span>
+   <a class="admin-side-item" href="#admin-enquiries"><i>◷</i> Enquiries</a>
    <span class="admin-side-item"><i>♙</i> Team access <small>PLANNED</small></span>
    <div class="admin-sidebar-foot"><span class="admin-avatar">KM</span><span><b>Administrator</b><small>Sample interface</small></span></div>
   </aside>
@@ -184,6 +184,21 @@
     </div>
     <p class="admin-empty" id="adminEmpty" hidden>No sample records match these filters.</p>
    </div>
+   <section class="enquiry-centre" id="admin-enquiries" aria-labelledby="enquiry-centre-title">
+    <div class="enquiry-centre-heading"><div><span class="editor-kicker">CUSTOMER RELATIONS · LOCAL DEMO</span><h4 id="enquiry-centre-title">Enquiry management</h4><p>Review sample customer requests and track the next action.</p></div><span class="enquiry-demo-label">FICTIONAL DATA</span></div>
+    <div class="enquiry-metrics">
+     <article><span>NEW</span><b id="enquiryNewCount">0</b></article><article><span>IN REVIEW</span><b id="enquiryReviewCount">0</b></article><article><span>REPLIED</span><b id="enquiryRepliedCount">0</b></article><article><span>CLOSED</span><b id="enquiryClosedCount">0</b></article>
+    </div>
+    <div class="enquiry-workspace">
+     <div class="enquiry-inbox">
+      <div class="enquiry-inbox-head"><div><b>Enquiry inbox</b><small id="enquiryResultCount">3 sample requests</small></div><span class="inbox-live-dot">LOCAL</span></div>
+      <div class="enquiry-tools"><label class="enquiry-search"><span>⌕</span><input id="enquirySearch" type="search" placeholder="Search enquiries…" aria-label="Search sample enquiries"></label><select id="enquiryFilter" aria-label="Filter enquiry status"><option value="all">All statuses</option><option value="new">New</option><option value="reviewing">In review</option><option value="replied">Replied</option><option value="closed">Closed</option></select></div>
+      <div id="enquiryList" class="enquiry-list" aria-live="polite"></div><p id="enquiryEmpty" class="enquiry-empty" hidden>No enquiries match this view.</p>
+     </div>
+     <article class="enquiry-detail" id="enquiryDetail" aria-live="polite"><div class="enquiry-detail-empty"><span>✉</span><b>Select an enquiry</b><p>Choose a request from the inbox to review its details and update its demo status.</p></div></article>
+    </div>
+    <p class="enquiry-demo-note">Preview boundary: these are fictional sample requests. Status changes and internal notes exist only in this browser session. No customer has submitted these enquiries and no message is sent.</p>
+   </section>
    <div class="admin-preview-note"><span>ⓘ</span><p><b>Preview boundary:</b> This screen uses fictional sample records. Search and status filters work in this browser session only. Changes are not saved, and this is not a secure administrator login.</p></div>
   </div>
  </div>
@@ -192,7 +207,7 @@
 </main>
 <footer><a class="brand" href="#"><span class="brand-mark">KM</span><span><b>KB MERIDIAN</b><small>G R O U P</small></span></a><span>© 2026 KB MERIDIAN GROUP · Website preview</span><a href="#quote">Start an enquiry ↗</a></footer>
 <div class="modal-backdrop" id="modal" aria-hidden="true"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="modal-close" aria-label="Close">×</button><div id="modalContent"></div></div></div>
-<script src="script.js?v=65"></script>
+<script src="script.js?v=66"></script>
 <script>
 (()=>{
  const earthHost=document.getElementById('earthCanvas');
