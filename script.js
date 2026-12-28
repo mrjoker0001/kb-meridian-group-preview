@@ -234,3 +234,51 @@ render();
  searchBox.addEventListener("input",draw);statusBox.addEventListener("change",draw);
  renderCategoryOptions();renderCategories();draw();
 })();
+
+/* V66 — local enquiry inbox prototype. All records below are fictional sample data. */
+(()=>{
+ const host=document.getElementById("enquiryList");
+ if(!host)return;
+ const requests=[
+  {id:"ENQ-2601",name:"Alex Morgan",email:"alex.morgan@example.com",company:"Northstar Retail (sample)",product:"Wireless Accessories",quantity:"1,000 pieces",country:"United Arab Emirates",date:"28 Dec 2026",status:"new",message:"Please share available specifications, packaging options and indicative wholesale terms for a mixed accessory order.",note:""},
+  {id:"ENQ-2602",name:"Sara Khan",email:"sara.khan@example.com",company:"Cedar & Co. (sample)",product:"Kitchen & Dining",quantity:"500 sets",country:"Pakistan",date:"27 Dec 2026",status:"reviewing",message:"We are exploring a recurring order. Please clarify available materials, carton quantity and sample process.",note:"Confirm exact item details before any supplier discussion."},
+  {id:"ENQ-2603",name:"Daniel Lee",email:"daniel.lee@example.com",company:"Harbour Goods (sample)",product:"Textile & Garment Supplies",quantity:"2,500 units",country:"United Kingdom",date:"26 Dec 2026",status:"replied",message:"Could you advise whether custom packaging and inspection can be discussed for this category?",note:"Demo reply status only; no email was sent."}
+ ];
+ const byId=id=>document.getElementById(id);
+ const search=byId("enquirySearch"),filter=byId("enquiryFilter"),detail=byId("enquiryDetail"),empty=byId("enquiryEmpty"),resultCount=byId("enquiryResultCount");
+ let selectedId=requests[0].id;
+ const esc=value=>String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+ const label=status=>({new:"New",reviewing:"In review",replied:"Replied",closed:"Closed"}[status]||status);
+ function updateMetrics(){
+  for(const status of ["new","reviewing","replied","closed"])byId("enquiry"+({new:"New",reviewing:"Review",replied:"Replied",closed:"Closed"}[status])+"Count").textContent=requests.filter(item=>item.status===status).length;
+ }
+ function renderDetail(){
+  const item=requests.find(entry=>entry.id===selectedId);
+  if(!item){detail.innerHTML='<div class="enquiry-detail-empty"><span>✉</span><b>Select an enquiry</b><p>Choose a request from the inbox to review its details.</p></div>';return;}
+  detail.innerHTML='<div class="enquiry-detail-head"><div><span class="editor-kicker">REQUEST '+esc(item.id)+'</span><h5>'+esc(item.name)+'</h5><p>'+esc(item.company)+'</p></div><span class="enquiry-status status-'+esc(item.status)+'">'+esc(label(item.status))+'</span></div>'+
+   '<div class="enquiry-contact-grid"><div><small>EMAIL · SAMPLE</small><b>'+esc(item.email)+'</b></div><div><small>RECEIVED</small><b>'+esc(item.date)+'</b></div><div><small>PRODUCT / ITEM</small><b>'+esc(item.product)+'</b></div><div><small>ESTIMATED QUANTITY</small><b>'+esc(item.quantity)+'</b></div><div><small>DESTINATION</small><b>'+esc(item.country)+'</b></div></div>'+
+   '<div class="enquiry-message"><span>MESSAGE</span><p>'+esc(item.message)+'</p></div>'+
+   '<label class="enquiry-status-field">Update request status<select id="enquiryDetailStatus"><option value="new">New</option><option value="reviewing">In review</option><option value="replied">Replied</option><option value="closed">Closed</option></select></label>'+
+   '<label class="enquiry-note-field">Internal follow-up note<textarea id="enquiryInternalNote" rows="3" maxlength="500" placeholder="Add a private demo note…">'+esc(item.note)+'</textarea></label>'+
+   '<div class="enquiry-detail-actions"><button type="button" class="enquiry-save-btn" id="enquirySave">Save local update <span>↗</span></button></div><p class="enquiry-feedback" id="enquiryFeedback" role="status">Demo changes stay in this browser session only.</p>';
+  byId("enquiryDetailStatus").value=item.status;
+  byId("enquirySave").addEventListener("click",()=>{
+   item.status=byId("enquiryDetailStatus").value;item.note=byId("enquiryInternalNote").value.trim();
+   renderList();updateMetrics();renderDetail();
+   const feedback=byId("enquiryFeedback");if(feedback)feedback.textContent="Local demo update saved for "+item.id+".";
+  });
+ }
+ function renderList(){
+  const q=search.value.trim().toLowerCase(),status=filter.value;
+  const visible=requests.filter(item=>(status==="all"||item.status===status)&&[item.id,item.name,item.company,item.product,item.country,item.message].join(" ").toLowerCase().includes(q));
+  host.innerHTML=visible.map(item=>'<button type="button" class="enquiry-list-item '+(item.id===selectedId?"selected":"")+'" data-id="'+esc(item.id)+'"><span class="enquiry-list-top"><b>'+esc(item.name)+'</b><i class="enquiry-status status-'+esc(item.status)+'">'+esc(label(item.status))+'</i></span><strong>'+esc(item.product)+'</strong><span class="enquiry-list-meta">'+esc(item.quantity)+' · '+esc(item.country)+'</span><small>'+esc(item.id)+' · '+esc(item.date)+'</small></button>').join("");
+  host.querySelectorAll("[data-id]").forEach(button=>button.addEventListener("click",()=>{selectedId=button.dataset.id;renderList();renderDetail();}));
+  resultCount.textContent=visible.length+" sample request"+(visible.length===1?"":"s");
+  empty.hidden=visible.length>0;
+  if(!visible.some(item=>item.id===selectedId)&&visible.length)selectedId=visible[0].id;
+  if(!visible.length)selectedId=null;
+  renderDetail();
+ }
+ search.addEventListener("input",renderList);filter.addEventListener("change",renderList);
+ updateMetrics();renderList();
+})();
